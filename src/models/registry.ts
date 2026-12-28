@@ -150,7 +150,7 @@ export function ScenePage() {
     fileName: 'TropicalPack.tsx',
     category: 'Props & Trees',
     description:
-      'Standalone procedural foliage kit featuring an arched-leaf banana tree with a tiered yellow banana bunch and flower bud alongside a curved coconut palm on a studio pedestal.',
+      'Low-poly tropical plant pack on a circular grey studio plinth: a dark-green segmented banana tree with broad faceted leaves, a hanging yellow banana bunch and purple bud, a curved ringed fan palm with coconuts, plus a fern, potted shrub, agave, fallen coconuts and bird-of-paradise flowers.',
     tags: ['banana', 'palm', 'foliage', 'props', 'tree'],
     difficulty: 'Beginner',
     previewImage: '/src/assets/images/preview_tropical_pack_1798467168839.jpg',

@@ -1,0 +1,208 @@
+import { DEFAULT_MODEL_CONTROLS, type ModelEntry } from './types';
+
+import { FloatingIsland } from './items/FloatingIsland';
+import floatingIslandCode from './items/FloatingIsland.tsx?raw';
+
+import { JourneyDiorama } from './items/JourneyDiorama';
+import journeyDioramaCode from './items/JourneyDiorama.tsx?raw';
+
+import { MountainRiverCamp } from './items/MountainRiverCamp';
+import mountainRiverCampCode from './items/MountainRiverCamp.tsx?raw';
+
+import { TravelGlobe } from './items/TravelGlobe';
+import travelGlobeCode from './items/TravelGlobe.tsx?raw';
+
+import { TropicalPack } from './items/TropicalPack';
+import tropicalPackCode from './items/TropicalPack.tsx?raw';
+
+import { CityParkPack } from './items/CityParkPack';
+import cityParkPackCode from './items/CityParkPack.tsx?raw';
+
+export const MODEL_REGISTRY: ModelEntry[] = [
+  {
+    id: 'floating-island',
+    name: 'Floating Island Ecosystem',
+    componentName: 'FloatingIsland',
+    fileName: 'FloatingIsland.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Floating faceted island with rolling grassy hills, layered pines and round-canopy trees, a flush low-poly pond with reeds and boulders, winding tan paths, chunky clouds, flying birds, faceted sun/moon, and crystals with drifting rock debris under the cliff.',
+    tags: ['island', 'clouds', 'birds', 'rain', 'ecosystem'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_floating_island_1798467165902.jpg',
+    component: FloatingIsland,
+    sourceCode: floatingIslandCode,
+    usageSnippet: `import { FloatingIsland } from './components/FloatingIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <FloatingIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'journey-diorama',
+    name: 'Journey Day Diorama',
+    componentName: 'JourneyDiorama',
+    fileName: 'JourneyDiorama.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Low-poly floating slab with twin green peaks, a block-stone tunnel portal, wide S-curve road, looping school bus and patchwork hatchback that dive through a rock underpass, turquoise waterfall and pool, tall palm with a hopping monkey, playful foxes, wooden arrow sign, flowers and faceted cliff rocks.',
+    tags: ['bus', 'tunnel', 'waterfall', 'monkey', 'foxes'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_journey_diorama_1798467167905.jpg',
+    component: JourneyDiorama,
+    sourceCode: journeyDioramaCode,
+    usageSnippet: `import { JourneyDiorama } from './components/JourneyDiorama';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <JourneyDiorama
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'mountain-river-camp',
+    name: 'Mountain River Camp',
+    componentName: 'MountainRiverCamp',
+    fileName: 'MountainRiverCamp.tsx',
+    category: 'Characters & Animals',
+    description:
+      'Cozy alpine valley with snow-dusted mountain peaks, winding turquoise river and wooden footbridge, orange A-frame tent, flickering campfire, and animated campers watering flowers.',
+    tags: ['camp', 'river', 'tent', 'campfire', 'characters'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_mountain_camp_1798467167962.jpg',
+    component: MountainRiverCamp,
+    sourceCode: mountainRiverCampCode,
+    usageSnippet: `import { MountainRiverCamp } from './components/MountainRiverCamp';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MountainRiverCamp
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'travel-globe',
+    name: 'Travel Globe',
+    componentName: 'TravelGlobe',
+    fileName: 'TravelGlobe.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Rotating procedural Earth globe with vertex-colored continents, snowy polar caps, orbiting clouds, miniature airplane, sailing ship, and starfield night transition.',
+    tags: ['globe', 'earth', 'airplane', 'ship', 'clouds'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_travel_globe_1798467167771.jpg',
+    component: TravelGlobe,
+    sourceCode: travelGlobeCode,
+    usageSnippet: `import { TravelGlobe } from './components/TravelGlobe';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TravelGlobe
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'tropical-pack',
+    name: 'Tropical Banana & Palm Pack',
+    componentName: 'TropicalPack',
+    fileName: 'TropicalPack.tsx',
+    category: 'Props & Trees',
+    description:
+      'Standalone procedural foliage kit featuring an arched-leaf banana tree with a tiered yellow banana bunch and flower bud alongside a curved coconut palm on a studio pedestal.',
+    tags: ['banana', 'palm', 'foliage', 'props', 'tree'],
+    difficulty: 'Beginner',
+    previewImage: '/src/assets/images/preview_tropical_pack_1798467168839.jpg',
+    component: TropicalPack,
+    sourceCode: tropicalPackCode,
+    usageSnippet: `import { TropicalPack } from './components/TropicalPack';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TropicalPack
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'city-park-pack',
+    name: 'Low-Poly City & Park Pack',
+    componentName: 'CityParkPack',
+    fileName: 'CityParkPack.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Circular asphalt road loop with opposing traffic cars, central park lawn and fountain, benches, rounded park trees, and street lamps that cast warm pools of light at night.',
+    tags: ['city', 'park', 'cars', 'lamps', 'road'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_city_park_1798467168246.jpg',
+    component: CityParkPack,
+    sourceCode: cityParkPackCode,
+    usageSnippet: `import { CityParkPack } from './components/CityParkPack';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <CityParkPack
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+];

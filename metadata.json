@@ -1,0 +1,6 @@
+{
+  "name": "PolyShelf",
+  "description": "A public library and interactive showcase of ready-made low-poly Three.js 3D models and dioramas with a collapsible sidebar dashboard and one-click TypeScript code copying.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

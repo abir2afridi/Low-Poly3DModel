@@ -88,7 +88,7 @@ export function ScenePage() {
     fileName: 'MountainRiverCamp.tsx',
     category: 'Characters & Animals',
     description:
-      'Cozy alpine valley with snow-dusted mountain peaks, winding turquoise river and wooden footbridge, orange A-frame tent, flickering campfire, and animated campers watering flowers.',
+      'Isometric low-poly alpine camp diorama on a three-layer earth plinth: a horseshoe of faceted slate-capped green peaks, winding turquoise river with log footbridge, two wooden canoes and a plank dock, sandy bank trail, orange A-frame tent with guy ropes, flickering stone-ring campfire, stacked firewood, two animated campers watering a sapling and tending flowers, and scattered pines, boulders and grass tufts.',
     tags: ['camp', 'river', 'tent', 'campfire', 'characters'],
     difficulty: 'Intermediate',
     previewImage: '/src/assets/images/preview_mountain_camp_1798467167962.jpg',
@@ -119,7 +119,7 @@ export function ScenePage() {
     fileName: 'TravelGlobe.tsx',
     category: 'Weather & Sky',
     description:
-      'Rotating procedural Earth globe with vertex-colored continents, snowy polar caps, orbiting clouds, miniature airplane, sailing ship, and starfield night transition.',
+      'Low-poly Earth globe with extruded continent plates, desert and snow biomes, white lat/lon graticule, glass pedestal, orbiting clouds, snow-capped mountain peaks, a red-and-white prop plane circling overhead, and a tiny sailing ship.',
     tags: ['globe', 'earth', 'airplane', 'ship', 'clouds'],
     difficulty: 'Intermediate',
     previewImage: '/src/assets/images/preview_travel_globe_1798467167771.jpg',

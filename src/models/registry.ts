@@ -18,6 +18,15 @@ import tropicalPackCode from './items/TropicalPack.tsx?raw';
 import { CityParkPack } from './items/CityParkPack';
 import cityParkPackCode from './items/CityParkPack.tsx?raw';
 
+import { SakuraShrineDiorama } from './items/SakuraShrineDiorama';
+import sakuraShrineDioramaCode from './items/SakuraShrineDiorama.tsx?raw';
+
+import { LighthouseCove } from './items/LighthouseCove';
+import lighthouseCoveCode from './items/LighthouseCove.tsx?raw';
+
+import { DesertOasisCamp } from './items/DesertOasisCamp';
+import desertOasisCampCode from './items/DesertOasisCamp.tsx?raw';
+
 export const MODEL_REGISTRY: ModelEntry[] = [
   {
     id: 'floating-island',
@@ -193,6 +202,99 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <CityParkPack
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'sakura-shrine-diorama',
+    name: 'Sakura Shrine & Koi Pond',
+    componentName: 'SakuraShrineDiorama',
+    fileName: 'SakuraShrineDiorama.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Low-poly cherry blossom shrine island on a sculpted cutaway earth-and-slate plinth: a vermilion Shinto shrine with glowing shoji screens, hanging lanterns, ema plaque rack, and incense burner overlooking a turquoise koi pond fed by a stepped waterfall, arched vermilion drum bridge, torii gate entrance, four gnarled sakura trees, bamboo grove, stone lanterns, red parasol tea bench, swimming koi, drifting petals, and night fireflies.',
+    tags: ['sakura', 'shrine', 'koi', 'bridge', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sakura_shrine_1798626657243.jpg',
+    component: SakuraShrineDiorama,
+    sourceCode: sakuraShrineDioramaCode,
+    usageSnippet: `import { SakuraShrineDiorama } from './components/SakuraShrineDiorama';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SakuraShrineDiorama
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'lighthouse-cove',
+    name: 'Coastal Lighthouse Cove',
+    componentName: 'LighthouseCove',
+    fileName: 'LighthouseCove.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Low-poly coastal cliff diorama wrapped by a translucent faceted ocean slab: a red-and-white striped octagonal lighthouse with rotating night beacon beams, a cozy stone keeper cottage with glowing windows and chimney smoke, timber pier with crates and harbor lamp, bobbing red-and-cream fishing boat, coastal pines, shoreline foam, and circling seagulls.',
+    tags: ['lighthouse', 'ocean', 'boat', 'pier', 'seagulls'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_lighthouse_cove_1798626838014.jpg',
+    component: LighthouseCove,
+    sourceCode: lighthouseCoveCode,
+    usageSnippet: `import { LighthouseCove } from './components/LighthouseCove';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <LighthouseCove
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'desert-oasis-camp',
+    name: 'Desert Oasis Camp',
+    componentName: 'DesertOasisCamp',
+    fileName: 'DesertOasisCamp.tsx',
+    category: 'Characters & Animals',
+    description:
+      'Octagonal low-poly desert diorama with sandstone strata and rolling dunes cradling a turquoise oasis pool: a striped crimson-and-cream Bedouin tent with woven rug and cushions, flickering stone-ring campfire, brass lanterns, clay amphora jars, curved date palms swaying in the breeze, a gently idling resting camel, and glowing night dust motes.',
+    tags: ['desert', 'oasis', 'camel', 'tent', 'campfire'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_desert_oasis_1798626826995.jpg',
+    component: DesertOasisCamp,
+    sourceCode: desertOasisCampCode,
+    usageSnippet: `import { DesertOasisCamp } from './components/DesertOasisCamp';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <DesertOasisCamp
         playing={true}
         speed={1}
         skyMode="day"

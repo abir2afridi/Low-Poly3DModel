@@ -45,6 +45,24 @@ import harborFishingPierCode from './items/HarborFishingPier.tsx?raw';
 import { TreehouseHideout } from './items/TreehouseHideout';
 import treehouseHideoutCode from './items/TreehouseHideout.tsx?raw';
 
+import { LighthouseHarborVillage } from './items/LighthouseHarborVillage';
+import lighthouseHarborVillageCode from './items/LighthouseHarborVillage.tsx?raw';
+
+import { AlpineSkiResort } from './items/AlpineSkiResort';
+import alpineSkiResortCode from './items/AlpineSkiResort.tsx?raw';
+
+import { DesertOasisVillage } from './items/DesertOasisVillage';
+import desertOasisVillageCode from './items/DesertOasisVillage.tsx?raw';
+
+import { SakuraToriiShrine } from './items/SakuraToriiShrine';
+import sakuraToriiShrineCode from './items/SakuraToriiShrine.tsx?raw';
+
+import { PirateSkullCove } from './items/PirateSkullCove';
+import pirateSkullCoveCode from './items/PirateSkullCove.tsx?raw';
+
+import { WindmillFarmValley } from './items/WindmillFarmValley';
+import windmillFarmValleyCode from './items/WindmillFarmValley.tsx?raw';
+
 export const MODEL_REGISTRY: ModelEntry[] = [
   {
     id: 'floating-island',
@@ -499,6 +517,192 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <TreehouseHideout
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'lighthouse-harbor-village',
+    name: 'Lighthouse Harbor Village',
+    componentName: 'LighthouseHarborVillage',
+    fileName: 'LighthouseHarborVillage.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Coastal cutaway island with a red-and-white striped lighthouse on a rocky cliff, keeper cottage with chimney smoke, terraced harbor village cottages, stone stairs and arch bridge, wooden piers with bobbing sailboats, turquoise lagoon, twin waterfalls, round-canopy trees, pines and circling seagulls.',
+    tags: ['lighthouse', 'harbor', 'village', 'boats', 'waterfalls'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_lighthouse_harbor_village_1798656333127.jpg',
+    component: LighthouseHarborVillage,
+    sourceCode: lighthouseHarborVillageCode,
+    usageSnippet: `import { LighthouseHarborVillage } from './components/LighthouseHarborVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <LighthouseHarborVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'alpine-ski-resort',
+    name: 'Alpine Ski Resort',
+    componentName: 'AlpineSkiResort',
+    fileName: 'AlpineSkiResort.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Snowy alpine diorama with a snow-capped mountain and rail tunnel, animated cable car gondolas and ski-lift chairs, looping railway with red train, timber lodge with glowing windows and snow roof, clock tower, campfire, snowmen, snowy pines, hot spring with steam, and layered rocky cliff sides.',
+    tags: ['snow', 'ski', 'cable-car', 'train', 'resort'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_alpine_ski_resort_1798656335700.jpg',
+    component: AlpineSkiResort,
+    sourceCode: alpineSkiResortCode,
+    usageSnippet: `import { AlpineSkiResort } from './components/AlpineSkiResort';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <AlpineSkiResort
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'desert-oasis-village',
+    name: 'Desert Oasis Village',
+    componentName: 'DesertOasisVillage',
+    fileName: 'DesertOasisVillage.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Layered sandstone desert island with a central adobe fortress and ladder, domed mudbrick houses with awnings and rugs, turquoise oasis pool with cascading waterfalls and rotating waterwheel, palm groves, carved cave openings, sandstone stairs, ruined arches, tent, campfire, pottery and cacti.',
+    tags: ['desert', 'oasis', 'adobe', 'palms', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_desert_oasis_village_1798656338577.jpg',
+    component: DesertOasisVillage,
+    sourceCode: desertOasisVillageCode,
+    usageSnippet: `import { DesertOasisVillage } from './components/DesertOasisVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <DesertOasisVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'sakura-torii-shrine',
+    name: 'Sakura Torii Shrine',
+    componentName: 'SakuraToriiShrine',
+    fileName: 'SakuraToriiShrine.tsx',
+    category: 'Props & Trees',
+    description:
+      'Floating woodland island with a hilltop Japanese shrine and red torii gates, red staircases, pink cherry blossom trees with drifting petals, waterfall-fed koi pond with arched wooden bridge and waterwheel, stone lanterns, tea house, bamboo grove and wooden watchtower.',
+    tags: ['sakura', 'torii', 'shrine', 'koi', 'bridge'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_sakura_torii_shrine_1798656341372.jpg',
+    component: SakuraToriiShrine,
+    sourceCode: sakuraToriiShrineCode,
+    usageSnippet: `import { SakuraToriiShrine } from './components/SakuraToriiShrine';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SakuraToriiShrine
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'pirate-skull-cove',
+    name: 'Pirate Skull Cove',
+    componentName: 'PirateSkullCove',
+    fileName: 'PirateSkullCove.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Tropical cove slab with a giant faceted skull cliff, moored pirate ship with billowing sails and rigging, waterfall, rope bridge to a tree watchtower, stilt huts with stairs, docks, rowboat, treasure chest, campfire, palms, underwater coral, golden treasure caves and circling gulls.',
+    tags: ['pirate', 'skull', 'ship', 'treasure', 'cove'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_pirate_skull_cove_1798656344645.jpg',
+    component: PirateSkullCove,
+    sourceCode: pirateSkullCoveCode,
+    usageSnippet: `import { PirateSkullCove } from './components/PirateSkullCove';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <PirateSkullCove
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'windmill-farm-valley',
+    name: 'Windmill Farm Valley',
+    componentName: 'WindmillFarmValley',
+    fileName: 'WindmillFarmValley.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Rolling farmland slab with three spinning wind turbines on a back hill, stone-arch stream bridge and waterwheel, red barn with silo, white farmhouse and rotating Dutch windmill, wheat, corn and sunflower fields, fenced pasture with cows and sheep, tractor, hay bales, cart, utility poles and flying birds.',
+    tags: ['farm', 'windmill', 'turbines', 'barn', 'fields'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_windmill_farm_valley_1798656347695.jpg',
+    component: WindmillFarmValley,
+    sourceCode: windmillFarmValleyCode,
+    usageSnippet: `import { WindmillFarmValley } from './components/WindmillFarmValley';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <WindmillFarmValley
         playing={true}
         speed={1}
         skyMode="day"

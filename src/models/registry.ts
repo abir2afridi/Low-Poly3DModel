@@ -33,6 +33,18 @@ import snowySkiCabinCode from './items/SnowySkiCabin.tsx?raw';
 import { WindmillTulipValley } from './items/WindmillTulipValley';
 import windmillTulipValleyCode from './items/WindmillTulipValley.tsx?raw';
 
+import { MedievalCastleKeep } from './items/MedievalCastleKeep';
+import medievalCastleKeepCode from './items/MedievalCastleKeep.tsx?raw';
+
+import { VolcanoObservatory } from './items/VolcanoObservatory';
+import volcanoObservatoryCode from './items/VolcanoObservatory.tsx?raw';
+
+import { HarborFishingPier } from './items/HarborFishingPier';
+import harborFishingPierCode from './items/HarborFishingPier.tsx?raw';
+
+import { TreehouseHideout } from './items/TreehouseHideout';
+import treehouseHideoutCode from './items/TreehouseHideout.tsx?raw';
+
 export const MODEL_REGISTRY: ModelEntry[] = [
   {
     id: 'floating-island',
@@ -363,6 +375,130 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <WindmillTulipValley
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'medieval-castle-keep',
+    name: 'Medieval Castle Keep',
+    componentName: 'MedievalCastleKeep',
+    fileName: 'MedievalCastleKeep.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Hilltop low-poly stone castle surrounded by a sparkling blue moat: four corner watchtowers with indigo conical roofs and fluttering crimson pennants, raised central keep, wooden drawbridge, flickering gate torch sconces, pine trees, and a wooden market cart.',
+    tags: ['castle', 'medieval', 'moat', 'towers', 'fantasy'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_medieval_castle_1798630460514.jpg',
+    component: MedievalCastleKeep,
+    sourceCode: medievalCastleKeepCode,
+    usageSnippet: `import { MedievalCastleKeep } from './components/MedievalCastleKeep';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MedievalCastleKeep
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'volcano-observatory',
+    name: 'Volcano Observatory',
+    componentName: 'VolcanoObservatory',
+    fileName: 'VolcanoObservatory.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Octagonal basalt volcanic diorama with glowing orange lava crater, winding magma stream, rising ember particles, and a sleek white domed astronomical observatory with a slowly rotating telescope, blinking red antenna beacon, warm windows, and steel catwalk.',
+    tags: ['volcano', 'lava', 'observatory', 'telescope', 'night'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_volcano_observatory_1798630454903.jpg',
+    component: VolcanoObservatory,
+    sourceCode: volcanoObservatoryCode,
+    usageSnippet: `import { VolcanoObservatory } from './components/VolcanoObservatory';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <VolcanoObservatory
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'harbor-fishing-pier',
+    name: 'Harbor Fishing Pier',
+    componentName: 'HarborFishingPier',
+    fileName: 'HarborFishingPier.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Coastal low-poly fishing harbor on a translucent faceted ocean slab: three colorful clapboard fisherman shacks (blue, yellow, red) with glowing windows and chimneys, L-shaped wooden pier on pilings, dockside crane, glowing brass harbor lamps, and two bobbing wooden fishing boats.',
+    tags: ['harbor', 'pier', 'boats', 'fishing', 'ocean'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_harbor_pier_1798630477480.jpg',
+    component: HarborFishingPier,
+    sourceCode: harborFishingPierCode,
+    usageSnippet: `import { HarborFishingPier } from './components/HarborFishingPier';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <HarborFishingPier
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'treehouse-hideout',
+    name: 'Treehouse Forest Hideout',
+    componentName: 'TreehouseHideout',
+    fileName: 'TreehouseHideout.tsx',
+    category: 'Props & Trees',
+    description:
+      'Octagonal layered woodland plinth with a babbling blue brook and red toadstools: giant gnarled oak with green-and-gold canopy puffs cradling a cozy wooden treehouse, wrap-around balcony, rope ladder, glowing attic window, hanging lanterns, gently swinging branch swing, and night fireflies.',
+    tags: ['treehouse', 'forest', 'oak', 'swing', 'fireflies'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_treehouse_hideout_1798630484629.jpg',
+    component: TreehouseHideout,
+    sourceCode: treehouseHideoutCode,
+    usageSnippet: `import { TreehouseHideout } from './components/TreehouseHideout';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TreehouseHideout
         playing={true}
         speed={1}
         skyMode="day"

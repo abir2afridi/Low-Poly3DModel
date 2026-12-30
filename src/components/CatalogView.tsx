@@ -192,8 +192,18 @@ export function CatalogView({ models, onSelectModel, onOpenGuide }: CatalogViewP
                   className="flex flex-1 flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500"
                 >
                   {/* Thumbnail Preview */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    {imgFailed ? (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#eef1f6] dark:bg-slate-800">
+                    {!model.previewImage ? (
+                      <div className="pointer-events-none h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]">
+                        <model.component
+                          playing={false}
+                          skyMode="day"
+                          weather="clear"
+                          stageTheme="light"
+                          className="h-full w-full"
+                        />
+                      </div>
+                    ) : imgFailed ? (
                       <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 text-slate-500 dark:text-slate-400">
                         <Box className="h-8 w-8" />
                         <span className="text-xs font-medium">{model.componentName}</span>

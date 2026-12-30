@@ -27,6 +27,12 @@ import lighthouseCoveCode from './items/LighthouseCove.tsx?raw';
 import { DesertOasisCamp } from './items/DesertOasisCamp';
 import desertOasisCampCode from './items/DesertOasisCamp.tsx?raw';
 
+import { SnowySkiCabin } from './items/SnowySkiCabin';
+import snowySkiCabinCode from './items/SnowySkiCabin.tsx?raw';
+
+import { WindmillTulipValley } from './items/WindmillTulipValley';
+import windmillTulipValleyCode from './items/WindmillTulipValley.tsx?raw';
+
 export const MODEL_REGISTRY: ModelEntry[] = [
   {
     id: 'floating-island',
@@ -295,6 +301,68 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <DesertOasisCamp
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'snowy-ski-cabin',
+    name: 'Snowy Ski Cabin',
+    componentName: 'SnowySkiCabin',
+    fileName: 'SnowySkiCabin.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Winter alpine diorama on a rock-and-frost cutaway plinth: sculpted snowdrifts, frozen ice pond, cozy A-frame timber ski cabin with snow-blanketed roof, glowing amber windows, stone chimney puffing smoke, leaning skis, stacked firewood, red sled, snow-dusted spruce trees, and gentle falling snow that builds into a blizzard in rain/storm mode.',
+    tags: ['snow', 'cabin', 'winter', 'ski', 'fireplace'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_snowy_ski_cabin_1798630301429.jpg',
+    component: SnowySkiCabin,
+    sourceCode: snowySkiCabinCode,
+    usageSnippet: `import { SnowySkiCabin } from './components/SnowySkiCabin';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowySkiCabin
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'windmill-tulip-valley',
+    name: 'Windmill Tulip Valley',
+    componentName: 'WindmillTulipValley',
+    fileName: 'WindmillTulipValley.tsx',
+    category: 'Props & Trees',
+    description:
+      'Octagonal countryside diorama with soil-and-slate cutaway strata and a winding blue canal spanned by a wooden footbridge: a cream-and-terracotta Dutch windmill with smoothly rotating wooden sail blades, striped rows of vibrant red, yellow, pink, and purple tulips, a white picket fence, leafy rounded trees, and warm garden lamp glow at night.',
+    tags: ['windmill', 'tulips', 'canal', 'bridge', 'countryside'],
+    difficulty: 'Intermediate',
+    previewImage: '/src/assets/images/preview_windmill_tulip_valley_1798630308648.jpg',
+    component: WindmillTulipValley,
+    sourceCode: windmillTulipValleyCode,
+    usageSnippet: `import { WindmillTulipValley } from './components/WindmillTulipValley';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <WindmillTulipValley
         playing={true}
         speed={1}
         skyMode="day"

@@ -198,6 +198,87 @@ import snowyZenOnsenCode from './items/SnowyZenOnsen.tsx?raw';
 import { MountainStarObservatory } from './items/MountainStarObservatory';
 import mountainStarObservatoryCode from './items/MountainStarObservatory.tsx?raw';
 
+import { LighthouseWindmillHarbor } from './items/LighthouseWindmillHarbor';
+import lighthouseWindmillHarborCode from './items/LighthouseWindmillHarbor.tsx?raw';
+
+import { SnowyAlpineHamlet } from './items/SnowyAlpineHamlet';
+import snowyAlpineHamletCode from './items/SnowyAlpineHamlet.tsx?raw';
+
+import { DesertCanyonVillage } from './items/DesertCanyonVillage';
+import desertCanyonVillageCode from './items/DesertCanyonVillage.tsx?raw';
+
+import { SakuraWaterfallShrine } from './items/SakuraWaterfallShrine';
+import sakuraWaterfallShrineCode from './items/SakuraWaterfallShrine.tsx?raw';
+
+import { SkullRockIsland } from './items/SkullRockIsland';
+import skullRockIslandCode from './items/SkullRockIsland.tsx?raw';
+
+import { EruptingLavaIsland } from './items/EruptingLavaIsland';
+import eruptingLavaIslandCode from './items/EruptingLavaIsland.tsx?raw';
+
+import { GiantTreeHideout } from './items/GiantTreeHideout';
+import giantTreeHideoutCode from './items/GiantTreeHideout.tsx?raw';
+
+import { OrbitalScienceStation } from './items/OrbitalScienceStation';
+import orbitalScienceStationCode from './items/OrbitalScienceStation.tsx?raw';
+
+import { StoneViaductValley } from './items/StoneViaductValley';
+import stoneViaductValleyCode from './items/StoneViaductValley.tsx?raw';
+
+import { HilltopCastleVillage } from './items/HilltopCastleVillage';
+import hilltopCastleVillageCode from './items/HilltopCastleVillage.tsx?raw';
+
+import { TurquoiseLighthouseBay } from './items/TurquoiseLighthouseBay';
+import turquoiseLighthouseBayCode from './items/TurquoiseLighthouseBay.tsx?raw';
+
+import { SteampunkWindmillPort } from './items/SteampunkWindmillPort';
+import steampunkWindmillPortCode from './items/SteampunkWindmillPort.tsx?raw';
+
+import { CrystalDomeGarden } from './items/CrystalDomeGarden';
+import crystalDomeGardenCode from './items/CrystalDomeGarden.tsx?raw';
+
+import { BrickRiverTown } from './items/BrickRiverTown';
+import brickRiverTownCode from './items/BrickRiverTown.tsx?raw';
+
+import { JungleWaterfallPyramid } from './items/JungleWaterfallPyramid';
+import jungleWaterfallPyramidCode from './items/JungleWaterfallPyramid.tsx?raw';
+
+import { NeonNightMetropolis } from './items/NeonNightMetropolis';
+import neonNightMetropolisCode from './items/NeonNightMetropolis.tsx?raw';
+
+import { MediterraneanCliffTown } from './items/MediterraneanCliffTown';
+import mediterraneanCliffTownCode from './items/MediterraneanCliffTown.tsx?raw';
+
+import { TerracedRiceVillage } from './items/TerracedRiceVillage';
+import terracedRiceVillageCode from './items/TerracedRiceVillage.tsx?raw';
+
+import { ClockworkBrassTower } from './items/ClockworkBrassTower';
+import clockworkBrassTowerCode from './items/ClockworkBrassTower.tsx?raw';
+
+import { UnderwaterBiodome } from './items/UnderwaterBiodome';
+import underwaterBiodomeCode from './items/UnderwaterBiodome.tsx?raw';
+
+import { DesertOasisCity } from './items/DesertOasisCity';
+import desertOasisCityCode from './items/DesertOasisCity.tsx?raw';
+
+import { SnowyTimberLodge } from './items/SnowyTimberLodge';
+import snowyTimberLodgeCode from './items/SnowyTimberLodge.tsx?raw';
+
+import { PagodaSakuraGarden } from './items/PagodaSakuraGarden';
+import pagodaSakuraGardenCode from './items/PagodaSakuraGarden.tsx?raw';
+
+import { IronworksMiningFort } from './items/IronworksMiningFort';
+import ironworksMiningFortCode from './items/IronworksMiningFort.tsx?raw';
+
+import { FrozenVillageSquare } from './items/FrozenVillageSquare';
+import frozenVillageSquareCode from './items/FrozenVillageSquare.tsx?raw';
+
+import { PalmLagoonOasis } from './items/PalmLagoonOasis';
+import palmLagoonOasisCode from './items/PalmLagoonOasis.tsx?raw';
+
+import { GrandOakSanctuary } from './items/GrandOakSanctuary';
+import grandOakSanctuaryCode from './items/GrandOakSanctuary.tsx?raw';
+
 export const MODEL_REGISTRY: ModelEntry[] = [
   {
     id: 'floating-island',
@@ -2233,6 +2314,843 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <MountainStarObservatory
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'lighthouse-windmill-harbor',
+    name: 'Lighthouse Windmill Harbor',
+    componentName: 'LighthouseWindmillHarbor',
+    fileName: 'LighthouseWindmillHarbor.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Round island harbor with a striped lighthouse, rotating windmill, clapboard cottage, wooden piers, two fishing boats, lagoon and waterfalls.',
+    tags: ['lighthouse', 'windmill', 'harbor', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_lighthouse_windmill_harbor_1798660167483.jpg',
+    component: LighthouseWindmillHarbor,
+    sourceCode: lighthouseWindmillHarborCode,
+    usageSnippet: `import { LighthouseWindmillHarbor } from './components/LighthouseWindmillHarbor';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <LighthouseWindmillHarbor
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'snowy-alpine-hamlet',
+    name: 'Snowy Alpine Hamlet',
+    componentName: 'SnowyAlpineHamlet',
+    fileName: 'SnowyAlpineHamlet.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Snowy alpine island with a timber lodge, two cottages, snow-capped peak, frozen pond, footbridge, snowmen, snowy pines and waterfalls.',
+    tags: ['snow', 'hamlet', 'pond', 'pines'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_snowy_alpine_hamlet_1798660169454.jpg',
+    component: SnowyAlpineHamlet,
+    sourceCode: snowyAlpineHamletCode,
+    usageSnippet: `import { SnowyAlpineHamlet } from './components/SnowyAlpineHamlet';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowyAlpineHamlet
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'desert-canyon-village',
+    name: 'Desert Canyon Village',
+    componentName: 'DesertCanyonVillage',
+    fileName: 'DesertCanyonVillage.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Layered red canyon island with adobe houses, oasis pool, sandstone steps, striped market stall, palm groves, campfire and waterfall.',
+    tags: ['desert', 'canyon', 'village', 'oasis'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_desert_canyon_village_1798660171257.jpg',
+    component: DesertCanyonVillage,
+    sourceCode: desertCanyonVillageCode,
+    usageSnippet: `import { DesertCanyonVillage } from './components/DesertCanyonVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <DesertCanyonVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'sakura-waterfall-shrine',
+    name: 'Sakura Waterfall Shrine',
+    componentName: 'SakuraWaterfallShrine',
+    fileName: 'SakuraWaterfallShrine.tsx',
+    category: 'Props & Trees',
+    description:
+      'Cherry-blossom island with a three-tier pagoda, red bridge over a koi pond, stone lanterns, sakura trees and twin waterfalls.',
+    tags: ['sakura', 'pagoda', 'shrine', 'koi'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sakura_waterfall_shrine_1798660173411.jpg',
+    component: SakuraWaterfallShrine,
+    sourceCode: sakuraWaterfallShrineCode,
+    usageSnippet: `import { SakuraWaterfallShrine } from './components/SakuraWaterfallShrine';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SakuraWaterfallShrine
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'skull-rock-island',
+    name: 'Skull Rock Island',
+    componentName: 'SkullRockIsland',
+    fileName: 'SkullRockIsland.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Pirate island with a giant faceted skull rock, stilt huts, rope bridge, treasure pool, rowboat, campfire, palms and waterfalls.',
+    tags: ['pirate', 'skull', 'treasure', 'lagoon'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_skull_rock_island_1798660175359.jpg',
+    component: SkullRockIsland,
+    sourceCode: skullRockIslandCode,
+    usageSnippet: `import { SkullRockIsland } from './components/SkullRockIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SkullRockIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'erupting-lava-island',
+    name: 'Erupting Lava Island',
+    componentName: 'EruptingLavaIsland',
+    fileName: 'EruptingLavaIsland.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Dark volcanic island with an erupting crater, glowing lava streams and pool, outpost buildings, smokestack, pines and waterfall.',
+    tags: ['volcano', 'lava', 'outpost', 'fire'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_erupting_lava_island_1798660177294.jpg',
+    component: EruptingLavaIsland,
+    sourceCode: eruptingLavaIslandCode,
+    usageSnippet: `import { EruptingLavaIsland } from './components/EruptingLavaIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <EruptingLavaIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'giant-tree-hideout',
+    name: 'Giant Tree Hideout',
+    componentName: 'GiantTreeHideout',
+    fileName: 'GiantTreeHideout.tsx',
+    category: 'Props & Trees',
+    description:
+      'Giant banyan tree with sprawling roots, two wooden cabins, rope bridge, hanging lanterns, pond, campfire, canopy puffs and waterfalls.',
+    tags: ['tree', 'banyan', 'cabins', 'lanterns'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_giant_tree_hideout_1798660179356.jpg',
+    component: GiantTreeHideout,
+    sourceCode: giantTreeHideoutCode,
+    usageSnippet: `import { GiantTreeHideout } from './components/GiantTreeHideout';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <GiantTreeHideout
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'orbital-science-station',
+    name: 'Orbital Science Station',
+    componentName: 'OrbitalScienceStation',
+    fileName: 'OrbitalScienceStation.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Dark orbital research platform with a glowing glass dome, satellite dishes, lab modules, animated orbiting satellite and blue lighting.',
+    tags: ['space', 'station', 'dome', 'satellite'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_orbital_science_station_1798660181500.jpg',
+    component: OrbitalScienceStation,
+    sourceCode: orbitalScienceStationCode,
+    usageSnippet: `import { OrbitalScienceStation } from './components/OrbitalScienceStation';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <OrbitalScienceStation
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'stone-viaduct-valley',
+    name: 'Stone Viaduct Valley',
+    componentName: 'StoneViaductValley',
+    fileName: 'StoneViaductValley.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Green valley island with a multi-arch stone viaduct and animated train, river pond, alpine cottages, snowy pines and waterfalls.',
+    tags: ['railway', 'viaduct', 'train', 'valley'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_stone_viaduct_valley_1798660183713.jpg',
+    component: StoneViaductValley,
+    sourceCode: stoneViaductValleyCode,
+    usageSnippet: `import { StoneViaductValley } from './components/StoneViaductValley';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <StoneViaductValley
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'hilltop-castle-village',
+    name: 'Hilltop Castle Village',
+    componentName: 'HilltopCastleVillage',
+    fileName: 'HilltopCastleVillage.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Hilltop stone castle with four turreted towers and banners above a timber village, stairway, pond, campfire, pines and waterfalls.',
+    tags: ['castle', 'hilltop', 'village', 'waterfalls'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_hilltop_castle_village_1798660185836.jpg',
+    component: HilltopCastleVillage,
+    sourceCode: hilltopCastleVillageCode,
+    usageSnippet: `import { HilltopCastleVillage } from './components/HilltopCastleVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <HilltopCastleVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'turquoise-lighthouse-bay',
+    name: 'Turquoise Lighthouse Bay',
+    componentName: 'TurquoiseLighthouseBay',
+    fileName: 'TurquoiseLighthouseBay.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Circular turquoise bay with a striped lighthouse on a rocky point, seaside cottages, piers, two boats, palms and waterfalls.',
+    tags: ['lighthouse', 'bay', 'boats', 'palms'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_turquoise_lighthouse_bay_1798660187658.jpg',
+    component: TurquoiseLighthouseBay,
+    sourceCode: turquoiseLighthouseBayCode,
+    usageSnippet: `import { TurquoiseLighthouseBay } from './components/TurquoiseLighthouseBay';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TurquoiseLighthouseBay
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'steampunk-windmill-port',
+    name: 'Steampunk Windmill Port',
+    componentName: 'SteampunkWindmillPort',
+    fileName: 'SteampunkWindmillPort.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Steampunk port island with a tall rotating windmill, brass tower, bobbing airship, rope bridge, workshop, crates and waterfall.',
+    tags: ['steampunk', 'windmill', 'airship', 'brass'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_steampunk_windmill_port_1798660189513.jpg',
+    component: SteampunkWindmillPort,
+    sourceCode: steampunkWindmillPortCode,
+    usageSnippet: `import { SteampunkWindmillPort } from './components/SteampunkWindmillPort';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SteampunkWindmillPort
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'crystal-dome-garden',
+    name: 'Crystal Dome Garden',
+    componentName: 'CrystalDomeGarden',
+    fileName: 'CrystalDomeGarden.tsx',
+    category: 'Props & Trees',
+    description:
+      'Botanical island with a translucent geodesic glass dome over plants, flower beds, arched footbridge, pond, campfire and waterfalls.',
+    tags: ['greenhouse', 'dome', 'garden', 'bridge'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_crystal_dome_garden_1798660191571.jpg',
+    component: CrystalDomeGarden,
+    sourceCode: crystalDomeGardenCode,
+    usageSnippet: `import { CrystalDomeGarden } from './components/CrystalDomeGarden';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <CrystalDomeGarden
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'brick-river-town',
+    name: 'Brick River Town',
+    componentName: 'BrickRiverTown',
+    fileName: 'BrickRiverTown.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Red-brick canal town with gabled houses, two stone arch bridges, moored boats, trees and waterfalls.',
+    tags: ['canal', 'brick-town', 'bridges', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_brick_river_town_1798660193511.jpg',
+    component: BrickRiverTown,
+    sourceCode: brickRiverTownCode,
+    usageSnippet: `import { BrickRiverTown } from './components/BrickRiverTown';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <BrickRiverTown
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'jungle-waterfall-pyramid',
+    name: 'Jungle Waterfall Pyramid',
+    componentName: 'JungleWaterfallPyramid',
+    fileName: 'JungleWaterfallPyramid.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Overgrown five-tier jungle pyramid with golden crest, wide stairs, lily-pad lagoon, explorer tent, palms and waterfalls.',
+    tags: ['jungle', 'pyramid', 'tent', 'lily-pad'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_jungle_waterfall_pyramid_1798660195933.jpg',
+    component: JungleWaterfallPyramid,
+    sourceCode: jungleWaterfallPyramidCode,
+    usageSnippet: `import { JungleWaterfallPyramid } from './components/JungleWaterfallPyramid';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <JungleWaterfallPyramid
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'neon-night-metropolis',
+    name: 'Neon Night Metropolis',
+    componentName: 'NeonNightMetropolis',
+    fileName: 'NeonNightMetropolis.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Nighttime neon metropolis with five glowing towers, illuminated signage, canal piers, bobbing boats and waterfall.',
+    tags: ['cyberpunk', 'neon', 'city', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_neon_night_metropolis_1798660198376.jpg',
+    component: NeonNightMetropolis,
+    sourceCode: neonNightMetropolisCode,
+    usageSnippet: `import { NeonNightMetropolis } from './components/NeonNightMetropolis';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <NeonNightMetropolis
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'mediterranean-cliff-town',
+    name: 'Mediterranean Cliff Town',
+    componentName: 'MediterraneanCliffTown',
+    fileName: 'MediterraneanCliffTown.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Sunlit Mediterranean cliff town with white stucco houses, terracotta roofs, bell tower, turquoise harbor, boats, palms and stalls.',
+    tags: ['mediterranean', 'cliff', 'harbor', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mediterranean_cliff_town_1798660201326.jpg',
+    component: MediterraneanCliffTown,
+    sourceCode: mediterraneanCliffTownCode,
+    usageSnippet: `import { MediterraneanCliffTown } from './components/MediterraneanCliffTown';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MediterraneanCliffTown
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'terraced-rice-village',
+    name: 'Terraced Rice Village',
+    componentName: 'TerracedRiceVillage',
+    fileName: 'TerracedRiceVillage.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Round terraced hill island with a two-tier pagoda at the summit, long staircase, pond, cottage, campfire and waterfalls.',
+    tags: ['rice-terraces', 'pagoda', 'village'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terraced_rice_village_1798660202594.jpg',
+    component: TerracedRiceVillage,
+    sourceCode: terracedRiceVillageCode,
+    usageSnippet: `import { TerracedRiceVillage } from './components/TerracedRiceVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracedRiceVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'clockwork-brass-tower',
+    name: 'Clockwork Brass Tower',
+    componentName: 'ClockworkBrassTower',
+    fileName: 'ClockworkBrassTower.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Brass clockwork tower with a glowing clock face, two rotating side gears, workshop cottage, rope bridge and campfire.',
+    tags: ['clockwork', 'brass', 'gears', 'tower'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_clockwork_brass_tower_1798660204560.jpg',
+    component: ClockworkBrassTower,
+    sourceCode: clockworkBrassTowerCode,
+    usageSnippet: `import { ClockworkBrassTower } from './components/ClockworkBrassTower';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ClockworkBrassTower
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'underwater-biodome',
+    name: 'Underwater Biodome',
+    componentName: 'UnderwaterBiodome',
+    fileName: 'UnderwaterBiodome.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Translucent ocean cutaway cube with three connected glass biodomes, animated yellow submarine, coral and swimming fish.',
+    tags: ['underwater', 'biodome', 'submarine', 'coral'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_underwater_biodome_1798660206597.jpg',
+    component: UnderwaterBiodome,
+    sourceCode: underwaterBiodomeCode,
+    usageSnippet: `import { UnderwaterBiodome } from './components/UnderwaterBiodome';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <UnderwaterBiodome
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'desert-oasis-city',
+    name: 'Desert Oasis City',
+    componentName: 'DesertOasisCity',
+    fileName: 'DesertOasisCity.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Sandstone oasis city with a domed adobe palace, turquoise pool, two colorful market stalls, palm groves, campfire and waterfall.',
+    tags: ['desert', 'oasis', 'city', 'palms'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_desert_oasis_city_1798660208457.jpg',
+    component: DesertOasisCity,
+    sourceCode: desertOasisCityCode,
+    usageSnippet: `import { DesertOasisCity } from './components/DesertOasisCity';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <DesertOasisCity
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'snowy-timber-lodge',
+    name: 'Snowy Timber Lodge',
+    componentName: 'SnowyTimberLodge',
+    fileName: 'SnowyTimberLodge.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Snowy island with a large timber lodge, snow roof, chimney smoke, frozen pond, footbridge, snowy pines and waterfalls.',
+    tags: ['snow', 'lodge', 'pond', 'pines'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_snowy_timber_lodge_1798660210242.jpg',
+    component: SnowyTimberLodge,
+    sourceCode: snowyTimberLodgeCode,
+    usageSnippet: `import { SnowyTimberLodge } from './components/SnowyTimberLodge';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowyTimberLodge
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'pagoda-sakura-garden',
+    name: 'Pagoda Sakura Garden',
+    componentName: 'PagodaSakuraGarden',
+    fileName: 'PagodaSakuraGarden.tsx',
+    category: 'Props & Trees',
+    description:
+      'Japanese garden island with a two-tier pagoda, red arched bridge over a koi pond, sakura trees, tea house and lanterns.',
+    tags: ['pagoda', 'sakura', 'bridge', 'lanterns'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_pagoda_sakura_garden_1798660212422.jpg',
+    component: PagodaSakuraGarden,
+    sourceCode: pagodaSakuraGardenCode,
+    usageSnippet: `import { PagodaSakuraGarden } from './components/PagodaSakuraGarden';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <PagodaSakuraGarden
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'ironworks-mining-fort',
+    name: 'Ironworks Mining Fort',
+    componentName: 'IronworksMiningFort',
+    fileName: 'IronworksMiningFort.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Dark ironworks fortress with twin smoking chimneys, rotating giant gear, workshop, stairs, slag pond and campfire.',
+    tags: ['ironworks', 'mining', 'gears', 'smokestacks'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_ironworks_mining_fort_1798660214401.jpg',
+    component: IronworksMiningFort,
+    sourceCode: ironworksMiningFortCode,
+    usageSnippet: `import { IronworksMiningFort } from './components/IronworksMiningFort';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <IronworksMiningFort
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'frozen-village-square',
+    name: 'Frozen Village Square',
+    componentName: 'FrozenVillageSquare',
+    fileName: 'FrozenVillageSquare.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Snowy village ringing a frozen central pond with timber cabins, two snowmen, snowy pines, footbridge and waterfalls.',
+    tags: ['snow', 'village', 'ice-rink', 'snowmen'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_frozen_village_square_1798660217144.jpg',
+    component: FrozenVillageSquare,
+    sourceCode: frozenVillageSquareCode,
+    usageSnippet: `import { FrozenVillageSquare } from './components/FrozenVillageSquare';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <FrozenVillageSquare
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'palm-lagoon-oasis',
+    name: 'Palm Lagoon Oasis',
+    componentName: 'PalmLagoonOasis',
+    fileName: 'PalmLagoonOasis.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Round desert oasis lagoon ringed by six palm trees, adobe cottages, rowboat, campfire and crates.',
+    tags: ['oasis', 'lagoon', 'palms', 'boat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_palm_lagoon_oasis_1798660219084.jpg',
+    component: PalmLagoonOasis,
+    sourceCode: palmLagoonOasisCode,
+    usageSnippet: `import { PalmLagoonOasis } from './components/PalmLagoonOasis';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <PalmLagoonOasis
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'grand-oak-sanctuary',
+    name: 'Grand Oak Sanctuary',
+    componentName: 'GrandOakSanctuary',
+    fileName: 'GrandOakSanctuary.tsx',
+    category: 'Props & Trees',
+    description:
+      'Giant oak island with sprawling roots, elevated treehouse, long wooden staircase, twin canopy clusters, pond, campfire and hanging lanterns.',
+    tags: ['oak', 'treehouse', 'stairs', 'lanterns'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_grand_oak_sanctuary_1798660221126.jpg',
+    component: GrandOakSanctuary,
+    sourceCode: grandOakSanctuaryCode,
+    usageSnippet: `import { GrandOakSanctuary } from './components/GrandOakSanctuary';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <GrandOakSanctuary
         playing={true}
         speed={1}
         skyMode="day"

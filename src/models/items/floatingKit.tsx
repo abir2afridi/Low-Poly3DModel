@@ -319,3 +319,86 @@ export function addCampfire(k: Kit, x: number, y: number, z: number, s = 1) {
   k.addCyl(k.root, 0.02 * s, 0.16 * s, 0.34 * s, 6, x, y + 0.2 * s, z, '#ff9b2c', { emissive: 0.45 });
   k.addGlow(x, y + 0.3 * s, z, 0.8 * s, 0.35);
 }
+
+export function addRoundBase(k: Kit, opts: FloatingBaseOpts = {}) {
+  const R = opts.half ?? 5.7;
+  const SEG = 28;
+  const topC = opts.top ?? '#84ac56';
+  const soilC = opts.soil ?? '#a47c55';
+  const rockC = opts.rock ?? '#7a7168';
+  const deepC = opts.deep ?? '#5a514a';
+  const bottomY = -(opts.underside ?? 2.9);
+  const pos: number[] = [];
+  const col: number[] = [];
+  const rows: Array<[number, number, string, string]> = [
+    [0.0, 1.0, topC, topC],
+    [-0.25, 1.015, opts.snow ? '#e6eff5' : soilC, opts.snow ? '#dce8f0' : soilC],
+    [-0.72, 1.02, soilC, rockC],
+    [-1.32, 0.95, rockC, deepC],
+    [-1.95, 0.72, deepC, deepC],
+  ];
+  for (let i = 0; i < rows.length - 1; i++) {
+    const [ya, fa, ca, cb] = rows[i];
+    const [yb, fb, cc, cd] = rows[i + 1];
+    for (let e = 0; e < SEG; e++) {
+      const a0 = (e / SEG) * Math.PI * 2;
+      const a1 = ((e + 1) / SEG) * Math.PI * 2;
+      const j = hash2D(e * 2.3 + i * 1.7, i * 3.1);
+      const cA = varyColor(new THREE.Color(i === 0 ? ca : cc), 0.07, j);
+      const cB = varyColor(new THREE.Color(i <= 1 ? cb : cd), 0.07, j + 0.4);
+      const A = [Math.cos(a0) * R * fa, ya, Math.sin(a0) * R * fa];
+      const B = [Math.cos(a1) * R * fa, ya, Math.sin(a1) * R * fa];
+      const Cc = [Math.cos(a1) * R * fb, yb, Math.sin(a1) * R * fb];
+      const D = [Math.cos(a0) * R * fb, yb, Math.sin(a0) * R * fb];
+      k.pushTri(pos, col, A, B, Cc, cA);
+      k.pushTri(pos, col, A, Cc, D, cB);
+    }
+  }
+  for (let e = 0; e < SEG; e++) {
+    const a0 = (e / SEG) * Math.PI * 2;
+    const a1 = ((e + 1) / SEG) * Math.PI * 2;
+    k.pushTri(pos, col, [Math.cos(a0) * R * 0.72, -1.95, Math.sin(a0) * R * 0.72], [Math.cos(a1) * R * 0.72, -1.95, Math.sin(a1) * R * 0.72], [0.12, bottomY, -0.1], new THREE.Color(deepC));
+  }
+  const side = new THREE.Mesh(k.finishGeo(pos, col), k.vcMat);
+  side.castShadow = true; side.receiveShadow = true; k.root.add(side);
+  // faceted top disk
+  const tPos: number[] = [];
+  const tCol: number[] = [];
+  const NR = 6;
+  for (let r = 0; r < NR; r++) {
+    for (let e = 0; e < SEG; e++) {
+      const a0 = (e / SEG) * Math.PI * 2;
+      const a1 = ((e + 1) / SEG) * Math.PI * 2;
+      const r0 = (r / NR) * R;
+      const r1 = ((r + 1) / NR) * R;
+      const j = hash2D(r * 2.1 + 0.3, e * 1.7);
+      const cc = varyColor(new THREE.Color(j > 0.8 && opts.topAccent ? opts.topAccent : topC), 0.055, j);
+      k.pushQuadUp(tPos, tCol,
+        [Math.cos(a0) * r0, 0.03, Math.sin(a0) * r0],
+        [Math.cos(a1) * r0, 0.03, Math.sin(a1) * r0],
+        [Math.cos(a1) * r1, 0.03, Math.sin(a1) * r1],
+        [Math.cos(a0) * r1, 0.03, Math.sin(a0) * r1], cc);
+    }
+  }
+  k.root.add(new THREE.Mesh(k.finishGeo(tPos, tCol), k.vcMatDS));
+  k.addShadow(0.55, 20);
+  if (opts.roots !== false) {
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + 0.2;
+      const len = 0.5 + hash2D(i, 7.1) * 0.8;
+      k.addRod(k.root, Math.cos(a) * R * 0.94, -0.85, Math.sin(a) * R * 0.94, Math.cos(a) * R * 0.9 + 0.12, -0.85 - len, Math.sin(a) * R * 0.9, 0.03, '#5e422e');
+    }
+  }
+  if (opts.waterfalls) {
+    for (const [x, z, w, h] of opts.waterfalls) {
+      const a = Math.atan2(z, x);
+      addWaterfall(k, Math.cos(a) * R * 0.99, 0.04, Math.sin(a) * R * 0.99, w, h, -a - Math.PI / 2);
+    }
+  }
+  if (opts.clouds !== false) {
+    addCloud(k, -R - 0.5, -1.25, 2.3, 0.8);
+    addCloud(k, R + 0.5, -1.35, 1.6, 0.75);
+    addCloud(k, 0.8, -2.3, R + 0.4, 0.6);
+  }
+  return { R };
+}

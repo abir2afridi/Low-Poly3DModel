@@ -181,7 +181,7 @@ export function ScenePage() {
     fileName: 'CityParkPack.tsx',
     category: 'Vehicles & City',
     description:
-      'Circular asphalt road loop with opposing traffic cars, central park lawn and fountain, benches, rounded park trees, and street lamps that cast warm pools of light at night.',
+      'Isometric low-poly city park on a square concrete plinth: rounded-square asphalt loop with white curbs, dashed lane markings and three driving hatchbacks, an X of sandy paths around a central wooden gazebo, curved flowerbeds, duck pond, small tiered fountain, benches, street lamps, rounded and conifer trees, tiny park-goers and corner entrance benches, with warm lamp glow at night.',
     tags: ['city', 'park', 'cars', 'lamps', 'road'],
     difficulty: 'Intermediate',
     previewImage: '/src/assets/images/preview_city_park_1798467168246.jpg',

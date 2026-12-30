@@ -239,7 +239,7 @@ export function ScenePage() {
     fileName: 'SakuraShrineDiorama.tsx',
     category: 'Nature & Islands',
     description:
-      'Low-poly cherry blossom shrine island on a sculpted cutaway earth-and-slate plinth: a vermilion Shinto shrine with glowing shoji screens, hanging lanterns, ema plaque rack, and incense burner overlooking a turquoise koi pond fed by a stepped waterfall, arched vermilion drum bridge, torii gate entrance, four gnarled sakura trees, bamboo grove, stone lanterns, red parasol tea bench, swimming koi, drifting petals, and night fireflies.',
+      'Low-poly cherry blossom shrine island on a sculpted cutaway earth-and-slate plinth: a vermilion Shinto shrine with slate-blue tiled roof, glowing shoji screens, veranda railing and hanging paper lanterns, a two-tier waterfall cascading down a mossy boulder mountain into a turquoise koi pond, arched vermilion drum bridge, torii gate and stepping-stone path, stone lanterns, four sakura trees, bamboo groves, red parasol tea bench, swimming koi, lotus flowers, drifting petals and night fireflies.',
     tags: ['sakura', 'shrine', 'koi', 'bridge', 'waterfall'],
     difficulty: 'Advanced',
     previewImage: '/src/assets/images/preview_sakura_shrine_1798626657243.jpg',
@@ -270,7 +270,7 @@ export function ScenePage() {
     fileName: 'LighthouseCove.tsx',
     category: 'Nature & Islands',
     description:
-      'Low-poly coastal cliff diorama wrapped by a translucent faceted ocean slab: a red-and-white striped octagonal lighthouse with rotating night beacon beams, a cozy stone keeper cottage with glowing windows and chimney smoke, timber pier with crates and harbor lamp, bobbing red-and-cream fishing boat, coastal pines, shoreline foam, and circling seagulls.',
+      'Low-poly coastal cliff diorama on a chamfered square base cutaway with a translucent teal ocean block: a red-and-white striped lighthouse with balcony gallery and glowing lantern room, a tiled keeper cottage with glowing windows, chimney smoke and crate, winding dirt path, timber pier with crates and harbor lamp, bobbing red-and-cream fishing boat with rigging and fenders, rocky cliff boulders, sandy beach, layered pines, shoreline foam, and circling seagulls.',
     tags: ['lighthouse', 'ocean', 'boat', 'pier', 'seagulls'],
     difficulty: 'Intermediate',
     previewImage: '/src/assets/images/preview_lighthouse_cove_1798626838014.jpg',

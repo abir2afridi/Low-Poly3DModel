@@ -774,8 +774,8 @@ export function MountainRiverCamp({
     pmrem.dispose();
 
     const camera = new THREE.PerspectiveCamera(22, (container.clientWidth || 800) / (container.clientHeight || 600), 0.1, 160);
-    const defaultCamPos = new THREE.Vector3(25.6, 20.0, 25.6);
-    const defaultTarget = new THREE.Vector3(0, 1.5, 0);
+    const defaultCamPos = new THREE.Vector3(31.6, 24.7, 31.6);
+    const defaultTarget = new THREE.Vector3(0, 1.15, 0);
     camera.position.copy(defaultCamPos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -844,7 +844,7 @@ export function MountainRiverCamp({
     soil.receiveShadow = true;
     scene.add(soil);
 
-    const grassSlab = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.22, 12.0), mat(0x68a046, 0.94));
+    const grassSlab = new THREE.Mesh(new THREE.BoxGeometry(12.0, 0.22, 12.0), mat(0x5c9640, 0.94));
     grassSlab.position.y = -0.11;
     grassSlab.receiveShadow = true;
     scene.add(grassSlab);
@@ -853,7 +853,7 @@ export function MountainRiverCamp({
     // Horseshoe of faceted mountain peaks framing the back
     // -----------------------------------------------------------------------
     const darkGreens = [0x2d6b4e, 0x3b7d4c, 0x4d9547, 0x66ab48];
-    const brightGreens = [0x5fa043, 0x76b64a, 0x8ac44e, 0x4e9142];
+    const brightGreens = [0x56983f, 0x69aa46, 0x7cb84a, 0x4a8c40];
     const slateCap = [0x7e95a3, 0xa0b2bc];
     const tealCap = [0x2d5e52, 0x4a7c6a];
 
@@ -861,15 +861,15 @@ export function MountainRiverCamp({
       x: number; z: number; r: number; h: number; seed: number;
       greens: number[]; cap: number[]; capStart?: number; capSplit?: number;
     }> = [
-      { x: -5.6, z: 4.2, r: 2.15, h: 3.7, seed: 1, greens: [0x3e8646, 0x63a848, 0x2d6e4b], cap: tealCap, capStart: 0.52 },
-      { x: -5.45, z: 0.55, r: 2.25, h: 4.8, seed: 2, greens: brightGreens, cap: [0x76b64a, 0x8fc752], capStart: 0.72, capSplit: 2 },
-      { x: -4.9, z: 2.15, r: 1.6, h: 2.9, seed: 3, greens: [0x245c46, 0x2f7050, 0x3d8256], cap: tealCap, capStart: 0.58 },
-      { x: -5.1, z: -2.0, r: 2.0, h: 4.2, seed: 4, greens: [0x3d8545, 0x65aa48, 0x2a704b], cap: [0x8ea2ae, 0x6a8492], capStart: 0.62 },
-      { x: -4.3, z: -4.3, r: 2.5, h: 6.0, seed: 5, greens: [0x4c9644, 0x78b74a, 0x398249], cap: [0x7eb84b, 0x8299a6], capStart: 0.66, capSplit: 0.06 },
-      { x: -2.2, z: -4.5, r: 2.05, h: 4.5, seed: 6, greens: [0x1f4d3f, 0x2a5e4b, 0x357056], cap: slateCap, capStart: 0.58 },
-      { x: -0.9, z: -5.35, r: 2.3, h: 4.8, seed: 7, greens: [0x1d4c42, 0x2b6354, 0x397766], cap: slateCap, capStart: 0.62 },
-      { x: 1.15, z: -5.85, r: 2.2, h: 4.5, seed: 8, greens: [0x2b6c4b, 0x4c9446, 0x69ad47], cap: tealCap, capStart: 0.6 },
-      { x: 3.0, z: -5.1, r: 1.95, h: 3.4, seed: 9, greens: darkGreens, cap: tealCap, capStart: 0.62 },
+      { x: -5.6, z: 4.2, r: 2.2, h: 3.35, seed: 1, greens: [0x3e8646, 0x63a848, 0x2d6e4b], cap: tealCap, capStart: 0.52 },
+      { x: -5.45, z: 0.55, r: 2.3, h: 4.35, seed: 2, greens: brightGreens, cap: [0x76b64a, 0x8fc752], capStart: 0.72, capSplit: 2 },
+      { x: -4.9, z: 2.15, r: 1.65, h: 2.65, seed: 3, greens: [0x245c46, 0x2f7050, 0x3d8256], cap: tealCap, capStart: 0.58 },
+      { x: -5.1, z: -2.0, r: 2.05, h: 3.8, seed: 4, greens: [0x3d8545, 0x65aa48, 0x2a704b], cap: [0x8ea2ae, 0x6a8492], capStart: 0.62 },
+      { x: -4.3, z: -4.3, r: 2.55, h: 5.4, seed: 5, greens: [0x4c9644, 0x78b74a, 0x398249], cap: [0x7eb84b, 0x8299a6], capStart: 0.66, capSplit: 0.06 },
+      { x: -2.2, z: -4.5, r: 2.1, h: 4.1, seed: 6, greens: [0x1f4d3f, 0x2a5e4b, 0x357056], cap: slateCap, capStart: 0.58 },
+      { x: -0.9, z: -5.35, r: 2.35, h: 4.3, seed: 7, greens: [0x1d4c42, 0x2b6354, 0x397766], cap: slateCap, capStart: 0.62 },
+      { x: 1.15, z: -5.85, r: 2.25, h: 4.1, seed: 8, greens: [0x2b6c4b, 0x4c9446, 0x69ad47], cap: tealCap, capStart: 0.6 },
+      { x: 3.0, z: -5.1, r: 2.0, h: 3.1, seed: 9, greens: darkGreens, cap: tealCap, capStart: 0.62 },
     ];
     for (const p of peaks) {
       const m = createPeak({
@@ -900,14 +900,14 @@ export function MountainRiverCamp({
       new THREE.Vector3(5.5, 0, 2.15),
       new THREE.Vector3(7.4, 0, 4.2),
     ]);
-    const riverWidth = (u: number) => 1.32 + u * 0.95 + Math.sin(u * 7) * 0.08;
+    const riverWidth = (u: number) => 1.05 + u * 0.78 + Math.sin(u * 7) * 0.07;
 
     const bankRim = new THREE.Mesh(
       buildRibbon({
         curve: riverCurve,
         segments: 34,
         cross: 3,
-        width: (u) => riverWidth(u) + 0.24,
+        width: (u) => riverWidth(u) + 0.2,
         y: 0.022,
         clamp: 5.96,
         color: (_u, _v, idx) => [0x2c6b5c, 0x2f7363, 0x286254][idx % 3],
@@ -1046,9 +1046,9 @@ export function MountainRiverCamp({
     // Camp: tent, campfire, firewood, sapling, campers, flowers
     // -----------------------------------------------------------------------
     const tent = createTent();
-    tent.position.set(-1.0, 0, 3.45);
+    tent.position.set(-1.05, 0, 3.4);
     tent.rotation.y = -0.35;
-    tent.scale.setScalar(1.22);
+    tent.scale.setScalar(1.45);
     scene.add(tent);
 
     const fire = createCampfire();

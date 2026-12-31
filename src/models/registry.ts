@@ -1,5 +1,68 @@
 import { DEFAULT_MODEL_CONTROLS, type ModelEntry } from './types';
 
+import { Route66CanyonHighway } from './items/Route66CanyonHighway';
+import route66CanyonHighwayCode from './items/Route66CanyonHighway.tsx?raw';
+
+import { ManhattanLibertyHarbor } from './items/ManhattanLibertyHarbor';
+import manhattanLibertyHarborCode from './items/ManhattanLibertyHarbor.tsx?raw';
+
+import { GoldenGateBayCity } from './items/GoldenGateBayCity';
+import goldenGateBayCityCode from './items/GoldenGateBayCity.tsx?raw';
+
+import { YellowstoneGeyserSprings } from './items/YellowstoneGeyserSprings';
+import yellowstoneGeyserSpringsCode from './items/YellowstoneGeyserSprings.tsx?raw';
+
+import { NationalMallCapitol } from './items/NationalMallCapitol';
+import nationalMallCapitolCode from './items/NationalMallCapitol.tsx?raw';
+
+import { GreatWallTerracedTemple } from './items/GreatWallTerracedTemple';
+import greatWallTerracedTempleCode from './items/GreatWallTerracedTemple.tsx?raw';
+
+import { ForbiddenCityPalace } from './items/ForbiddenCityPalace';
+import forbiddenCityPalaceCode from './items/ForbiddenCityPalace.tsx?raw';
+
+import { TerracottaArmyPit } from './items/TerracottaArmyPit';
+import terracottaArmyPitCode from './items/TerracottaArmyPit.tsx?raw';
+
+import { MogaoCliffPagoda } from './items/MogaoCliffPagoda';
+import mogaoCliffPagodaCode from './items/MogaoCliffPagoda.tsx?raw';
+
+import { SummerPalaceLake } from './items/SummerPalaceLake';
+import summerPalaceLakeCode from './items/SummerPalaceLake.tsx?raw';
+
+import { UniversityGamesCampus } from './items/UniversityGamesCampus';
+import universityGamesCampusCode from './items/UniversityGamesCampus.tsx?raw';
+
+import { BangladeshUniversityCampus } from './items/BangladeshUniversityCampus';
+import bangladeshUniversityCampusCode from './items/BangladeshUniversityCampus.tsx?raw';
+
+import { BrickCampusPond } from './items/BrickCampusPond';
+import brickCampusPondCode from './items/BrickCampusPond.tsx?raw';
+
+import { JapaneseCastleKoiGarden } from './items/JapaneseCastleKoiGarden';
+import japaneseCastleKoiGardenCode from './items/JapaneseCastleKoiGarden.tsx?raw';
+
+import { KyotoTerracedTemple } from './items/KyotoTerracedTemple';
+import kyotoTerracedTempleCode from './items/KyotoTerracedTemple.tsx?raw';
+
+import { ItsukushimaToriiShrine } from './items/ItsukushimaToriiShrine';
+import itsukushimaToriiShrineCode from './items/ItsukushimaToriiShrine.tsx?raw';
+
+import { SnowyGasshoHamlet } from './items/SnowyGasshoHamlet';
+import snowyGasshoHamletCode from './items/SnowyGasshoHamlet.tsx?raw';
+
+import { GreatBuddhaBambooTemple } from './items/GreatBuddhaBambooTemple';
+import greatBuddhaBambooTempleCode from './items/GreatBuddhaBambooTemple.tsx?raw';
+
+import { NaraDeerTemple } from './items/NaraDeerTemple';
+import naraDeerTempleCode from './items/NaraDeerTemple.tsx?raw';
+
+import { AutumnMountainShrine } from './items/AutumnMountainShrine';
+import autumnMountainShrineCode from './items/AutumnMountainShrine.tsx?raw';
+
+import { JapaneseCanalMarket } from './items/JapaneseCanalMarket';
+import japaneseCanalMarketCode from './items/JapaneseCanalMarket.tsx?raw';
+
 import { FloatingIsland } from './items/FloatingIsland';
 import floatingIslandCode from './items/FloatingIsland.tsx?raw';
 
@@ -4035,6 +4098,657 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <StarlitFishingCove
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'route66-canyon-highway',
+    name: 'Route 66 Canyon Highway',
+    componentName: 'Route66CanyonHighway',
+    fileName: 'Route66CanyonHighway.tsx',
+    category: 'Nature & Islands',
+    description: 'Red-rock canyon diorama with a winding Route 66 highway, turquoise river, train tunnel, diner and desert mesas.',
+    tags: ['route66', 'canyon', 'desert', 'highway'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_route66_canyon_highway_1798707708929.jpg',
+    component: Route66CanyonHighway,
+    sourceCode: route66CanyonHighwayCode,
+    usageSnippet: `import { Route66CanyonHighway } from './components/Route66CanyonHighway';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <Route66CanyonHighway
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'manhattan-liberty-harbor',
+    name: 'Manhattan Liberty Harbor',
+    componentName: 'ManhattanLibertyHarbor',
+    fileName: 'ManhattanLibertyHarbor.tsx',
+    category: 'Vehicles & City',
+    description: 'Manhattan skyline diorama with the Statue of Liberty, suspension bridge, skyscrapers and harbor ferries.',
+    tags: ['new-york', 'manhattan', 'liberty', 'skyline'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_manhattan_liberty_harbor_1798707709929.jpg',
+    component: ManhattanLibertyHarbor,
+    sourceCode: manhattanLibertyHarborCode,
+    usageSnippet: `import { ManhattanLibertyHarbor } from './components/ManhattanLibertyHarbor';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ManhattanLibertyHarbor
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'golden-gate-bay-city',
+    name: 'Golden Gate Bay City',
+    componentName: 'GoldenGateBayCity',
+    fileName: 'GoldenGateBayCity.tsx',
+    category: 'Vehicles & City',
+    description: 'San Francisco bay diorama with the red Golden Gate Bridge, hillside city, Transamerica pyramid and piers.',
+    tags: ['san-francisco', 'golden-gate', 'bridge', 'bay'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_golden_gate_bay_city_1798707710929.jpg',
+    component: GoldenGateBayCity,
+    sourceCode: goldenGateBayCityCode,
+    usageSnippet: `import { GoldenGateBayCity } from './components/GoldenGateBayCity';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <GoldenGateBayCity
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'yellowstone-geyser-springs',
+    name: 'Yellowstone Geyser Springs',
+    componentName: 'YellowstoneGeyserSprings',
+    fileName: 'YellowstoneGeyserSprings.tsx',
+    category: 'Nature & Islands',
+    description: 'Geothermal park with an erupting geyser, rainbow hot spring, waterfall canyon, pine forest and bison.',
+    tags: ['yellowstone', 'geyser', 'hot-spring', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_yellowstone_geyser_springs_1798707711929.jpg',
+    component: YellowstoneGeyserSprings,
+    sourceCode: yellowstoneGeyserSpringsCode,
+    usageSnippet: `import { YellowstoneGeyserSprings } from './components/YellowstoneGeyserSprings';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <YellowstoneGeyserSprings
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'national-mall-capitol',
+    name: 'National Mall & Capitol',
+    componentName: 'NationalMallCapitol',
+    fileName: 'NationalMallCapitol.tsx',
+    category: 'Vehicles & City',
+    description: 'Washington DC National Mall with the Capitol dome, Washington Monument, Lincoln Memorial and cherry blossom basin.',
+    tags: ['washington', 'capitol', 'national-mall', 'cherry-blossom'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_national_mall_capitol_1798707712929.jpg',
+    component: NationalMallCapitol,
+    sourceCode: nationalMallCapitolCode,
+    usageSnippet: `import { NationalMallCapitol } from './components/NationalMallCapitol';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <NationalMallCapitol
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'great-wall-terraced-temple',
+    name: 'Great Wall & Terraced Temple',
+    componentName: 'GreatWallTerracedTemple',
+    fileName: 'GreatWallTerracedTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Mountain Great Wall with watchtowers, hilltop Chinese temple, terraced rice paddies and canal boats.',
+    tags: ['great-wall', 'china', 'temple', 'terraces'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_great_wall_terraced_temple_1798707713929.jpg',
+    component: GreatWallTerracedTemple,
+    sourceCode: greatWallTerracedTempleCode,
+    usageSnippet: `import { GreatWallTerracedTemple } from './components/GreatWallTerracedTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <GreatWallTerracedTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'forbidden-city-palace',
+    name: 'Forbidden City Palace',
+    componentName: 'ForbiddenCityPalace',
+    fileName: 'ForbiddenCityPalace.tsx',
+    category: 'Vehicles & City',
+    description: 'Beijing imperial palace with red walls, golden tiled halls, marble terraces and a surrounding moat.',
+    tags: ['beijing', 'forbidden-city', 'palace', 'china'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_forbidden_city_palace_1798707714929.jpg',
+    component: ForbiddenCityPalace,
+    sourceCode: forbiddenCityPalaceCode,
+    usageSnippet: `import { ForbiddenCityPalace } from './components/ForbiddenCityPalace';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ForbiddenCityPalace
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terracotta-army-pit',
+    name: 'Terracotta Army Excavation',
+    componentName: 'TerracottaArmyPit',
+    fileName: 'TerracottaArmyPit.tsx',
+    category: 'Vehicles & City',
+    description: 'Qin terracotta warrior excavation pit with rows of clay soldiers, horses, ramps and a traditional gatehouse.',
+    tags: ['terracotta', 'xian', 'archaeology', 'china'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terracotta_army_pit_1798707715929.jpg',
+    component: TerracottaArmyPit,
+    sourceCode: terracottaArmyPitCode,
+    usageSnippet: `import { TerracottaArmyPit } from './components/TerracottaArmyPit';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracottaArmyPit
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mogao-cliff-pagoda',
+    name: 'Mogao Cliff Pagoda',
+    componentName: 'MogaoCliffPagoda',
+    fileName: 'MogaoCliffPagoda.tsx',
+    category: 'Vehicles & City',
+    description: 'Desert cliff cave temple with a red pagoda, camel caravan, oasis stream and sandstone grottoes.',
+    tags: ['dunhuang', 'mogao', 'desert', 'caves', 'camel'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mogao_cliff_pagoda_1798707716929.jpg',
+    component: MogaoCliffPagoda,
+    sourceCode: mogaoCliffPagodaCode,
+    usageSnippet: `import { MogaoCliffPagoda } from './components/MogaoCliffPagoda';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MogaoCliffPagoda
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'summer-palace-lake',
+    name: 'Summer Palace Lake',
+    componentName: 'SummerPalaceLake',
+    fileName: 'SummerPalaceLake.tsx',
+    category: 'Nature & Islands',
+    description: 'Imperial lake garden with a hilltop golden pagoda, long covered corridor, marble arch bridge and dragon boats.',
+    tags: ['summer-palace', 'beijing', 'lake', 'pagoda'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_summer_palace_lake_1798707717929.jpg',
+    component: SummerPalaceLake,
+    sourceCode: summerPalaceLakeCode,
+    usageSnippet: `import { SummerPalaceLake } from './components/SummerPalaceLake';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SummerPalaceLake
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'university-games-campus',
+    name: 'University Games Campus',
+    componentName: 'UniversityGamesCampus',
+    fileName: 'UniversityGamesCampus.tsx',
+    category: 'Vehicles & City',
+    description: 'Modern brick university campus with rooftop gardens, solar panels, central plaza and athletics track.',
+    tags: ['university', 'campus', 'sports', 'modern'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_university_games_campus_1798707718929.jpg',
+    component: UniversityGamesCampus,
+    sourceCode: universityGamesCampusCode,
+    usageSnippet: `import { UniversityGamesCampus } from './components/UniversityGamesCampus';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <UniversityGamesCampus
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'bangladesh-university-campus',
+    name: 'Green University Campus',
+    componentName: 'BangladeshUniversityCampus',
+    fileName: 'BangladeshUniversityCampus.tsx',
+    category: 'Vehicles & City',
+    description: 'Large modern university campus with curved glass tower, amphitheater, twin sports fields, palm boulevard and flags.',
+    tags: ['university', 'bangladesh', 'campus', 'palm'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_bangladesh_university_campus_1798707719929.jpg',
+    component: BangladeshUniversityCampus,
+    sourceCode: bangladeshUniversityCampusCode,
+    usageSnippet: `import { BangladeshUniversityCampus } from './components/BangladeshUniversityCampus';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <BangladeshUniversityCampus
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'brick-campus-pond',
+    name: 'Brick Campus Lake',
+    componentName: 'BrickCampusPond',
+    fileName: 'BrickCampusPond.tsx',
+    category: 'Vehicles & City',
+    description: 'Red-brick university campus around a central koi pond, amphitheater, sports pitch and entrance gate.',
+    tags: ['university', 'campus', 'pond', 'brick'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_brick_campus_pond_1798707720929.jpg',
+    component: BrickCampusPond,
+    sourceCode: brickCampusPondCode,
+    usageSnippet: `import { BrickCampusPond } from './components/BrickCampusPond';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <BrickCampusPond
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'japanese-castle-koi-garden',
+    name: 'Japanese Castle & Koi Garden',
+    componentName: 'JapaneseCastleKoiGarden',
+    fileName: 'JapaneseCastleKoiGarden.tsx',
+    category: 'Vehicles & City',
+    description: 'Tiered white Japanese castle, golden pavilion, red torii, koi pond, arched bridge and water wheel.',
+    tags: ['japan', 'castle', 'koi', 'garden'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_japanese_castle_koi_garden_1798707721929.jpg',
+    component: JapaneseCastleKoiGarden,
+    sourceCode: japaneseCastleKoiGardenCode,
+    usageSnippet: `import { JapaneseCastleKoiGarden } from './components/JapaneseCastleKoiGarden';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <JapaneseCastleKoiGarden
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'kyoto-terraced-temple',
+    name: 'Kyoto Terraced Temple',
+    componentName: 'KyotoTerracedTemple',
+    fileName: 'KyotoTerracedTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Wooden hillside temple hall with five-story pagoda, red bridges, cascading pond and cherry trees.',
+    tags: ['kyoto', 'japan', 'temple', 'pagoda'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_kyoto_terraced_temple_1798707722929.jpg',
+    component: KyotoTerracedTemple,
+    sourceCode: kyotoTerracedTempleCode,
+    usageSnippet: `import { KyotoTerracedTemple } from './components/KyotoTerracedTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <KyotoTerracedTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'itsukushima-torii-shrine',
+    name: 'Itsukushima Torii Shrine',
+    componentName: 'ItsukushimaToriiShrine',
+    fileName: 'ItsukushimaToriiShrine.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating red torii gate in a turquoise bay with stilt shrine halls, hilltop pagoda, deer and wooden boats.',
+    tags: ['itsukushima', 'torii', 'shrine', 'japan'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_itsukushima_torii_shrine_1798707723929.jpg',
+    component: ItsukushimaToriiShrine,
+    sourceCode: itsukushimaToriiShrineCode,
+    usageSnippet: `import { ItsukushimaToriiShrine } from './components/ItsukushimaToriiShrine';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ItsukushimaToriiShrine
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'snowy-gassho-hamlet',
+    name: 'Snowy Gassho Hamlet',
+    componentName: 'SnowyGasshoHamlet',
+    fileName: 'SnowyGasshoHamlet.tsx',
+    category: 'Nature & Islands',
+    description: 'Snow-covered thatched-roof mountain village with waterwheels, terraced paddies, stream and waterfall.',
+    tags: ['snow', 'japan', 'gassho', 'waterwheel'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_snowy_gassho_hamlet_1798707724929.jpg',
+    component: SnowyGasshoHamlet,
+    sourceCode: snowyGasshoHamletCode,
+    usageSnippet: `import { SnowyGasshoHamlet } from './components/SnowyGasshoHamlet';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowyGasshoHamlet
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'great-buddha-bamboo-temple',
+    name: 'Great Buddha Bamboo Temple',
+    componentName: 'GreatBuddhaBambooTemple',
+    fileName: 'GreatBuddhaBambooTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Colossal seated bronze Buddha beside a bamboo hill, temple halls, stone lanterns and a sandy bay.',
+    tags: ['buddha', 'kamakura', 'bamboo', 'temple'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_great_buddha_bamboo_temple_1798707725929.jpg',
+    component: GreatBuddhaBambooTemple,
+    sourceCode: greatBuddhaBambooTempleCode,
+    usageSnippet: `import { GreatBuddhaBambooTemple } from './components/GreatBuddhaBambooTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <GreatBuddhaBambooTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'nara-deer-temple',
+    name: 'Nara Deer Temple',
+    componentName: 'NaraDeerTemple',
+    fileName: 'NaraDeerTemple.tsx',
+    category: 'Nature & Islands',
+    description: 'Grand wooden temple hall with five-story pagoda, stone lanterns, deer park, stream and cherry trees.',
+    tags: ['nara', 'todaiji', 'deer', 'temple'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_nara_deer_temple_1798707726929.jpg',
+    component: NaraDeerTemple,
+    sourceCode: naraDeerTempleCode,
+    usageSnippet: `import { NaraDeerTemple } from './components/NaraDeerTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <NaraDeerTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'autumn-mountain-shrine',
+    name: 'Autumn Mountain Shrine',
+    componentName: 'AutumnMountainShrine',
+    fileName: 'AutumnMountainShrine.tsx',
+    category: 'Nature & Islands',
+    description: 'Hillside Shinto shrine with golden eaves, red bridge, cascading stream, pagoda and autumn maples.',
+    tags: ['japan', 'autumn', 'shrine', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_autumn_mountain_shrine_1798707727929.jpg',
+    component: AutumnMountainShrine,
+    sourceCode: autumnMountainShrineCode,
+    usageSnippet: `import { AutumnMountainShrine } from './components/AutumnMountainShrine';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <AutumnMountainShrine
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'japanese-canal-market',
+    name: 'Japanese Canal Market',
+    componentName: 'JapaneseCanalMarket',
+    fileName: 'JapaneseCanalMarket.tsx',
+    category: 'Vehicles & City',
+    description: 'Edo merchant canal town with whitewashed houses, arched stone bridges, willows, lanterns and cargo boats.',
+    tags: ['edo', 'canal', 'japan', 'market'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_japanese_canal_market_1798707728929.jpg',
+    component: JapaneseCanalMarket,
+    sourceCode: japaneseCanalMarketCode,
+    usageSnippet: `import { JapaneseCanalMarket } from './components/JapaneseCanalMarket';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <JapaneseCanalMarket
         playing={true}
         speed={1}
         skyMode="day"

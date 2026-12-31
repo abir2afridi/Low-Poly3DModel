@@ -26,10 +26,10 @@ function smoothstep(e0: number, e1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-const mat = (color: number, roughness = 0.86, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
+const mat = (color: number, roughness = 0.88, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
   new THREE.MeshStandardMaterial({ color, flatShading: true, roughness, ...extra });
 
-const vcolMat = (roughness = 0.9, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
+const vcolMat = (roughness = 0.92, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
   new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness, ...extra });
 
 function facetGeo(
@@ -59,88 +59,171 @@ function facetGeo(
   return g;
 }
 
+function addBox(
+  parent: THREE.Object3D,
+  w: number,
+  h: number,
+  d: number,
+  material: THREE.Material,
+  x: number,
+  y: number,
+  z: number,
+  rx = 0,
+  ry = 0,
+  rz = 0,
+  cast = true,
+): THREE.Mesh {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  m.position.set(x, y, z);
+  m.rotation.set(rx, ry, rz);
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+function addBar(
+  parent: THREE.Object3D,
+  a: THREE.Vector3,
+  b: THREE.Vector3,
+  w: number,
+  h: number,
+  material: THREE.Material,
+  cast = true,
+): THREE.Mesh {
+  const d = new THREE.Vector3().subVectors(b, a);
+  const len = Math.max(0.001, d.length());
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, len), material);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.normalize());
+  m.castShadow = cast;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+function addLimb(
+  parent: THREE.Object3D,
+  a: THREE.Vector3,
+  b: THREE.Vector3,
+  r1: number,
+  r2: number,
+  material: THREE.Material,
+  sides = 6,
+): THREE.Mesh {
+  const d = new THREE.Vector3().subVectors(b, a);
+  const len = Math.max(0.001, d.length());
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r2, r1, len, sides), material);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  m.castShadow = true;
+  m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
 // ---------------------------------------------------------------------------
 // Island layout & terrain heightfield
 // ---------------------------------------------------------------------------
-const ISLAND_R = 4.25;
-const WATER_Y = -0.08;
-const BOTTOM_Y = -1.55;
+const ISLAND_R = 4.1;
+const WATER_Y = -0.04;
+const BOTTOM_Y = -1.0;
 
 function islandRadius(theta: number): number {
+  const side = 0.085 * (1 - Math.cos(2 * (theta - Math.PI / 4)));
+  const bulge = 0.06 * Math.exp(-Math.pow((theta - 0.56) / 0.35, 2));
   return (
     ISLAND_R +
-    0.2 * Math.sin(theta * 3 + 0.5) +
-    0.12 * Math.sin(theta * 5 + 1.4) +
-    0.08 * Math.sin(theta * 7 + 2.2)
+    side +
+    bulge +
+    0.05 * Math.sin(theta * 3 + 0.5) +
+    0.035 * Math.sin(theta * 5 + 1.4) +
+    0.02 * Math.sin(theta * 7 + 2.2)
   );
 }
 
-// Signed "inside-ness" of the two koi ponds plus the channel under the bridge
+// Signed "inside-ness" of the koi pond (two lobes, bridge channel)
 function pondField(x: number, z: number): number {
-  const ax = (x + 1.02) / 1.14;
-  const az = (z - 1.02) / 0.9;
-  const a = 1 - Math.sqrt(ax * ax + az * az) + 0.09 * Math.sin(x * 3.3 + z * 2.1);
-  const bx = (x - 1.3) / 1.56;
-  const bz = (z + 0.18) / 1.05;
-  const b = 1 - Math.sqrt(bx * bx + bz * bz) + 0.08 * Math.sin(x * 2.7 - z * 3.1 + 1.2);
-  const cx = (x - 0.14) / 0.4;
-  const cz = (z + 0.12) / 1.18;
-  const c = (1 - Math.sqrt(cx * cx + cz * cz)) * 0.92;
-  return Math.max(a, b, c);
+  const ell = (cx: number, cz: number, rx: number, rz: number) => {
+    const dx = (x - cx) / rx;
+    const dz = (z - cz) / rz;
+    return 1 - Math.sqrt(dx * dx + dz * dz);
+  };
+  const left = ell(-1.48, 0.6, 1.14, 1.05) + 0.03 * Math.sin(x * 4.1 + z * 2.7);
+  const main = ell(1.42, 0.08, 1.37, 1.38) + 0.025 * Math.sin(x * 3.3 - z * 2.9 + 1.2);
+  const channel = ell(0.02, 0.92, 0.66, 0.30);
+  return Math.max(left, main, channel);
 }
 
 function landHeight(x: number, z: number): number {
   const r = Math.hypot(x, z);
-  const dome = 0.17 * (1 - Math.min(1, r / ISLAND_R) ** 1.4);
-  const rockMound = 0.42 * Math.exp(-((x + 1.95) ** 2 + (z - 0.1) ** 2) / 1.45);
-  const shrineMound = 0.2 * Math.exp(-((x - 0.4) ** 2 + (z + 2.2) ** 2) / 1.4);
-  const ripple = 0.045 * Math.sin(x * 1.6 + z * 0.9) + 0.03 * Math.sin(x * 2.3 - z * 1.7 + 1.0);
+  const dome = 0.05 * (1 - Math.min(1, r / ISLAND_R) ** 1.6);
+  const rockMound = 0.16 * Math.exp(-((x + 2.5) ** 2 + (z + 0.1) ** 2) / 1.8);
+  const shrineMound = 0.07 * Math.exp(-((x - 0.1) ** 2 + (z + 2.5) ** 2) / 1.6);
+  const ripple = 0.02 * Math.sin(x * 1.7 + z * 0.9) + 0.014 * Math.sin(x * 2.4 - z * 1.6 + 1.0);
   return dome + rockMound + shrineMound + ripple;
 }
 
 function terrainHeight(x: number, z: number): number {
   const r = Math.hypot(x, z);
   const R = islandRadius(Math.atan2(z, x));
-  const edge = smoothstep(R, R - 0.28, r);
-  const land = landHeight(x, z) * edge;
+  const edge = smoothstep(R, R - 0.3, r);
+  const land = (landHeight(x, z) + 0.015) * edge - 0.008 * (1 - edge);
   const f = pondField(x, z);
-  const mask = smoothstep(0.0, 0.34, f);
-  return land * (1 - mask) + (-0.52 - 0.14 * Math.min(1, f)) * mask;
+  if (f <= -0.14) return land;
+  const bank = smoothstep(-0.14, 0.02, f);
+  const bed = smoothstep(0.02, 0.3, f);
+  const bankY = WATER_Y - 0.006;
+  const h0 = land * (1 - bank) + bankY * bank;
+  return h0 * (1 - bed) + -0.42 * bed;
 }
 
 // ---------------------------------------------------------------------------
-// Faceted boulder with mossy top
+// Faceted boulders with mossy tops
 // ---------------------------------------------------------------------------
-function createBoulder(radius: number, seed: number, moss = true, heightScale = 0.9): THREE.Mesh {
+type BoulderKind = 'grey' | 'dark' | 'mountain';
+
+function createBoulder(
+  radius: number,
+  seed: number,
+  moss = true,
+  heightScale = 0.9,
+  kind: BoulderKind = 'grey',
+): THREE.Mesh {
   const geo = new THREE.IcosahedronGeometry(radius, 1);
   const pos = geo.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
     const z = pos.getZ(i);
-    const k = 0.84 + hash(x * 3.1 + seed, y * 3.3, z * 2.9) * 0.34;
+    const k = 0.84 + hash(x * 3.1 + seed, y * 3.3, z * 2.9) * 0.3;
     pos.setXYZ(i, x * k, y * k * heightScale, z * k);
   }
-  const grey = [0x8c949a, 0x7a8288, 0x9ba3a8, 0x6b7379, 0x848c92];
-  const mossCols = [0x7cab44, 0x8cbb4f, 0x6d9a3d];
+  const palettes: Record<BoulderKind, { grey: number[]; moss: number[] }> = {
+    grey: { grey: [0xaaa69a, 0x9b988d, 0xb3aea2, 0x8f8c83, 0xa39f94], moss: [0x92a45c, 0x869853, 0x9eae68] },
+    dark: { grey: [0x7e8180, 0x6f7372, 0x8a8c88, 0x636767, 0x777b7a], moss: [0x8b9d59, 0x7f9252, 0x97a862] },
+    mountain: { grey: [0x99958b, 0x8b877d, 0xa39e93, 0x7f7c74, 0x938f85], moss: [0x8a9c58, 0x7d8f50, 0x96a662] },
+  };
+  const pal = palettes[kind];
   const colored = facetGeo(geo, (_cx, _cy, _cz, nx, ny, nz, idx) => {
-    const up = ny * 0.92 + nz * 0.1 + nx * 0.05;
-    if (moss && up > 0.46 && hash(idx, seed, 3) > 0.18) {
-      return new THREE.Color(mossCols[Math.floor(hash(idx, seed, 5) * mossCols.length)]);
+    const up = ny * 0.95 + nx * 0.08 + nz * 0.04;
+    if (moss && up > 0.47 && hash(idx, seed, 3) > 0.28) {
+      const mc = pal.moss[Math.floor(hash(idx, seed, 5) * pal.moss.length)];
+      return new THREE.Color(mc).multiplyScalar(0.94 + hash(idx, seed, 8) * 0.12);
     }
-    const base = grey[Math.floor(hash(idx, seed, 1) * grey.length)];
-    const shade = 0.9 + Math.max(0, nx * 0.35 - nz * 0.2 + ny * 0.25) * 0.2;
+    const base = pal.grey[Math.floor(hash(idx, seed, 1) * pal.grey.length)];
+    const shade = 0.9 + Math.max(0, nx * 0.28 - nz * 0.18 + ny * 0.32) * 0.18;
     return new THREE.Color(base).multiplyScalar(shade);
   });
   geo.dispose();
-  const mesh = new THREE.Mesh(colored, vcolMat(0.94));
+  const mesh = new THREE.Mesh(colored, vcolMat(0.95));
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return mesh;
 }
 
 // ---------------------------------------------------------------------------
-// Sakura tree
+// Sakura trees
 // ---------------------------------------------------------------------------
 function createBlossomBlob(radius: number, seed: number): THREE.Mesh {
   const geo = new THREE.IcosahedronGeometry(radius, 1);
@@ -152,14 +235,16 @@ function createBlossomBlob(radius: number, seed: number): THREE.Mesh {
     const k = 0.9 + hash(x * 4.1 + seed, y * 4.3, z * 3.7) * 0.18;
     pos.setXYZ(i, x * k, y * k * 0.88, z * k);
   }
-  const pinks = [0xef9db6, 0xf5b4c8, 0xe58aa5, 0xfac6d6, 0xea93ae];
+  const pinks = [0xf7d3d7, 0xf1c5cd, 0xeab6c1, 0xe2a7b5, 0xd99aaa, 0xf4cdd2];
   const colored = facetGeo(geo, (_cx, _cy, _cz, nx, ny, nz, idx) => {
-    const base = pinks[Math.floor(hash(idx, seed, 2) * pinks.length)];
-    const light = 0.92 + Math.max(0, nx * 0.3 - nz * 0.22 + ny * 0.36) * 0.22;
-    return new THREE.Color(base).multiplyScalar(light);
+    const lit = ny * 0.45 - nz * 0.2 + nx * 0.18;
+    let base = pinks[Math.floor(hash(idx, seed, 2) * pinks.length)];
+    if (lit > 0.3) base = hash(idx, seed, 4) > 0.4 ? 0xf9dadd : 0xf4cdd3;
+    else if (lit < -0.24) base = hash(idx, seed, 6) > 0.45 ? 0xd293a4 : 0xc9889b;
+    return new THREE.Color(base).multiplyScalar(0.96 + hash(idx, seed, 9) * 0.08);
   });
   geo.dispose();
-  const m = new THREE.Mesh(colored, vcolMat(0.9));
+  const m = new THREE.Mesh(colored, vcolMat(0.92));
   m.castShadow = true;
   m.receiveShadow = true;
   return m;
@@ -168,64 +253,50 @@ function createBlossomBlob(radius: number, seed: number): THREE.Mesh {
 interface SakuraSpec {
   x: number;
   z: number;
+  seed: number;
   trunk: Array<[number, number, number]>;
   blobs: Array<[number, number, number, number]>;
-  seed: number;
-  scale?: number;
 }
 
 function createSakuraTree(spec: SakuraSpec): THREE.Group {
   const g = new THREE.Group();
-  const bark = mat(0x6b4a38, 0.94);
-  const barkDark = mat(0x54382b, 0.94);
-
+  const bark = mat(0x6c4c37, 0.95);
+  const barkDark = mat(0x533b2c, 0.95);
   const pts = spec.trunk.map(([x, y, z]) => new THREE.Vector3(x, y, z));
-  const radii = [0.16, 0.13, 0.1, 0.075];
+  const base = pts[0];
+  const rads = [0.17, 0.135, 0.105, 0.08, 0.06];
   for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i];
-    const b = pts[i + 1];
-    const d = new THREE.Vector3().subVectors(b, a);
-    const seg = new THREE.Mesh(
-      new THREE.CylinderGeometry(radii[i + 1] ?? 0.07, radii[i] ?? 0.1, d.length() * 1.06, 6),
-      i === 0 ? bark : barkDark,
-    );
-    seg.position.copy(a).add(b).multiplyScalar(0.5);
-    seg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
-    seg.castShadow = true;
-    g.add(seg);
+    addLimb(g, pts[i], pts[i + 1], rads[Math.min(i, rads.length - 1)], rads[Math.min(i + 1, rads.length - 1)], i === 0 ? bark : barkDark, 6);
   }
-  const rootBase = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.22, 0.22, 6), bark);
-  rootBase.position.set(pts[0].x, 0.08, pts[0].z);
-  g.add(rootBase);
-
-  const topPt = pts[pts.length - 1];
+  // Root flares
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2 + spec.seed;
+    const tip = new THREE.Vector3(base.x + Math.cos(a) * 0.36, base.y - 0.02, base.z + Math.sin(a) * 0.36);
+    const mid = new THREE.Vector3(base.x + Math.cos(a) * 0.14, base.y + 0.14, base.z + Math.sin(a) * 0.14);
+    addLimb(g, mid, tip, 0.085, 0.035, bark, 5);
+  }
+  const top = pts[pts.length - 1];
   for (let i = 0; i < spec.blobs.length; i++) {
     const [bx, by, bz, br] = spec.blobs[i];
+    const fork = i === 0 || i === 1 ? top : pts[Math.max(1, Math.min(pts.length - 2, 1 + (i % 2)))];
+    const from = new THREE.Vector3(fork.x, fork.y - (i > 1 ? 0.1 : 0.02), fork.z);
     const target = new THREE.Vector3(bx, by, bz);
-    const from = new THREE.Vector3(
-      topPt.x + (bx - topPt.x) * 0.12,
-      topPt.y - 0.25 - (i % 2) * 0.12,
-      topPt.z + (bz - topPt.z) * 0.12,
-    );
-    const d = new THREE.Vector3().subVectors(target, from);
-    const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.075, d.length(), 5), barkDark);
-    branch.position.copy(from).add(target).multiplyScalar(0.5);
-    branch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
-    branch.castShadow = true;
-    g.add(branch);
-
+    const dir = new THREE.Vector3().subVectors(target, from).normalize();
+    const to = target.clone().addScaledVector(dir, -br * 0.42);
+    addLimb(g, from, to, i < 2 ? 0.07 : 0.048, 0.024, barkDark, 5);
     const blob = createBlossomBlob(br, spec.seed + i * 7.3);
     blob.position.set(bx, by, bz);
+    blob.rotation.set(hash(i, spec.seed, 3) * 0.6, hash(i, spec.seed, 4) * 6.28, hash(i, spec.seed, 5) * 0.5);
+    blob.scale.set(1.0, 0.86, 0.96);
     g.add(blob);
-    const puff = createBlossomBlob(br * 0.62, spec.seed + i * 3.1 + 40);
+    const puff = createBlossomBlob(br * 0.58, spec.seed + i * 3.1 + 40);
     puff.position.set(
-      bx + (hash(i, spec.seed, 1) - 0.5) * br * 0.8,
-      by + br * 0.34,
-      bz + (hash(i, spec.seed, 2) - 0.5) * br * 0.7,
+      bx + (hash(i, spec.seed, 1) - 0.5) * br * 0.9,
+      by + br * 0.36,
+      bz + (hash(i, spec.seed, 2) - 0.5) * br * 0.8,
     );
     g.add(puff);
   }
-  if (spec.scale) g.scale.setScalar(spec.scale);
   return g;
 }
 
@@ -234,46 +305,36 @@ function createSakuraTree(spec: SakuraSpec): THREE.Group {
 // ---------------------------------------------------------------------------
 function createBambooStalk(height: number, thickness: number, leanX: number, leanZ: number, seed: number): THREE.Group {
   const g = new THREE.Group();
-  const stalkMat = mat(0x6fa544, 0.86);
-  const nodeMat = mat(0x4f7f33, 0.9);
-  const leafMats = [mat(0x7db84a, 0.85), mat(0x649c3c, 0.85)];
-  const segs = Math.max(3, Math.round(height / 0.52));
+  const stalkMat = mat(0x8ea35a, 0.88);
+  const nodeMat = mat(0x6d8346, 0.9);
+  const leafMats = [mat(0x8ea55b, 0.86), mat(0x7d9650, 0.86), mat(0x9baf66, 0.86)];
+  const segs = Math.max(3, Math.round(height / 0.36));
   const segLen = height / segs;
-  thickness *= 1.15;
-  let px = 0;
-  let pz = 0;
+  const th = thickness;
   for (let i = 0; i < segs; i++) {
     const t = i / segs;
     const cx = leanX * t * t;
     const cz = leanZ * t * t;
-    const seg = new THREE.Mesh(
-      new THREE.CylinderGeometry(thickness * (1 - t * 0.45), thickness * (1 - t * 0.4), segLen, 5),
-      stalkMat,
-    );
+    const seg = new THREE.Mesh(new THREE.CylinderGeometry(th * (1 - t * 0.45), th * (1 - t * 0.4), segLen, 5), stalkMat);
     seg.position.set(cx, segLen * (i + 0.5), cz);
     seg.rotation.z = -leanX * 0.12 * t;
     seg.rotation.x = leanZ * 0.12 * t;
     seg.castShadow = true;
     g.add(seg);
-    const node = new THREE.Mesh(
-      new THREE.CylinderGeometry(thickness * (1 - t * 0.4) + 0.012, thickness * (1 - t * 0.4) + 0.012, 0.035, 5),
-      nodeMat,
-    );
+    const node = new THREE.Mesh(new THREE.CylinderGeometry(th * (1 - t * 0.4) + 0.012, th * (1 - t * 0.4) + 0.012, 0.028, 5), nodeMat);
     node.position.set(cx, segLen * (i + 1), cz);
     g.add(node);
-    px = cx;
-    pz = cz;
     if (i >= Math.max(1, segs - 3)) {
-      const leaves = 3 + Math.floor(hash(i, seed) * 2);
+      const leaves = 3;
       for (let k = 0; k < leaves; k++) {
         const a = hash(i, k, seed) * Math.PI * 2;
         const leaf = new THREE.Mesh(
-          new THREE.ConeGeometry(0.07, 0.44 + hash(i, k, seed + 2) * 0.18, 4),
-          leafMats[(i + k) % 2],
+          new THREE.ConeGeometry(0.036, 0.2 + hash(i, k, seed + 2) * 0.1, 4),
+          leafMats[(i + k) % 3],
         );
-        leaf.scale.set(1, 1, 0.32);
-        leaf.position.set(px + Math.cos(a) * 0.16, segLen * (i + 0.85), pz + Math.sin(a) * 0.16);
-        leaf.rotation.set(Math.sin(a) * 1.15 + 0.35, -a, Math.cos(a) * 1.15);
+        leaf.scale.set(1, 1, 0.28);
+        leaf.position.set(cx + Math.cos(a) * 0.11, segLen * (i + 0.75), cz + Math.sin(a) * 0.11);
+        leaf.rotation.set(Math.sin(a) * 1.18 + 0.3, -a, Math.cos(a) * 1.18);
         leaf.castShadow = true;
         g.add(leaf);
       }
@@ -297,63 +358,66 @@ function createBambooCluster(specs: Array<[number, number, number, number, numbe
 // ---------------------------------------------------------------------------
 function createTorii(): THREE.Group {
   const g = new THREE.Group();
-  const red = mat(0xd94b2a, 0.72);
-  const redDark = mat(0xbc3c1f, 0.75);
-  const capMat = mat(0x3a3f47, 0.82);
-  const black = mat(0x2b2f36, 0.86);
-  const gold = mat(0xe0b24a, 0.42, { metalness: 0.45 });
+  const red = mat(0xd25b3d, 0.82);
+  const redDark = mat(0xb5482f, 0.84);
+  const capMat = mat(0x3c3e48, 0.88);
+  const black = mat(0x35373f, 0.9);
+  const gold = mat(0xd9b25b, 0.5, { metalness: 0.3 });
 
-  const halfW = 0.56;
+  const halfW = 0.5;
   for (const s of [-1, 1]) {
-    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.092, 1.52, 8), red);
-    pillar.position.set(s * halfW, 0.82, 0);
-    pillar.rotation.z = s * 0.028;
+    const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.072, 1.02, 8), red);
+    pillar.position.set(s * halfW, 0.63, 0);
+    pillar.rotation.z = s * 0.02;
     pillar.castShadow = true;
-    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.115, 0.2, 8), black);
-    foot.position.set(s * (halfW - 0.012), 0.1, 0);
-    g.add(pillar, foot);
+    g.add(pillar);
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.086, 0.17, 8), black);
+    foot.position.set(s * (halfW - 0.01), 0.085, 0);
+    foot.castShadow = true;
+    g.add(foot);
   }
 
-  const nuki = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.105, 0.1), red);
-  nuki.position.y = 1.2;
+  const nuki = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.085, 0.072), red);
+  nuki.position.y = 0.95;
   nuki.castShadow = true;
   g.add(nuki);
   for (const s of [-1, 1]) {
-    const wedge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.14, 0.12), redDark);
-    wedge.position.set(s * 0.66, 1.2, 0);
+    const wedge = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.12, 0.095), redDark);
+    wedge.position.set(s * 0.63, 0.95, 0);
     g.add(wedge);
   }
-
-  const strut = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 0.08), redDark);
-  strut.position.y = 1.4;
-  const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.05), gold);
-  plaque.position.set(0, 1.4, 0.055);
-  const plaqueInset = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.02), mat(0x8a6428, 0.6));
-  plaqueInset.position.set(0, 1.4, 0.082);
-  g.add(strut, plaque, plaqueInset);
+  const strut = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.21, 0.065), redDark);
+  strut.position.y = 1.085;
+  g.add(strut);
+  const tablet = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.17, 0.035), gold);
+  tablet.position.set(0, 1.1, 0.05);
+  const tabletInset = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.115, 0.018), mat(0x8e6c36, 0.65));
+  tabletInset.position.set(0, 1.1, 0.072);
+  g.add(tablet, tabletInset);
 
   const makeCurvedBeam = (y: number, width: number, h: number, d: number, material: THREE.Material, lift: number) => {
     const grp = new THREE.Group();
-    const center = new THREE.Mesh(new THREE.BoxGeometry(width * 0.66, h, d), material);
+    const center = new THREE.Mesh(new THREE.BoxGeometry(width * 0.62, h, d), material);
     center.position.y = y;
+    center.castShadow = true;
     grp.add(center);
     for (const s of [-1, 1]) {
-      const end = new THREE.Mesh(new THREE.BoxGeometry(width * 0.24, h, d), material);
-      end.position.set(s * width * 0.43, y + lift, 0);
+      const end = new THREE.Mesh(new THREE.BoxGeometry(width * 0.27, h, d), material);
+      end.position.set(s * width * 0.42, y + lift, 0);
       end.rotation.z = s * 0.2;
+      end.castShadow = true;
       grp.add(end);
+      const tip = new THREE.Mesh(new THREE.BoxGeometry(width * 0.1, h * 0.9, d), material);
+      tip.position.set(s * width * 0.535, y + lift + 0.035, 0);
+      tip.rotation.z = s * 0.38;
+      grp.add(tip);
     }
     return grp;
   };
-  const kasagiRed = makeCurvedBeam(1.72, 1.62, 0.11, 0.17, red, 0.075);
-  const kasagiCap = makeCurvedBeam(1.8, 1.78, 0.075, 0.22, capMat, 0.085);
-  kasagiRed.traverse((o) => {
-    if (o instanceof THREE.Mesh) o.castShadow = true;
-  });
-  g.add(kasagiRed, kasagiCap);
-
-  const shimaki = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.075, 0.13), redDark);
-  shimaki.position.y = 1.6;
+  g.add(makeCurvedBeam(1.255, 1.5, 0.085, 0.13, red, 0.055));
+  g.add(makeCurvedBeam(1.335, 1.72, 0.07, 0.17, capMat, 0.085));
+  const shimaki = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.06, 0.11), redDark);
+  shimaki.position.y = 1.18;
   g.add(shimaki);
   return g;
 }
@@ -363,37 +427,43 @@ function createTorii(): THREE.Group {
 // ---------------------------------------------------------------------------
 function createStoneLantern(scale = 1): { group: THREE.Group; windowMat: THREE.MeshStandardMaterial } {
   const g = new THREE.Group();
-  const stone = mat(0x9aa1a6, 0.92);
-  const stoneDark = mat(0x7e858a, 0.92);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.09, 0.4), stoneDark);
-  base.position.y = 0.045;
-  const step = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.08, 0.3), stone);
-  step.position.y = 0.13;
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.4, 6), stone);
-  post.position.y = 0.37;
-  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.06, 0.34), stoneDark);
-  plate.position.y = 0.6;
-  const box = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.24, 0.26), stone);
-  box.position.y = 0.75;
-  const windowMat = mat(0x4a4f55, 0.6, { emissive: 0xffc76b, emissiveIntensity: 0 });
+  const stone = mat(0xb0a89a, 0.94);
+  const stoneDark = mat(0x918d7e, 0.94);
+  const stoneLight = mat(0xbdb6a8, 0.94);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.08, 0.38), stoneDark);
+  base.position.y = 0.04;
+  const step = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.28), stone);
+  step.position.y = 0.12;
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.085, 0.38, 6), stone);
+  post.position.y = 0.35;
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.055, 0.33), stoneDark);
+  plate.position.y = 0.57;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.23, 0.25), stone);
+  box.position.y = 0.715;
+  const windowMat = mat(0x4f5358, 0.6, { emissive: 0xffc76b, emissiveIntensity: 0 });
   for (const [wx, wz, ry] of [
-    [0, 0.135, 0],
-    [0, -0.135, 0],
-    [0.135, 0, Math.PI / 2],
-    [-0.135, 0, Math.PI / 2],
+    [0, 0.13, 0],
+    [0, -0.13, 0],
+    [0.13, 0, Math.PI / 2],
+    [-0.13, 0, Math.PI / 2],
   ] as Array<[number, number, number]>) {
-    const w = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.015), windowMat);
-    w.position.set(wx, 0.76, wz);
+    const w = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.115, 0.015), windowMat);
+    w.position.set(wx, 0.72, wz);
     w.rotation.y = ry;
     g.add(w);
   }
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.2, 4), stoneDark);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(0.31, 0.2, 4), stoneDark);
   roof.rotation.y = Math.PI / 4;
-  roof.position.y = 0.96;
+  roof.position.y = 0.925;
+  const roofTrim = new THREE.Mesh(new THREE.CylinderGeometry(0.235, 0.27, 0.045, 4), stoneLight);
+  roofTrim.rotation.y = Math.PI / 4;
+  roofTrim.position.y = 0.83;
   const finial = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), stone);
-  finial.position.y = 1.09;
+  finial.position.y = 1.06;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.08, 5), stone);
+  tip.position.y = 1.12;
   base.castShadow = step.castShadow = post.castShadow = box.castShadow = roof.castShadow = true;
-  g.add(base, step, post, plate, box, roof, finial);
+  g.add(base, step, post, plate, box, roof, roofTrim, finial, tip);
   g.scale.setScalar(scale);
   return { group: g, windowMat };
 }
@@ -403,18 +473,18 @@ function createStoneLantern(scale = 1): { group: THREE.Group; windowMat: THREE.M
 // ---------------------------------------------------------------------------
 function bridgeArchY(z: number, length: number, rise: number): number {
   const t = Math.max(-1, Math.min(1, z / (length / 2)));
-  return 0.06 + rise * Math.cos((t * Math.PI) / 2) ** 1.15;
+  return 0.055 + rise * Math.cos((t * Math.PI) / 2) ** 1.12;
 }
 
 function createBridge(length: number, rise: number, width: number): THREE.Group {
   const g = new THREE.Group();
-  const red = mat(0xd94b2a, 0.72);
-  const redDark = mat(0xbb3a1e, 0.75);
-  const wood = [mat(0xc48852, 0.88), mat(0xb87a47, 0.88), mat(0xcf9560, 0.88)];
-  const gold = mat(0xe3b54d, 0.4, { metalness: 0.5 });
-
+  const red = mat(0xd25b3d, 0.82);
+  const redDark = mat(0xb4482f, 0.84);
+  const wood = [mat(0xcb9c6d, 0.9), mat(0xbd8c5f, 0.9), mat(0xd5a678, 0.9)];
+  const gold = mat(0xdcb45c, 0.48, { metalness: 0.35 });
   const half = length / 2;
-  const nPlanks = 15;
+
+  const nPlanks = 16;
   for (let i = 0; i < nPlanks; i++) {
     const z = -half + ((i + 0.5) / nPlanks) * length;
     const y = bridgeArchY(z, length, rise);
@@ -433,36 +503,35 @@ function createBridge(length: number, rise: number, width: number): THREE.Group 
       const z = -half + ((i + 0.5) / nStr) * length;
       const y = bridgeArchY(z, length, rise);
       const slope = (bridgeArchY(z + 0.06, length, rise) - bridgeArchY(z - 0.06, length, rise)) / 0.12;
-      const str = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.12, (length / nStr) * 1.1), redDark);
-      str.position.set(s * (width / 2 - 0.02), y - 0.06, z);
+      const str = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.14, (length / nStr) * 1.1), redDark);
+      str.position.set(s * (width / 2 - 0.015), y - 0.075, z);
       str.rotation.x = -Math.atan(slope);
+      str.castShadow = true;
       g.add(str);
     }
   }
-  for (const z of [-0.72, 0, 0.72]) {
-    const y = bridgeArchY(z, length, rise) - 0.16;
-    const cross = new THREE.Mesh(new THREE.BoxGeometry(width * 0.94, 0.09, 0.12), redDark);
-    cross.position.set(0, y, z);
-    g.add(cross);
+  for (const z of [-0.78, 0, 0.78]) {
+    const y = bridgeArchY(z, length, rise) - 0.19;
+    addBox(g, width * 0.92, 0.09, 0.11, redDark, 0, y, z);
   }
 
-  const postZ = [-half + 0.1, -half * 0.5, 0, half * 0.5, half - 0.1];
-  const railH = 0.44;
+  const postZ = [-half + 0.06, -half * 0.5, 0, half * 0.5, half - 0.06];
+  const railH = 0.43;
   for (const s of [-1, 1]) {
     const x = s * (width / 2 - 0.02);
     for (const z of postZ) {
       const y = bridgeArchY(z, length, rise);
       const isEnd = Math.abs(z) > half - 0.2;
-      const ph = isEnd ? 0.52 : 0.42;
-      const post = new THREE.Mesh(new THREE.BoxGeometry(isEnd ? 0.085 : 0.065, ph, isEnd ? 0.085 : 0.065), red);
-      post.position.set(x, y + ph / 2, z);
+      const ph = isEnd ? 0.54 : 0.43;
+      const post = new THREE.Mesh(new THREE.BoxGeometry(isEnd ? 0.08 : 0.062, ph, isEnd ? 0.08 : 0.062), red);
+      post.position.set(x, y + ph / 2 - 0.02, z);
       post.castShadow = true;
       g.add(post);
       const fin = new THREE.Mesh(new THREE.SphereGeometry(isEnd ? 0.062 : 0.048, 7, 6), gold);
-      fin.position.set(x, y + ph + (isEnd ? 0.045 : 0.035), z);
+      fin.position.set(x, y + ph + (isEnd ? 0.03 : 0.022), z);
       g.add(fin);
-      const tip = new THREE.Mesh(new THREE.ConeGeometry(isEnd ? 0.028 : 0.02, isEnd ? 0.08 : 0.055, 6), gold);
-      tip.position.set(x, y + ph + (isEnd ? 0.12 : 0.095), z);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(isEnd ? 0.028 : 0.021, isEnd ? 0.085 : 0.06, 6), gold);
+      tip.position.set(x, y + ph + (isEnd ? 0.105 : 0.08), z);
       g.add(tip);
     }
     const nRail = 12;
@@ -470,18 +539,17 @@ function createBridge(length: number, rise: number, width: number): THREE.Group 
       const z = -half + ((i + 0.5) / nRail) * length;
       const y = bridgeArchY(z, length, rise);
       const slope = (bridgeArchY(z + 0.06, length, rise) - bridgeArchY(z - 0.06, length, rise)) / 0.12;
-      const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.055, (length / nRail) * 1.08), red);
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.058, (length / nRail) * 1.08), red);
       topRail.position.set(x, y + railH, z);
       topRail.rotation.x = -Math.atan(slope);
+      topRail.castShadow = true;
       g.add(topRail);
-      const midRail = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, (length / nRail) * 1.08), redDark);
-      midRail.position.set(x, y + railH * 0.55, z);
+      const midRail = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.045, (length / nRail) * 1.08), redDark);
+      midRail.position.set(x, y + railH * 0.54, z);
       midRail.rotation.x = -Math.atan(slope);
       g.add(midRail);
       if (i % 2 === 1) {
-        const bal = new THREE.Mesh(new THREE.BoxGeometry(0.035, railH * 0.52, 0.035), red);
-        bal.position.set(x, y + railH * 0.58, z);
-        g.add(bal);
+        addBox(g, 0.032, railH * 0.5, 0.032, red, x, y + railH * 0.55, z, -Math.atan(slope));
       }
     }
   }
@@ -489,505 +557,595 @@ function createBridge(length: number, rise: number, width: number): THREE.Group 
 }
 
 // ---------------------------------------------------------------------------
-// Shrine building
+// Shrine building (irimoya roof, karahafu porch, veranda, stone platform)
 // ---------------------------------------------------------------------------
 function createShrine(): { group: THREE.Group; glowMats: THREE.MeshStandardMaterial[]; lanterns: THREE.Mesh[] } {
   const g = new THREE.Group();
-  const red = mat(0xd44a28, 0.74);
-  const redDark = mat(0xb63a1d, 0.78);
-  const cream = mat(0xf0e2c2, 0.88);
-  const shoji = mat(0xffe8b8, 0.82, { emissive: 0xffb95e, emissiveIntensity: 0.22 });
-  const wood = mat(0xb87b4c, 0.88);
-  const woodDark = mat(0x8f5c36, 0.9);
-  const stone = mat(0x9aa1a5, 0.92);
-  const stoneDark = mat(0x838a8f, 0.92);
-  const slate = mat(0x3f4c62, 0.8);
-  const slateDark = mat(0x323e52, 0.82);
-  const slateLight = mat(0x51617a, 0.78);
-  const gold = mat(0xe3b54d, 0.4, { metalness: 0.5 });
-  const glowMats: THREE.MeshStandardMaterial[] = [shoji];
+  const red = mat(0xc4563a, 0.82);
+  const redDark = mat(0xa8432c, 0.84);
+  const redBright = mat(0xd26043, 0.8);
+  const cream = mat(0xe9d6b6, 0.9);
+  const shoji = mat(0xf6d996, 0.82, { emissive: 0xffb85a, emissiveIntensity: 0.32 });
+  const shojiWarm = mat(0xf2cf86, 0.82, { emissive: 0xffb04e, emissiveIntensity: 0.34 });
+  const wood = mat(0xbb8c5f, 0.9);
+  const woodDark = mat(0x8a5f3e, 0.92);
+  const lattice = mat(0x7d5336, 0.9);
+  const stone = mat(0xaaa79d, 0.94);
+  const stoneDark = mat(0x908e85, 0.94);
+  const stoneLight = mat(0xb9b5a9, 0.94);
+  const slate = mat(0x5c5a70, 0.86, { side: THREE.DoubleSide });
+  const slateDark = mat(0x434157, 0.88);
+  const slateLight = mat(0x6b6980, 0.84);
+  const gold = mat(0xdab35a, 0.46, { metalness: 0.35 });
+  const glowMats: THREE.MeshStandardMaterial[] = [shoji, shojiWarm];
   const lanterns: THREE.Mesh[] = [];
 
+  // ---- Dimensions ----
+  const deckY = 0.672;
+  const platTop = 0.42;
+  const vx = 0.902;
+  const vz = 0.778;
+  const wallH = 1.02;
+  const wallTop = deckY + wallH;
+  const bodyCX = 0.05;
+  const bodyCZ = -0.02;
+  const hw = 0.58;
+  const hd = 0.42;
+  const bodyL = bodyCX - hw;
+  const bodyR = bodyCX + hw;
+  const bodyF = bodyCZ + hd;
+  const bodyB = bodyCZ - hd;
+  const roofCX = 0.14;
+  const roofCZ = -0.08;
+  const ex = 1.2;
+  const ez = 0.96;
+  const rx = 0.733;
+  const eaveY = 1.78;
+  const ridgeY = 2.74;
+
   // ---- Stone platform ----
-  const base = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.16, 2.95), stoneDark);
-  base.position.y = 0.08;
-  const plat = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.36, 2.65), stone);
-  plat.position.y = 0.34;
-  base.receiveShadow = plat.receiveShadow = true;
-  base.castShadow = plat.castShadow = true;
-  g.add(base, plat);
-  for (let i = 0; i < 5; i++) {
-    const seam = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.36, 0.02), stoneDark);
-    seam.position.set(-1.28 + i * 0.64, 0.34, 1.33);
-    g.add(seam);
+  const platCX = 0.05;
+  const platCZ = -0.02;
+  const platHX = 0.9;
+  const platHZ = 0.72;
+  addBox(g, platHX * 2, platTop - 0.05, platHZ * 2, stoneDark, platCX, (platTop + 0.03) / 2 - 0.02, platCZ);
+  addBox(g, platHX * 2 + 0.05, 0.06, platHZ * 2 + 0.05, stone, platCX, platTop - 0.005, platCZ);
+  addBox(g, platHX * 2 - 0.04, 0.05, platHZ * 2 - 0.04, stoneLight, platCX, platTop + 0.03, platCZ);
+  const pFront = platCZ + platHZ + 0.026;
+  const pRight = platCX + platHX + 0.026;
+  // Stone block seams
+  for (const sx of [-0.62, -0.34, 0.26, 0.56, 0.78]) {
+    addBox(g, 0.028, platTop - 0.1, 0.02, stoneDark, sx, (platTop + 0.03) / 2 - 0.02, pFront, 0, 0, 0, false);
   }
-  for (const s of [-1, 1]) {
-    const seam = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.36, 0.035), stoneDark);
-    seam.position.set(s * 1.605, 0.34, 0);
-    g.add(seam);
+  addBox(g, platHX * 2 + 0.02, 0.025, 0.02, stoneDark, platCX, 0.3, pFront, 0, 0, 0, false);
+  for (const sz of [-0.48, -0.16, 0.18, 0.44]) {
+    addBox(g, 0.02, platTop - 0.1, 0.028, stoneDark, pRight, (platTop + 0.03) / 2 - 0.02, sz, 0, 0, 0, false);
   }
-  const topTrim = new THREE.Mesh(new THREE.BoxGeometry(3.28, 0.07, 2.72), stoneDark);
-  topTrim.position.y = 0.545;
-  g.add(topTrim);
-
-  // ---- Front stone stairs ----
-  const stairX = -0.72;
-  const stairW = 1.08;
-  for (let i = 0; i < 5; i++) {
-    const y = 0.5 - i * 0.095;
-    const step = new THREE.Mesh(new THREE.BoxGeometry(stairW, 0.09, 0.22), i % 2 ? stone : stoneDark);
-    step.position.set(stairX, y - 0.04, 1.4 + i * 0.2);
-    step.castShadow = true;
-    step.receiveShadow = true;
-    g.add(step);
-  }
-  for (const s of [-1, 1]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.16, 1.16), stoneDark);
-    rail.position.set(stairX + s * (stairW / 2 + 0.07), 0.25, 1.85);
-    rail.rotation.x = 0.42;
-    rail.castShadow = true;
-    g.add(rail);
-    const block = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.34, 0.2), stone);
-    block.position.set(stairX + s * (stairW / 2 + 0.07), 0.17, 2.42);
-    block.castShadow = true;
-    g.add(block);
+  addBox(g, 0.02, 0.025, platHZ * 2 + 0.02, stoneDark, pRight, 0.3, platCZ, 0, 0, 0, false);
+  // Top border joints
+  for (let i = 0; i < 4; i++) {
+    addBox(g, 0.022, 0.012, platHZ * 2 - 0.08, stoneDark, platCX - 0.62 + i * 0.42, platTop + 0.058, platCZ, 0, 0, 0, false);
   }
 
-  // ---- Veranda deck ----
-  const deckY = 0.68;
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(2.66, 0.1, 2.1), wood);
-  deck.position.y = deckY - 0.05;
-  deck.castShadow = deck.receiveShadow = true;
-  g.add(deck);
-  for (let i = -2; i <= 2; i++) {
-    const plankSeam = new THREE.Mesh(new THREE.BoxGeometry(2.66, 0.015, 0.025), woodDark);
-    plankSeam.position.set(0, deckY + 0.004, i * 0.4);
-    g.add(plankSeam);
-  }
+  // ---- Veranda deck & support posts ----
+  addBox(g, vx * 2, 0.09, vz * 2, wood, 0, deckY - 0.045, 0);
+  addBox(g, vx * 2 + 0.02, 0.075, 0.065, woodDark, 0, deckY - 0.05, vz);
+  addBox(g, vx * 2 + 0.02, 0.075, 0.065, woodDark, 0, deckY - 0.05, -vz);
   for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.12, 0.11), woodDark);
-      post.position.set(sx * 1.2, 0.61, sz * 0.92);
-      g.add(post);
+    addBox(g, 0.065, 0.075, vz * 2 + 0.02, woodDark, sx * vx, deckY - 0.05, 0);
+  }
+  for (let i = -4; i <= 4; i++) {
+    addBox(g, vx * 2 - 0.03, 0.012, 0.016, woodDark, 0, deckY + 0.004, i * 0.145, 0, 0, 0, false);
+  }
+  const postXs = [-0.82, -0.3, 0.28, 0.82];
+  const postZs = [-0.6, 0, 0.6];
+  for (const px of postXs) {
+    for (const pz of postZs) {
+      if (Math.abs(px) < 0.5 && Math.abs(pz) < 0.1) continue;
+      addBox(g, 0.09, deckY - platTop - 0.02, 0.09, woodDark, px, (deckY + platTop) / 2 - 0.02, pz);
+      addBox(g, 0.13, 0.045, 0.13, stone, px, platTop + 0.06, pz);
     }
   }
-  for (const sz of [-1, 1]) {
-    const midPost = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, 0.1), woodDark);
-    midPost.position.set(0, 0.61, sz * 0.92);
-    g.add(midPost);
-  }
 
-  // ---- Veranda railing (red, open at front stairs) ----
-  const railH = 0.4;
-  const vx = 1.3;
-  const vz = 1.02;
+  // ---- Front stone stairs ----
+  const stairX = -0.14;
+  const stairW = 0.74;
+  const nSteps = 6;
+  const stepRise = (deckY - 0.04) / nSteps;
+  const stepRun = 0.115;
+  const stepMats = [stone, stoneDark, stoneLight];
+  for (let i = 0; i < nSteps; i++) {
+    const topY = deckY - i * stepRise;
+    const z = vz + 0.045 + i * stepRun;
+    addBox(g, stairW, 0.145, stepRun * 1.08, stepMats[i % 3], stairX, topY - 0.072, z);
+  }
+  const stairEndZ = vz + 0.045 + (nSteps - 1) * stepRun;
+  for (const s of [-1, 1]) {
+    const sx = stairX + s * (stairW / 2 + 0.07);
+    addBar(
+      g,
+      new THREE.Vector3(sx, deckY - 0.02, vz + 0.02),
+      new THREE.Vector3(sx, 0.07, stairEndZ + 0.06),
+      0.13,
+      0.15,
+      stoneDark,
+    );
+    addBox(g, 0.17, 0.2, 0.19, stone, sx, 0.11, stairEndZ + 0.07);
+    addBox(g, 0.15, 0.16, 0.16, stoneLight, sx, 0.5, vz + 0.15);
+  }
+  // Top landing threshold
+  addBox(g, stairW + 0.04, 0.055, 0.11, stone, stairX, deckY + 0.005, vz + 0.005);
+
+  // ---- Veranda railing ----
+  const railH = 0.36;
+  const railMat = red;
   const railSeg = (x1: number, z1: number, x2: number, z2: number) => {
     const len = Math.hypot(x2 - x1, z2 - z1);
     const cx = (x1 + x2) / 2;
     const cz = (z1 + z2) / 2;
     const ang = Math.atan2(x2 - x1, z2 - z1);
-    const top = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, len), red);
-    top.position.set(cx, deckY + railH, cz);
-    top.rotation.y = ang;
-    const mid = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, len), redDark);
-    mid.position.set(cx, deckY + railH * 0.55, cz);
-    mid.rotation.y = ang;
-    const low = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, len), red);
-    low.position.set(cx, deckY + 0.06, cz);
-    low.rotation.y = ang;
-    g.add(top, mid, low);
-    const n = Math.max(1, Math.round(len / 0.2));
+    addBox(g, 0.05, 0.05, len, railMat, cx, deckY + railH, cz, 0, ang, 0);
+    addBox(g, 0.036, 0.04, len, redDark, cx, deckY + railH * 0.56, cz, 0, ang, 0);
+    addBox(g, 0.048, 0.048, len, railMat, cx, deckY + 0.06, cz, 0, ang, 0);
+    const n = Math.max(1, Math.round(len / 0.115));
     for (let i = 1; i < n; i++) {
       const t = i / n;
-      const bal = new THREE.Mesh(new THREE.BoxGeometry(0.035, railH * 0.86, 0.035), red);
-      bal.position.set(x1 + (x2 - x1) * t, deckY + railH * 0.5, z1 + (z2 - z1) * t);
-      g.add(bal);
+      addBox(g, 0.028, railH * 0.82, 0.028, railMat, x1 + (x2 - x1) * t, deckY + railH * 0.52, z1 + (z2 - z1) * t);
     }
   };
-  const cornerPost = (x: number, z: number, h = railH) => {
-    const p = new THREE.Mesh(new THREE.BoxGeometry(0.075, h, 0.075), red);
-    p.position.set(x, deckY + h / 2, z);
-    p.castShadow = true;
-    g.add(p);
-    const fin = new THREE.Mesh(new THREE.SphereGeometry(0.05, 7, 6), gold);
-    fin.position.set(x, deckY + h + 0.04, z);
+  const railPost = (x: number, z: number, h = railH) => {
+    addBox(g, 0.06, h + 0.02, 0.06, railMat, x, deckY + (h + 0.02) / 2, z);
+    const fin = new THREE.Mesh(new THREE.SphereGeometry(0.046, 7, 6), gold);
+    fin.position.set(x, deckY + h + 0.055, z);
+    fin.castShadow = true;
     g.add(fin);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.06, 6), gold);
-    tip.position.set(x, deckY + h + 0.1, z);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.06, 6), gold);
+    tip.position.set(x, deckY + h + 0.112, z);
     g.add(tip);
   };
-  cornerPost(-vx, vz);
-  cornerPost(-1.26, vz);
-  cornerPost(-0.16, vz);
-  cornerPost(vx, vz);
-  railSeg(-vx, vz, -1.26, vz);
-  railSeg(-0.16, vz, vx, vz);
-  cornerPost(-vx, -vz);
-  cornerPost(vx, -vz);
-  railSeg(-vx, -vz, -vx, vz);
-  railSeg(vx, -vz, vx, vz);
-  for (const s of [-1, 1]) {
-    cornerPost(s * vx, 0, railH * 0.9);
-  }
+  const openL = stairX - stairW / 2 - 0.01;
+  const openR = stairX + stairW / 2 + 0.01;
+  railPost(-vx, vz);
+  railPost(openL, vz);
+  railPost(openR, vz);
+  railPost(vx, vz);
+  railPost(vx, 0);
+  railPost(vx, -vz);
+  railPost(-vx, 0);
+  railPost(-vx, -vz);
+  railSeg(-vx, vz, openL, vz);
+  railSeg(openR, vz, vx, vz);
+  railSeg(-vx, -vz, -vx, 0);
+  railSeg(-vx, 0, -vx, vz);
+  railSeg(vx, vz, vx, 0);
+  railSeg(vx, 0, vx, -vz);
+  railSeg(-vx, -vz, vx, -vz);
 
-  // ---- Core building walls ----
-  const wallBase = deckY;
-  const wallTop = 1.98;
-  const hw = 1.02;
-  const hd = 0.74;
-  const wallH = wallTop - wallBase;
-  const wallBack = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, wallH, 0.07), cream);
-  wallBack.position.set(0, wallBase + wallH / 2, -hd);
-  const wallLeft = new THREE.Mesh(new THREE.BoxGeometry(0.07, wallH, hd * 2), cream);
-  wallLeft.position.set(-hw, wallBase + wallH / 2, 0);
-  const wallRight = new THREE.Mesh(new THREE.BoxGeometry(0.07, wallH, hd * 2), cream);
-  wallRight.position.set(hw, wallBase + wallH / 2, 0);
-  const wallFront = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, wallH, 0.06), cream);
-  wallFront.position.set(0, wallBase + wallH / 2, hd);
-  wallBack.castShadow = wallFront.castShadow = wallRight.castShadow = wallLeft.castShadow = true;
-  g.add(wallBack, wallLeft, wallRight, wallFront);
+  // ---- Core walls ----
+  addBox(g, hw * 2, wallH, 0.06, cream, bodyCX, deckY + wallH / 2, bodyF - 0.03);
+  addBox(g, hw * 2, wallH, 0.06, cream, bodyCX, deckY + wallH / 2, bodyB + 0.03);
+  addBox(g, 0.06, wallH, hd * 2, cream, bodyL + 0.03, deckY + wallH / 2, bodyCZ);
+  addBox(g, 0.06, wallH, hd * 2, cream, bodyR - 0.03, deckY + wallH / 2, bodyCZ);
 
-  for (const sx of [-1, 1]) {
-    for (const sz of [-1, 1]) {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.11, wallH + 0.04, 0.11), red);
-      post.position.set(sx * hw, wallBase + wallH / 2, sz * hd);
-      post.castShadow = true;
-      g.add(post);
+  // Timber frame: posts
+  for (const px of [bodyL, bodyR]) {
+    for (const pz of [bodyF, bodyB]) {
+      addBox(g, 0.085, wallH + 0.06, 0.085, red, px, deckY + wallH / 2 + 0.01, pz);
     }
   }
-  for (const sz of [-1, 1]) {
-    const beamTop = new THREE.Mesh(new THREE.BoxGeometry(hw * 2 + 0.12, 0.12, 0.11), red);
-    beamTop.position.set(0, wallTop - 0.02, sz * hd);
-    const beamMid = new THREE.Mesh(new THREE.BoxGeometry(hw * 2 + 0.06, 0.08, 0.09), red);
-    beamMid.position.set(0, wallBase + 0.62, sz * hd);
-    const beamBot = new THREE.Mesh(new THREE.BoxGeometry(hw * 2 + 0.1, 0.12, 0.11), redDark);
-    beamBot.position.set(0, wallBase + 0.05, sz * hd);
-    g.add(beamTop, beamMid, beamBot);
+  // Front intermediate posts
+  addBox(g, 0.062, wallH, 0.07, red, bodyCX + 0.27, deckY + wallH / 2, bodyF + 0.005);
+  addBox(g, 0.062, wallH, 0.07, red, bodyCX - 0.36, deckY + wallH / 2, bodyF + 0.005);
+  // Right side intermediate post
+  addBox(g, 0.075, wallH, 0.075, red, bodyR + 0.012, deckY + wallH / 2, bodyCZ);
+  // Left/back intermediate post
+  addBox(g, 0.075, wallH, 0.075, red, bodyL - 0.012, deckY + wallH / 2, bodyCZ);
+
+  // Horizontal beams
+  for (const pz of [bodyF, bodyB]) {
+    addBox(g, hw * 2 + 0.16, 0.095, 0.095, red, bodyCX, wallTop + 0.015, pz);
+    addBox(g, hw * 2 + 0.08, 0.075, 0.085, redDark, bodyCX, deckY + 0.055, pz);
+    addBox(g, hw * 2 + 0.06, 0.05, 0.075, red, bodyCX, deckY + 0.57, pz);
+    addBox(g, hw * 2 + 0.12, 0.07, 0.09, redBright, bodyCX, deckY + 0.86, pz);
   }
-  for (const sx of [-1, 1]) {
-    const beamTop = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.12, hd * 2 + 0.12), red);
-    beamTop.position.set(sx * hw, wallTop - 0.02, 0);
-    const beamMid = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.08, hd * 2 + 0.06), red);
-    beamMid.position.set(sx * hw, wallBase + 0.62, 0);
-    const beamBot = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.12, hd * 2 + 0.1), redDark);
-    beamBot.position.set(sx * hw, wallBase + 0.05, 0);
-    g.add(beamTop, beamMid, beamBot);
+  for (const px of [bodyL, bodyR]) {
+    addBox(g, 0.095, 0.095, hd * 2 + 0.14, red, px, wallTop + 0.015, bodyCZ);
+    addBox(g, 0.085, 0.075, hd * 2 + 0.08, redDark, px, deckY + 0.055, bodyCZ);
+    addBox(g, 0.07, 0.05, hd * 2 + 0.06, red, px, deckY + 0.57, bodyCZ);
+    addBox(g, 0.085, 0.06, hd * 2 + 0.08, redBright, px, deckY + 0.86, bodyCZ);
   }
 
-  // Front door + shoji panels
-  const door = new THREE.Mesh(new THREE.BoxGeometry(0.46, 1.0, 0.05), woodDark);
-  door.position.set(0, wallBase + 0.56, hd + 0.045);
-  g.add(door);
-  for (let i = -2; i <= 2; i++) {
-    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.96, 0.02), wood);
-    slat.position.set(i * 0.085, wallBase + 0.56, hd + 0.075);
-    g.add(slat);
+  // ---- Front facade: shoji, door, lattice ----
+  const fz = bodyF + 0.012;
+  const shojiBottom = deckY + 0.13;
+  const shojiH = 0.62;
+  const shojiCY = shojiBottom + shojiH / 2;
+  // Main shoji screen
+  const mainSX = bodyCX + 0.045;
+  addBox(g, 0.42, shojiH, 0.03, shoji, mainSX, shojiCY, fz + 0.012, 0, 0, 0, false);
+  addBox(g, 0.058, shojiH + 0.08, 0.07, red, mainSX - 0.228, shojiCY + 0.005, fz + 0.03);
+  addBox(g, 0.058, shojiH + 0.08, 0.07, red, mainSX + 0.228, shojiCY + 0.005, fz + 0.03);
+  addBox(g, 0.51, 0.06, 0.075, red, mainSX, shojiBottom + shojiH + 0.03, fz + 0.03);
+  addBox(g, 0.51, 0.055, 0.075, redDark, mainSX, shojiBottom - 0.03, fz + 0.03);
+  for (const dx of [-0.07, 0.07]) {
+    addBox(g, 0.017, shojiH, 0.02, lattice, mainSX + dx, shojiCY, fz + 0.035, 0, 0, 0, false);
   }
-  for (const sx of [-1, 1]) {
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.12, 0.09), red);
-    frame.position.set(sx * 0.28, wallBase + 0.6, hd + 0.04);
-    g.add(frame);
+  for (let i = 0; i < 5; i++) {
+    addBox(g, 0.42, 0.018, 0.02, lattice, mainSX, shojiBottom + (i / 4) * shojiH, fz + 0.035, 0, 0, 0, false);
   }
-  const doorTop = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.09, 0.1), red);
-  doorTop.position.set(0, wallBase + 1.18, hd + 0.04);
-  g.add(doorTop);
+  // Narrow lattice bay right of shoji
+  const narSX = bodyCX + 0.43;
+  addBox(g, 0.19, shojiH, 0.03, shojiWarm, narSX, shojiCY, fz + 0.012, 0, 0, 0, false);
+  addBox(g, 0.06, shojiH + 0.08, 0.07, red, narSX - 0.112, shojiCY + 0.005, fz + 0.03);
+  addBox(g, 0.055, 0.06, 0.075, red, narSX, shojiBottom + shojiH + 0.03, fz + 0.03);
+  addBox(g, 0.055, 0.055, 0.075, redDark, narSX, shojiBottom - 0.03, fz + 0.03);
+  for (const dx of [-0.048, 0, 0.048]) {
+    addBox(g, 0.015, shojiH, 0.02, lattice, narSX + dx, shojiCY, fz + 0.035, 0, 0, 0, false);
+  }
+  for (let i = 1; i < 4; i++) {
+    addBox(g, 0.19, 0.016, 0.02, lattice, narSX, shojiBottom + (i / 4) * shojiH, fz + 0.035, 0, 0, 0, false);
+  }
+  // Left narrow upper shoji panel
+  const leftSX = bodyCX - 0.43;
+  addBox(g, 0.21, 0.34, 0.03, shojiWarm, leftSX, deckY + 0.72, fz + 0.012, 0, 0, 0, false);
+  addBox(g, 0.06, 0.44, 0.07, red, leftSX - 0.125, deckY + 0.72, fz + 0.03);
+  addBox(g, 0.06, 0.44, 0.07, red, leftSX + 0.125, deckY + 0.72, fz + 0.03);
+  addBox(g, 0.28, 0.055, 0.075, red, leftSX, deckY + 0.5, fz + 0.03);
+  addBox(g, 0.28, 0.055, 0.075, red, leftSX, deckY + 0.94, fz + 0.03);
+  for (const dx of [-0.06, 0, 0.06]) {
+    addBox(g, 0.014, 0.34, 0.02, lattice, leftSX + dx, deckY + 0.72, fz + 0.035, 0, 0, 0, false);
+  }
+  for (let i = 1; i < 3; i++) {
+    addBox(g, 0.21, 0.014, 0.02, lattice, leftSX, deckY + 0.72 - 0.17 + (i / 3) * 0.34, fz + 0.035, 0, 0, 0, false);
+  }
+  addBox(g, 0.2, 0.24, 0.035, cream, leftSX, deckY + 0.28, fz + 0.015, 0, 0, 0, false);
+  // Wooden door between left bay and main shoji
+  const doorX = bodyCX - 0.245;
+  addBox(g, 0.155, 0.68, 0.035, mat(0xa87952, 0.9), doorX, deckY + 0.42, fz + 0.016);
+  for (const dx of [-0.052, -0.018, 0.018, 0.052]) {
+    addBox(g, 0.014, 0.66, 0.022, lattice, doorX + dx, deckY + 0.42, fz + 0.04, 0, 0, 0, false);
+  }
+  addBox(g, 0.055, 0.76, 0.07, red, doorX - 0.105, deckY + 0.43, fz + 0.03);
+  addBox(g, 0.055, 0.76, 0.07, red, doorX + 0.105, deckY + 0.43, fz + 0.03);
+  addBox(g, 0.22, 0.055, 0.075, red, doorX, deckY + 0.78, fz + 0.03);
+  addBox(g, 0.22, 0.05, 0.075, redDark, doorX, deckY + 0.075, fz + 0.03);
 
-  for (const sx of [-1, 1]) {
-    const cx = sx * 0.65;
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.02, 0.05), shoji);
-    panel.position.set(cx, wallBase + 0.6, hd + 0.045);
-    g.add(panel);
-    for (let i = -1; i <= 1; i++) {
-      const vb = new THREE.Mesh(new THREE.BoxGeometry(0.022, 1.0, 0.03), wood);
-      vb.position.set(cx + i * 0.15, wallBase + 0.6, hd + 0.075);
-      g.add(vb);
-    }
-    for (let j = 0; j < 4; j++) {
-      const hb = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.022, 0.03), wood);
-      hb.position.set(cx, wallBase + 0.22 + j * 0.26, hd + 0.075);
-      g.add(hb);
-    }
-    const fr = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.12, 0.1), red);
-    fr.position.set(sx * 0.97, wallBase + 0.6, hd + 0.04);
-    g.add(fr);
+  // Right side wall shoji slat window (near front corner)
+  const rwx = bodyR + 0.038;
+  const rwz = bodyCZ + 0.2;
+  addBox(g, 0.03, 0.4, 0.21, shojiWarm, rwx, deckY + 0.68, rwz, 0, 0, 0, false);
+  addBox(g, 0.065, 0.46, 0.055, red, rwx + 0.005, deckY + 0.68, rwz - 0.13);
+  addBox(g, 0.065, 0.46, 0.055, red, rwx + 0.005, deckY + 0.68, rwz + 0.13);
+  addBox(g, 0.065, 0.055, 0.3, red, rwx + 0.005, deckY + 0.9, rwz);
+  addBox(g, 0.065, 0.055, 0.3, red, rwx + 0.005, deckY + 0.46, rwz);
+  for (const dz of [-0.068, 0, 0.068]) {
+    addBox(g, 0.022, 0.4, 0.014, lattice, rwx + 0.025, deckY + 0.68, rwz + dz, 0, 0, 0, false);
   }
-
-  // Right side (+x) panels
-  for (const sz of [-1, 1]) {
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.56, 0.56), mat(0xf3e8cc, 0.88));
-    panel.position.set(hw + 0.045, wallBase + 0.95, sz * 0.36);
-    g.add(panel);
-    const win = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.36, 0.4), shoji);
-    win.position.set(hw + 0.045, wallBase + 0.36, sz * 0.36);
-    g.add(win);
-    for (let i = -1; i <= 1; i++) {
-      const vb = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.36, 0.022), wood);
-      vb.position.set(hw + 0.075, wallBase + 0.36, sz * 0.36 + i * 0.11);
-      g.add(vb);
-    }
-    const fr = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.14, 0.07), red);
-    fr.position.set(hw + 0.03, wallBase + 0.6, sz * 0.72);
-    g.add(fr);
+  // Gold post caps on facade
+  for (const gx of [bodyL + 0.03, bodyR - 0.03, bodyCX + 0.27, bodyCX - 0.36]) {
+    addBox(g, 0.055, 0.07, 0.025, gold, gx, wallTop - 0.16, bodyF + 0.06);
   }
-  const sideMidPost = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.14, 0.07), red);
-  sideMidPost.position.set(hw + 0.03, wallBase + 0.6, 0);
-  g.add(sideMidPost);
-
-  const plaque = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.16, 0.04), gold);
-  plaque.position.set(0, wallTop - 0.28, hd + 0.085);
-  g.add(plaque);
+  // Small lattice transom above door
+  addBox(g, 0.44, 0.16, 0.045, cream, bodyCX - 0.22, wallTop - 0.12, bodyF + 0.04, 0, 0, 0, false);
+  for (const dx of [-0.16, -0.08, 0, 0.08, 0.16]) {
+    addBox(g, 0.018, 0.16, 0.03, red, bodyCX - 0.22 + dx, wallTop - 0.12, bodyF + 0.07);
+  }
 
   // ---- Roof ----
-  const eaveY = 1.96;
-  const eaveX = 1.66;
-  const eaveZ = 1.34;
-  const ridgeY = 3.24;
-  const ridgeX = 0.86;
   const roofGroup = new THREE.Group();
+  roofGroup.position.set(roofCX, 0, roofCZ);
   g.add(roofGroup);
 
-  const eaveEdgeY = (x: number) => eaveY + 0.17 * Math.pow(Math.abs(x) / eaveX, 4);
+  const eaveLift = (t: number) => 0.15 * Math.pow(Math.abs(t), 3.0);
+  const slopePoint = (u: number, v: number, side: 1 | -1) => {
+    const xe = -ex + 2 * ex * u;
+    const xr = -rx + 2 * rx * u;
+    const x = xe + (xr - xe) * v;
+    const z = side * ez * (1 - v);
+    const edge = eaveY + eaveLift(xe / ex);
+    const y = edge + (ridgeY - edge) * Math.pow(v, 0.84);
+    return new THREE.Vector3(x, y, z);
+  };
+  const hipPoint = (u: number, v: number, side: 1 | -1) => {
+    const ze = -ez + 2 * ez * u;
+    const z = ze * (1 - v);
+    const x = side * (ex + (rx - ex) * v);
+    const edge = eaveY + eaveLift(u * 2 - 1);
+    const y = edge + (ridgeY - edge) * Math.pow(v, 0.84);
+    return new THREE.Vector3(x, y, z);
+  };
 
-  const buildSlope = (side: 1 | -1, cols: number, rows: number) => {
-    const verts: number[] = [];
-    const cols3: number[] = [];
-    const point = (u: number, v: number) => {
-      const xe = -eaveX + 2 * eaveX * u;
-      const xr = -ridgeX + 2 * ridgeX * u;
-      const x = xe + (xr - xe) * v;
-      const z = side * eaveZ * (1 - v);
-      const ye = eaveEdgeY(xe);
-      const y = ye + (ridgeY - ye) * Math.pow(v, 0.82);
-      return new THREE.Vector3(x, y, z);
-    };
-    for (let i = 0; i < cols; i++) {
-      for (let j = 0; j < rows; j++) {
-        const u0 = i / cols;
-        const u1 = (i + 1) / cols;
-        const v0 = j / rows;
-        const v1 = (j + 1) / rows;
-        const a = point(u0, v0);
-        const b = point(u1, v0);
-        const c = point(u1, v1);
-        const d = point(u0, v1);
-        const baseCol = side > 0 ? 0x4e5e7c : 0x44526c;
-        const shade = 0.9 + hash(i, j, side) * 0.22;
-        const col = new THREE.Color(baseCol).multiplyScalar(shade);
-        const push = (p: THREE.Vector3, q: THREE.Vector3, r: THREE.Vector3) => {
-          verts.push(p.x, p.y, p.z, q.x, q.y, q.z, r.x, r.y, r.z);
-          for (let k = 0; k < 3; k++) cols3.push(col.r, col.g, col.b);
-        };
-        if (side > 0) {
-          push(a, c, b);
-          push(a, d, c);
-        } else {
-          push(a, b, c);
-          push(a, c, d);
-        }
-      }
-    }
+  const pushTri = (verts: number[], cols: number[], a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, col: THREE.Color) => {
+    verts.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
+    for (let k = 0; k < 3; k++) cols.push(col.r, col.g, col.b);
+  };
+  const makeGeoMesh = (verts: number[], cols: number[], material: THREE.Material) => {
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols3, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
     geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, vcolMat(0.8, { side: THREE.DoubleSide }));
+    const mesh = new THREE.Mesh(geo, material);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     roofGroup.add(mesh);
+    return mesh;
   };
-  buildSlope(1, 8, 4);
-  buildSlope(-1, 8, 4);
 
-  const buildHip = (side: 1 | -1) => {
+  // Main front/back slopes with tile-cell shading
+  for (const side of [1, -1] as Array<1 | -1>) {
     const verts: number[] = [];
-    const cols3: number[] = [];
-    const p0 = new THREE.Vector3(side * eaveX, eaveEdgeY(side * eaveX), -eaveZ);
-    const p1 = new THREE.Vector3(side * eaveX, eaveEdgeY(side * eaveX), eaveZ);
-    const p2 = new THREE.Vector3(side * ridgeX, ridgeY, 0);
-    const col = new THREE.Color(side > 0 ? 0x3d4a60 : 0x37435a);
-    verts.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
-    for (let k = 0; k < 3; k++) cols3.push(col.r, col.g, col.b);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols3, 3));
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, vcolMat(0.8, { side: THREE.DoubleSide }));
-    mesh.castShadow = true;
-    roofGroup.add(mesh);
-  };
-  buildHip(1);
-  buildHip(-1);
-
-  for (const side of [-1, 1] as Array<-1 | 1>) {
-    const gx = side * 0.92;
-    const gBaseY = 2.42;
-    const gHalfZ = 0.62;
-    const gTri = new THREE.BufferGeometry();
-    gTri.setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute([
-        gx, gBaseY, -gHalfZ,
-        gx, gBaseY, gHalfZ,
-        gx, ridgeY - 0.04, 0,
-      ], 3),
-    );
-    gTri.computeVertexNormals();
-    const gMesh = new THREE.Mesh(gTri, mat(0xf0e2c2, 0.88, { side: THREE.DoubleSide }));
-    roofGroup.add(gMesh);
-    for (const s of [-1, 1]) {
-      const from = new THREE.Vector3(gx + side * 0.03, gBaseY, s * gHalfZ);
-      const to = new THREE.Vector3(gx + side * 0.03, ridgeY - 0.04, 0);
-      const d = new THREE.Vector3().subVectors(to, from);
-      const board = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.11, d.length()), red);
-      board.position.copy(from).add(to).multiplyScalar(0.5);
-      board.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.clone().normalize());
-      roofGroup.add(board);
+    const cols: number[] = [];
+    const palette = side > 0 ? [0x5c5a70, 0x64627a, 0x565468, 0x605e74, 0x68667c] : [0x504e63, 0x58566c, 0x4b495e];
+    const colsN = 8;
+    const rowsN = 5;
+    for (let i = 0; i < colsN; i++) {
+      for (let j = 0; j < rowsN; j++) {
+        const u0 = i / colsN;
+        const u1 = (i + 1) / colsN;
+        const v0 = j / rowsN;
+        const v1 = (j + 1) / rowsN;
+        const a = slopePoint(u0, v0, side);
+        const b = slopePoint(u1, v0, side);
+        const c = slopePoint(u1, v1, side);
+        const d = slopePoint(u0, v1, side);
+        const base = palette[Math.floor(hash(i, j, side + 7) * palette.length)];
+        const col = new THREE.Color(base).multiplyScalar(0.93 + hash(i, j, side + 21) * 0.14);
+        if (side > 0) {
+          pushTri(verts, cols, a, b, c, col);
+          pushTri(verts, cols, a, c, d, col);
+        } else {
+          pushTri(verts, cols, a, c, b, col);
+          pushTri(verts, cols, a, d, c, col);
+        }
+      }
     }
-    const orn = new THREE.Mesh(new THREE.DodecahedronGeometry(0.09, 0), gold);
-    orn.position.set(gx + side * 0.07, gBaseY + 0.28, 0);
-    roofGroup.add(orn);
-    const gBeam = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, gHalfZ * 2 + 0.1), redDark);
-    gBeam.position.set(gx + side * 0.01, gBaseY, 0);
-    roofGroup.add(gBeam);
+    makeGeoMesh(verts, cols, vcolMat(0.86, { side: THREE.DoubleSide }));
+  }
+  // Hip ends
+  for (const side of [1, -1] as Array<1 | -1>) {
+    const verts: number[] = [];
+    const cols: number[] = [];
+    const palette = [0x525066, 0x5a586e, 0x4b495e];
+    const colsN = 4;
+    const rowsN = 4;
+    for (let i = 0; i < colsN; i++) {
+      for (let j = 0; j < rowsN; j++) {
+        const u0 = i / colsN;
+        const u1 = (i + 1) / colsN;
+        const v0 = j / rowsN;
+        const v1 = (j + 1) / rowsN;
+        const a = hipPoint(u0, v0, side);
+        const b = hipPoint(u1, v0, side);
+        const c = hipPoint(u1, v1, side);
+        const d = hipPoint(u0, v1, side);
+        const col = new THREE.Color(palette[Math.floor(hash(i, j, side + 31) * palette.length)]).multiplyScalar(
+          0.93 + hash(i, j, side + 41) * 0.12,
+        );
+        if (side > 0) {
+          pushTri(verts, cols, a, c, b, col);
+          pushTri(verts, cols, a, d, c, col);
+        } else {
+          pushTri(verts, cols, a, b, c, col);
+          pushTri(verts, cols, a, c, d, col);
+        }
+      }
+    }
+    makeGeoMesh(verts, cols, vcolMat(0.86, { side: THREE.DoubleSide }));
   }
 
-  const ribCount = 9;
-  for (const side of [-1, 1] as Array<-1 | 1>) {
-    for (let i = 0; i < ribCount; i++) {
-      const u = (i + 0.5) / ribCount;
-      const xe = -eaveX + 2 * eaveX * u;
-      const xr = -ridgeX + 2 * ridgeX * u;
-      const ye = eaveEdgeY(xe);
-      const from = new THREE.Vector3(xe, ye + 0.035, side * eaveZ);
-      const to = new THREE.Vector3(xr, ridgeY + 0.03, 0);
-      const d = new THREE.Vector3().subVectors(to, from);
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.055, d.length()), slateDark);
-      rib.position.copy(from).add(to).multiplyScalar(0.5);
-      rib.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.clone().normalize());
-      roofGroup.add(rib);
+  // Tile ribs and horizontal tile rows
+  for (const side of [1, -1] as Array<1 | -1>) {
+    for (let i = 0; i < 9; i++) {
+      const u = (i + 0.5) / 9;
+      const from = slopePoint(u, 0.04, side);
+      const to = slopePoint(u, 0.965, side);
+      from.y += 0.022;
+      from.z += side * 0.022;
+      to.y += 0.025;
+      addBar(roofGroup, from, to, 0.04, 0.04, slateLight, false);
     }
-    for (const v of [0.3, 0.58, 0.82]) {
-      const xe = eaveX * (1 - v) + ridgeX * v;
-      const y = eaveY + 0.04 + (ridgeY - eaveY) * Math.pow(v, 0.82);
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(xe * 2 + 0.05, 0.045, 0.07), slateLight);
-      bar.position.set(0, y, side * eaveZ * (1 - v));
-      bar.rotation.x = side * 0.72;
-      roofGroup.add(bar);
+    for (const v of [0.24, 0.45, 0.65, 0.84]) {
+      for (let k = 0; k < 4; k++) {
+        const a = slopePoint(k / 4, v, side);
+        const b = slopePoint((k + 1) / 4, v, side);
+        a.y += 0.028;
+        b.y += 0.028;
+        a.z += side * 0.018;
+        b.z += side * 0.018;
+        addBar(roofGroup, a, b, 0.03, 0.026, slateDark, false);
+      }
+    }
+  }
+  for (const side of [1, -1] as Array<1 | -1>) {
+    for (const u of [0.24, 0.5, 0.76]) {
+      const from = hipPoint(u, 0.04, side);
+      const to = hipPoint(u, 0.8, side);
+      from.y += 0.025;
+      to.y += 0.025;
+      addBar(roofGroup, from, to, 0.035, 0.035, slateLight, false);
     }
   }
 
-  const fasciaFront = new THREE.Mesh(new THREE.BoxGeometry(eaveX * 2 + 0.08, 0.09, 0.1), slateDark);
-  fasciaFront.position.set(0, eaveY - 0.02, eaveZ);
-  const fasciaBack = fasciaFront.clone();
-  fasciaBack.position.z = -eaveZ;
-  roofGroup.add(fasciaFront, fasciaBack);
-  for (const s of [-1, 1]) {
-    const fasciaSide = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, eaveZ * 2 + 0.08), slateDark);
-    fasciaSide.position.set(s * eaveX, eaveY - 0.02, 0);
-    roofGroup.add(fasciaSide);
+  // Eave fascia (following the corner lift)
+  for (const side of [1, -1] as Array<1 | -1>) {
+    for (let i = 0; i < 6; i++) {
+      const a = slopePoint(i / 6, 0, side);
+      const b = slopePoint((i + 1) / 6, 0, side);
+      a.z += side * 0.035;
+      b.z += side * 0.035;
+      addBar(roofGroup, a, b, 0.085, 0.07, slateDark);
+    }
+  }
+  for (const side of [1, -1] as Array<1 | -1>) {
+    for (let i = 0; i < 4; i++) {
+      const a = hipPoint(i / 4, 0, side);
+      const b = hipPoint((i + 1) / 4, 0, side);
+      a.x += side * 0.035;
+      b.x += side * 0.035;
+      addBar(roofGroup, a, b, 0.085, 0.07, slateDark);
+    }
+  }
+  // Upturned corner horn tiles
+  for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) {
-      const up = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.16), slateDark);
-      up.position.set(s * (eaveX + 0.03), eaveY + 0.17, sz * (eaveZ + 0.02));
-      up.rotation.z = s * 0.3;
-      up.rotation.x = -sz * 0.28;
-      roofGroup.add(up);
+      const horn = addBox(roofGroup, 0.16, 0.075, 0.16, slateDark, sx * (ex + 0.05), eaveY + eaveLift(1) + 0.09, sz * (ez + 0.05));
+      horn.rotation.set(-sz * 0.3, 0, sx * 0.32);
     }
   }
 
-  const ridgeCap = new THREE.Mesh(new THREE.BoxGeometry(ridgeX * 2 + 0.14, 0.13, 0.2), slateDark);
-  ridgeCap.position.set(0, ridgeY + 0.05, 0);
-  ridgeCap.castShadow = true;
-  roofGroup.add(ridgeCap);
-  const ridgeTop = new THREE.Mesh(new THREE.BoxGeometry(ridgeX * 2 + 0.02, 0.06, 0.1), slateLight);
-  ridgeTop.position.set(0, ridgeY + 0.14, 0);
-  roofGroup.add(ridgeTop);
-  for (const s of [-1, 1]) {
-    const orn = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 0.24), slateDark);
-    orn.position.set(s * (ridgeX + 0.09), ridgeY + 0.12, 0);
-    orn.rotation.z = s * 0.22;
-    roofGroup.add(orn);
-    const fin = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), gold);
-    fin.position.set(s * (ridgeX + 0.13), ridgeY + 0.27, 0);
-    roofGroup.add(fin);
-  }
-
-  // Front entrance porch gable (projects over the stairs, facing +z)
-  const canopy = new THREE.Group();
-  const cW = 1.04;
-  const cZ0 = 1.12;
-  const cZ1 = 1.74;
-  const cEaveY = 1.8;
-  const cApexY = 2.18;
-  {
-    // two sloped roof planes meeting at ridge (ridge runs along z)
-    for (const s of [-1, 1]) {
-      const len = Math.hypot(cW / 2, cApexY - cEaveY);
-      const ang = Math.atan2(cApexY - cEaveY, cW / 2);
-      const plane = new THREE.Mesh(new THREE.BoxGeometry(len, 0.07, cZ1 - cZ0), slate);
-      plane.position.set(s * (cW / 4), (cApexY + cEaveY) / 2 + 0.03, (cZ0 + cZ1) / 2);
-      plane.rotation.z = -s * ang;
-      plane.castShadow = true;
-      canopy.add(plane);
-    }
-    // front gable triangle (cream) + red bargeboards
-    const gTri = new THREE.BufferGeometry();
-    gTri.setAttribute(
+  // Gable ends (irimoya)
+  const gBaseY = eaveY + 0.4;
+  const gHalfZ = 0.37;
+  for (const side of [1, -1] as Array<1 | -1>) {
+    const gx = side * (rx + 0.018);
+    const triGeo = new THREE.BufferGeometry();
+    triGeo.setAttribute(
       'position',
-      new THREE.Float32BufferAttribute([
-        -cW / 2 + 0.04, cEaveY + 0.02, cZ1 - 0.01,
-        cW / 2 - 0.04, cEaveY + 0.02, cZ1 - 0.01,
-        0, cApexY - 0.02, cZ1 - 0.01,
-      ], 3),
+      new THREE.Float32BufferAttribute(
+        [gx, gBaseY, -gHalfZ, gx, gBaseY, gHalfZ, gx, ridgeY - 0.035, 0],
+        3,
+      ),
     );
-    gTri.computeVertexNormals();
-    canopy.add(new THREE.Mesh(gTri, mat(0xf0e2c2, 0.88, { side: THREE.DoubleSide })));
-    for (const s of [-1, 1]) {
-      const from = new THREE.Vector3(s * (cW / 2), cEaveY + 0.01, cZ1 + 0.02);
-      const to = new THREE.Vector3(0, cApexY, cZ1 + 0.02);
-      const d = new THREE.Vector3().subVectors(to, from);
-      const board = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.1, d.length()), red);
-      board.position.copy(from).add(to).multiplyScalar(0.5);
-      board.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), d.clone().normalize());
-      canopy.add(board);
-    }
-    const orn = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 0), gold);
-    orn.position.set(0, cEaveY + 0.15, cZ1 + 0.03);
-    canopy.add(orn);
-    const cRidge = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, cZ1 - cZ0 + 0.06), slateDark);
-    cRidge.position.set(0, cApexY + 0.05, (cZ0 + cZ1) / 2);
-    canopy.add(cRidge);
+    triGeo.computeVertexNormals();
+    const tri = new THREE.Mesh(triGeo, mat(0xe9d6b6, 0.9, { side: THREE.DoubleSide }));
+    tri.castShadow = true;
+    roofGroup.add(tri);
+    // Bargeboards
+    addBar(roofGroup, new THREE.Vector3(gx + side * 0.025, gBaseY - 0.01, -gHalfZ - 0.04), new THREE.Vector3(gx + side * 0.025, ridgeY + 0.01, 0), 0.075, 0.085, red);
+    addBar(roofGroup, new THREE.Vector3(gx + side * 0.025, gBaseY - 0.01, gHalfZ + 0.04), new THREE.Vector3(gx + side * 0.025, ridgeY + 0.01, 0), 0.075, 0.085, red);
+    addBox(roofGroup, 0.08, 0.075, gHalfZ * 2 + 0.16, redDark, gx + side * 0.02, gBaseY, 0);
+    addBox(roofGroup, 0.06, ridgeY - gBaseY - 0.1, 0.065, redDark, gx + side * 0.02, (gBaseY + ridgeY) / 2, 0);
+    // Gold gegyo ornament
+    const orn = new THREE.Mesh(new THREE.DodecahedronGeometry(0.068, 0), gold);
+    orn.position.set(gx + side * 0.055, gBaseY + 0.2, 0);
+    orn.castShadow = true;
+    roofGroup.add(orn);
+    const orn2 = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.085, 5), gold);
+    orn2.position.set(gx + side * 0.055, gBaseY + 0.12, 0);
+    orn2.rotation.x = Math.PI;
+    roofGroup.add(orn2);
   }
-  canopy.position.x = stairX;
-  roofGroup.add(canopy);
+
+  // Ridge cap and end ornaments
+  addBox(roofGroup, rx * 2 + 0.24, 0.1, 0.18, slateDark, 0, ridgeY + 0.05, 0);
+  addBox(roofGroup, rx * 2 + 0.08, 0.045, 0.085, slateLight, 0, ridgeY + 0.122, 0);
   for (const s of [-1, 1]) {
-    const cpost = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.1, 0.07), red);
-    cpost.position.set(stairX + s * (cW / 2 - 0.08), deckY + 0.55, cZ0 + 0.08);
-    cpost.castShadow = true;
-    g.add(cpost);
-    const cfin = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 5), gold);
-    cfin.position.set(stairX + s * (cW / 2 - 0.08), deckY + 1.12, cZ0 + 0.08);
-    g.add(cfin);
+    addBox(roofGroup, 0.17, 0.16, 0.25, slateDark, s * (rx + 0.12), ridgeY + 0.085, 0, 0, 0, s * 0.3);
+    addBox(roofGroup, 0.075, 0.11, 0.13, slateLight, s * (rx + 0.19), ridgeY + 0.185, 0, 0, 0, s * 0.55);
+  }
+
+  // ---- Karahafu entrance canopy (front) ----
+  const zE = roofCZ + ez + 0.02;
+  const kCX = -0.14;
+  const kHalfW = 0.46;
+  const kFrontZ = zE + 0.27;
+  const kBackZ = zE - 0.015;
+  const kCurve = (xrel: number) => eaveY + 0.04 + 0.3 * Math.pow(Math.max(0, Math.cos((xrel / kHalfW) * Math.PI * 0.5)), 1.25);
+  const kPts: Array<{ x: number; y: number }> = [];
+  for (let i = 0; i <= 8; i++) {
+    const xrel = -kHalfW + (i / 8) * kHalfW * 2;
+    kPts.push({ x: kCX + xrel, y: kCurve(xrel) });
+  }
+  const kCanopyVerts: number[] = [];
+  const kCanopyCols: number[] = [];
+  const kPalette = [0x605e75, 0x58566c, 0x67657c, 0x535167];
+  for (let i = 0; i < 8; i++) {
+    const p0 = kPts[i];
+    const p1 = kPts[i + 1];
+    const a = new THREE.Vector3(p0.x, p0.y, kFrontZ);
+    const b = new THREE.Vector3(p1.x, p1.y, kFrontZ);
+    const c = new THREE.Vector3(p1.x, p1.y + 0.16, kBackZ);
+    const d = new THREE.Vector3(p0.x, p0.y + 0.16, kBackZ);
+    const col = new THREE.Color(kPalette[i % kPalette.length]).multiplyScalar(0.94 + hash(i, 5) * 0.12);
+    pushTri(kCanopyVerts, kCanopyCols, a, b, c, col);
+    pushTri(kCanopyVerts, kCanopyCols, a, c, d, col);
+    // Red curved bargeboard
+    addBar(g, new THREE.Vector3(p0.x, p0.y - 0.025, kFrontZ + 0.035), new THREE.Vector3(p1.x, p1.y - 0.025, kFrontZ + 0.035), 0.085, 0.085, red);
+    addBar(g, new THREE.Vector3(p0.x, p0.y + 0.04, kFrontZ + 0.05), new THREE.Vector3(p1.x, p1.y + 0.04, kFrontZ + 0.05), 0.055, 0.045, slateDark);
+  }
+  const kGeo = new THREE.BufferGeometry();
+  kGeo.setAttribute('position', new THREE.Float32BufferAttribute(kCanopyVerts, 3));
+  kGeo.setAttribute('color', new THREE.Float32BufferAttribute(kCanopyCols, 3));
+  kGeo.computeVertexNormals();
+  const kMesh = new THREE.Mesh(kGeo, vcolMat(0.86, { side: THREE.DoubleSide }));
+  kMesh.castShadow = true;
+  g.add(kMesh);
+  // Cream infill under the arch
+  const kInfillVerts: number[] = [];
+  const kInfillCols: number[] = [];
+  const infillBaseY = eaveY + 0.015;
+  const infillZ = kBackZ + 0.075;
+  const infillCol = new THREE.Color(0xe9d6b6);
+  for (let i = 0; i < 8; i++) {
+    const p0 = kPts[i];
+    const p1 = kPts[i + 1];
+    const apex = new THREE.Vector3(kCX, infillBaseY, infillZ);
+    const a = new THREE.Vector3(p0.x, Math.max(infillBaseY, p0.y - 0.04), infillZ);
+    const b = new THREE.Vector3(p1.x, Math.max(infillBaseY, p1.y - 0.04), infillZ);
+    pushTri(kInfillVerts, kInfillCols, apex, b, a, infillCol);
+  }
+  const kInfillGeo = new THREE.BufferGeometry();
+  kInfillGeo.setAttribute('position', new THREE.Float32BufferAttribute(kInfillVerts, 3));
+  kInfillGeo.setAttribute('color', new THREE.Float32BufferAttribute(kInfillCols, 3));
+  kInfillGeo.computeVertexNormals();
+  const kInfill = new THREE.Mesh(kInfillGeo, vcolMat(0.9, { side: THREE.DoubleSide }));
+  g.add(kInfill);
+  addBox(g, kHalfW * 2 + 0.08, 0.075, 0.085, redDark, kCX, eaveY + 0.015, infillZ + 0.02);
+  // Gold pendant under the karahafu apex
+  const pend = new THREE.Mesh(new THREE.DodecahedronGeometry(0.072, 0), gold);
+  pend.position.set(kCX, eaveY + 0.12, kFrontZ - 0.02);
+  pend.castShadow = true;
+  g.add(pend);
+  const pendTip = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.09, 5), gold);
+  pendTip.position.set(kCX, eaveY + 0.04, kFrontZ - 0.02);
+  pendTip.rotation.x = Math.PI;
+  g.add(pendTip);
+  // Small gold ornaments at canopy ends
+  for (const s of [-1, 1]) {
+    addBox(g, 0.07, 0.075, 0.06, gold, kCX + s * (kHalfW - 0.02), kCurve(s * kHalfW) + 0.01, kFrontZ - 0.02);
+  }
+
+  // Eave underside brackets & rafter-end dots
+  for (let i = 0; i < 11; i++) {
+    const u = (i + 0.5) / 11;
+    const p = slopePoint(u, 0, 1);
+    const dotMat = i % 2 === 0 ? gold : mat(0xf0e0b8, 0.8);
+    addBox(g, 0.045, 0.045, 0.035, dotMat, p.x + roofCX, p.y - 0.045, p.z + roofCZ + 0.06, 0, 0, 0, false);
+  }
+  for (const bx of [-0.85, -0.45, 0.05, 0.55, 0.95]) {
+    addBox(g, 0.075, 0.11, 0.26, redDark, bx, wallTop + 0.09, bodyF + 0.16);
+    addBox(g, 0.055, 0.09, 0.2, red, bx, wallTop + 0.11, bodyF + 0.4);
+  }
+  for (const bz of [-0.45, 0.0, 0.35]) {
+    addBox(g, 0.26, 0.11, 0.075, redDark, bodyR + 0.16, wallTop + 0.09, bz);
+    addBox(g, 0.2, 0.09, 0.055, red, bodyR + 0.4, wallTop + 0.11, bz);
   }
 
   // ---- Hanging paper lanterns ----
-  const lanternPos: Array<[number, number, number]> = [
-    [-1.42, 1.66, 1.08],
-    [0.95, 1.52, 1.26],
-    [1.62, 1.72, 0.35],
-  ];
-  const lanternMat = mat(0xffe6a8, 0.6, { emissive: 0xffb44a, emissiveIntensity: 0.55 });
+  const lanternMat = mat(0xffe7ad, 0.62, { emissive: 0xffb44e, emissiveIntensity: 0.65 });
   glowMats.push(lanternMat);
+  const lanternPos: Array<[number, number, number]> = [
+    [-0.84, 1.5, 0.72],
+    [1.02, 1.48, 0.66],
+    [1.42, 1.64, -0.48],
+  ];
+  const capMat = mat(0x3d2e25, 0.86);
   for (const [lx, ly, lz] of lanternPos) {
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.085, 0.25, 8), lanternMat);
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.108, 8, 6), lanternMat);
+    body.scale.set(1, 1.24, 1);
     body.position.set(lx, ly, lz);
-    const capT = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.075, 0.045, 8), mat(0x3a2c22, 0.8));
-    capT.position.set(lx, ly + 0.145, lz);
-    const capB = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.04, 8), mat(0x3a2c22, 0.8));
-    capB.position.set(lx, ly - 0.14, lz);
-    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.22, 4), mat(0x3a2c22, 0.8));
-    cord.position.set(lx, ly + 0.27, lz);
-    g.add(body, capT, capB, cord);
+    body.castShadow = true;
+    g.add(body);
     lanterns.push(body);
+    const capT = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.072, 0.045, 8), capMat);
+    capT.position.set(lx, ly + 0.14, lz);
+    const capB = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.052, 0.04, 8), capMat);
+    capB.position.set(lx, ly - 0.14, lz);
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.2, 4), capMat);
+    cord.position.set(lx, ly + 0.25, lz);
+    const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.006, 0.06, 4), capMat);
+    tassel.position.set(lx, ly - 0.19, lz);
+    g.add(capT, capB, cord, tassel);
   }
 
   return { group: g, glowMats, lanterns };
@@ -998,48 +1156,63 @@ function createShrine(): { group: THREE.Group; glowMats: THREE.MeshStandardMater
 // ---------------------------------------------------------------------------
 function createParasolBench(): THREE.Group {
   const g = new THREE.Group();
-  const red = mat(0xdc3a30, 0.76, { side: THREE.DoubleSide });
-  const redDark = mat(0xb52d24, 0.8);
-  const pole = mat(0x6b4a33, 0.9);
-  const wood = mat(0xb87c4b, 0.88);
-  const woodDark = mat(0x8f5c36, 0.9);
+  const red = mat(0xdd5c4d, 0.82, { side: THREE.DoubleSide });
+  const redDark = mat(0xbf473b, 0.84);
+  const redDeep = mat(0xa93e34, 0.86, { side: THREE.BackSide });
+  const pole = mat(0x7a5a3f, 0.9);
+  const wood = mat(0xbd8e61, 0.9);
+  const woodLight = mat(0xca9b6d, 0.9);
+  const woodDark = mat(0x916743, 0.92);
 
-  const canopy = new THREE.Mesh(new THREE.ConeGeometry(0.66, 0.26, 14, 1, true), red);
-  canopy.position.y = 1.42;
+  const canopy = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.25, 14, 1, true), red);
+  canopy.position.y = 1.33;
   canopy.castShadow = true;
-  const underside = new THREE.Mesh(
-    new THREE.ConeGeometry(0.65, 0.25, 14, 1, true),
-    mat(0xb93024, 0.85, { side: THREE.BackSide }),
-  );
-  underside.position.y = 1.415;
-  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.07, 8), redDark);
-  topCap.position.y = 1.57;
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.1, 6), redDark);
-  tip.position.y = 1.65;
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 1.42, 6), pole);
-  shaft.position.y = 0.71;
+  const underside = new THREE.Mesh(new THREE.ConeGeometry(0.612, 0.245, 14, 1, true), redDeep);
+  underside.position.y = 1.325;
+  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.055, 0.06, 8), redDark);
+  topCap.position.y = 1.47;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.085, 6), redDark);
+  tip.position.y = 1.54;
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.03, 1.36, 6), pole);
+  shaft.position.set(0.03, 0.68, 0);
+  shaft.rotation.z = -0.035;
   shaft.castShadow = true;
   g.add(canopy, underside, topCap, tip, shaft);
+  // Ribs on the canopy
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const from = new THREE.Vector3(0.02, 1.455, 0);
+    const to = new THREE.Vector3(Math.cos(a) * 0.6, 1.21, Math.sin(a) * 0.6);
+    addBar(g, from, to, 0.016, 0.014, redDark, false);
+  }
 
   const bench = new THREE.Group();
   for (let i = 0; i < 4; i++) {
-    const slat = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.045, 0.085), i % 2 ? wood : mat(0xc48a57, 0.88));
-    slat.position.set(0, 0.27, -0.15 + i * 0.1);
-    slat.castShadow = true;
-    bench.add(slat);
+    addBox(bench, 0.74, 0.04, 0.072, i % 2 ? wood : woodLight, 0, 0.25, -0.13 + i * 0.087);
   }
   for (const s of [-1, 1]) {
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.27, 0.34), woodDark);
-    leg.position.set(s * 0.42, 0.135, 0);
-    bench.add(leg);
+    addBox(bench, 0.065, 0.25, 0.31, woodDark, s * 0.29, 0.125, 0);
+    addBox(bench, 0.06, 0.06, 0.38, woodDark, s * 0.29, 0.22, 0);
+    addBox(bench, 0.065, 0.05, 0.33, wood, s * 0.29, 0.035, 0);
   }
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.07, 0.09, 7), mat(0xf4f1ea, 0.6));
-  pot.position.set(0.18, 0.34, 0.02);
-  const lid = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), mat(0xf4f1ea, 0.6));
-  lid.position.set(0.18, 0.39, 0.02);
-  bench.add(pot, lid);
-  bench.position.set(0.04, 0, 0.36);
-  bench.rotation.y = 0.45;
+  // Tea tray + pot + cups
+  addBox(bench, 0.2, 0.022, 0.14, woodDark, 0.08, 0.281, 0.0);
+  const pot = new THREE.Mesh(new THREE.SphereGeometry(0.046, 7, 6), mat(0xf1ede3, 0.65));
+  pot.scale.set(1, 0.85, 1);
+  pot.position.set(0.1, 0.325, 0.0);
+  const lid = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 5), mat(0xf1ede3, 0.65));
+  lid.position.set(0.1, 0.366, 0.0);
+  const spout = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.06, 5), mat(0xf1ede3, 0.65));
+  spout.position.set(0.148, 0.335, 0.0);
+  spout.rotation.z = -0.9;
+  bench.add(pot, lid, spout);
+  for (const cx of [-0.015, 0.045]) {
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.018, 0.036, 7), mat(0xf1ede3, 0.65));
+    cup.position.set(cx, 0.305, 0.035);
+    bench.add(cup);
+  }
+  bench.position.set(-0.24, 0, 0.22);
+  bench.rotation.y = -0.28;
   g.add(bench);
   return g;
 }
@@ -1049,23 +1222,25 @@ function createParasolBench(): THREE.Group {
 // ---------------------------------------------------------------------------
 function createKoi(bodyColor: number, patchColor: number, size = 1): { group: THREE.Group; tail: THREE.Mesh } {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), mat(bodyColor, 0.55));
-  body.scale.set(0.62, 0.42, 1.75);
-  const patch1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.06, 0), mat(patchColor, 0.55));
-  patch1.scale.set(0.72, 0.5, 1.0);
-  patch1.position.set(0.015, 0.035, 0.03);
-  const patch2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.05, 0), mat(patchColor, 0.55));
-  patch2.scale.set(0.72, 0.5, 1.0);
-  patch2.position.set(-0.02, 0.03, -0.08);
-  const head = new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), mat(patchColor, 0.55));
+  const bodyMat = mat(bodyColor, 0.6);
+  const patchMat = mat(patchColor, 0.6);
+  const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.115, 0), bodyMat);
+  body.scale.set(0.6, 0.4, 1.75);
+  const patch1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.064, 0), patchMat);
+  patch1.scale.set(0.72, 0.52, 1.05);
+  patch1.position.set(0.015, 0.036, 0.035);
+  const patch2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.052, 0), patchMat);
+  patch2.scale.set(0.72, 0.52, 1.0);
+  patch2.position.set(-0.022, 0.03, -0.085);
+  const head = new THREE.Mesh(new THREE.OctahedronGeometry(0.048, 0), patchMat);
   head.scale.set(0.9, 0.6, 0.9);
-  head.position.set(0, 0.01, 0.13);
-  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.16, 4), mat(bodyColor, 0.6));
+  head.position.set(0, 0.012, 0.135);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.088, 0.17, 4), bodyMat);
   tail.rotation.x = -Math.PI / 2;
   tail.scale.set(1, 1, 0.24);
-  tail.position.set(0, 0, -0.24);
+  tail.position.set(0, 0, -0.245);
   for (const s of [-1, 1]) {
-    const fin = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.1, 3), mat(bodyColor, 0.6));
+    const fin = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.1, 3), bodyMat);
     fin.scale.set(1, 1, 0.3);
     fin.position.set(s * 0.075, -0.01, 0.04);
     fin.rotation.z = s * 1.25;
@@ -1082,32 +1257,35 @@ function createKoi(bodyColor: number, patchColor: number, size = 1): { group: TH
 // ---------------------------------------------------------------------------
 function createLotus(scale = 1): THREE.Group {
   const g = new THREE.Group();
-  const petalOuter = mat(0xf7a8c2, 0.78);
-  const petalInner = mat(0xfcd3e0, 0.78);
-  const center = mat(0xf6cf5c, 0.7);
-  for (let ring = 0; ring < 2; ring++) {
-    const count = ring === 0 ? 8 : 5;
-    const len = ring === 0 ? 0.15 : 0.1;
-    const tilt = ring === 0 ? 1.15 : 0.75;
+  const petalOuter = mat(0xf2a5b9, 0.82);
+  const petalMid = mat(0xf8bfcd, 0.82);
+  const petalInner = mat(0xfcd8e1, 0.82);
+  const center = mat(0xf3cd68, 0.74);
+  for (let ring = 0; ring < 3; ring++) {
+    const count = ring === 0 ? 8 : ring === 1 ? 7 : 5;
+    const len = ring === 0 ? 0.155 : ring === 1 ? 0.135 : 0.105;
+    const tilt = ring === 0 ? 1.18 : ring === 1 ? 0.9 : 0.55;
+    const pm = ring === 0 ? petalOuter : ring === 1 ? petalMid : petalInner;
     for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + ring * 0.4;
-      const petal = new THREE.Mesh(new THREE.ConeGeometry(0.045, len, 4), ring === 0 ? petalOuter : petalInner);
+      const a = (i / count) * Math.PI * 2 + ring * 0.45;
+      const petal = new THREE.Mesh(new THREE.ConeGeometry(0.046, len, 4), pm);
       petal.scale.set(1, 1, 0.45);
-      petal.position.set(Math.cos(a) * 0.055, 0.05 + (ring === 0 ? 0 : 0.025), Math.sin(a) * 0.055);
+      petal.position.set(Math.cos(a) * 0.055, 0.05 + ring * 0.018, Math.sin(a) * 0.055);
       petal.rotation.set(Math.sin(a) * tilt, -a, -Math.cos(a) * tilt);
+      petal.castShadow = true;
       g.add(petal);
     }
   }
   const core = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 5), center);
-  core.position.y = 0.06;
+  core.position.y = 0.075;
   g.add(core);
   g.scale.setScalar(scale);
   return g;
 }
 
-function createLilyPad(radius: number, notchAngle: number): THREE.Mesh {
-  const geo = new THREE.CylinderGeometry(radius, radius, 0.02, 9, 1, false, notchAngle, Math.PI * 2 - 0.55);
-  const m = new THREE.Mesh(geo, mat(0x5f9e4a, 0.82));
+function createLilyPad(radius: number, notchAngle: number, color: number): THREE.Mesh {
+  const geo = new THREE.CylinderGeometry(radius, radius, 0.018, 9, 1, false, notchAngle, Math.PI * 2 - 0.5);
+  const m = new THREE.Mesh(geo, mat(color, 0.88));
   m.receiveShadow = true;
   return m;
 }
@@ -1122,25 +1300,28 @@ function createWaterfallTexture(): THREE.CanvasTexture {
   const ctx = c.getContext('2d');
   if (ctx) {
     const grad = ctx.createLinearGradient(0, 0, 64, 0);
-    grad.addColorStop(0, '#6fc2cf');
-    grad.addColorStop(0.3, '#9bdbe2');
-    grad.addColorStop(0.55, '#c9f0f2');
-    grad.addColorStop(0.8, '#8fd3dc');
-    grad.addColorStop(1, '#5fb4c4');
+    grad.addColorStop(0, '#5aa9b8');
+    grad.addColorStop(0.26, '#84c9d2');
+    grad.addColorStop(0.52, '#bde6e8');
+    grad.addColorStop(0.76, '#86c8d1');
+    grad.addColorStop(1, '#4e9fae');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 64, 128);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
     for (let i = 0; i < 9; i++) {
       const x = 4 + hash(i, 3) * 56;
       const y = hash(i, 5) * 128;
-      const h = 18 + hash(i, 7) * 34;
-      ctx.fillRect(x, y, 2 + hash(i, 9) * 3, h);
-      ctx.fillRect(x, y - 128, 2 + hash(i, 9) * 3, h);
+      const h = 18 + hash(i, 7) * 36;
+      const w = 2 + hash(i, 9) * 3;
+      ctx.fillRect(x, y, w, h);
+      ctx.fillRect(x, y - 128, w, h);
     }
-    ctx.fillStyle = 'rgba(190,238,244,0.6)';
-    for (let i = 0; i < 7; i++) {
-      ctx.fillRect(2 + hash(i, 11) * 58, hash(i, 13) * 128, 2, 26);
-      ctx.fillRect(2 + hash(i, 11) * 58, hash(i, 13) * 128 - 128, 2, 26);
+    ctx.fillStyle = 'rgba(190,236,242,0.62)';
+    for (let i = 0; i < 8; i++) {
+      const x = 2 + hash(i, 11) * 58;
+      const y = hash(i, 13) * 128;
+      ctx.fillRect(x, y, 2, 28);
+      ctx.fillRect(x, y - 128, 2, 28);
     }
   }
   const tex = new THREE.CanvasTexture(c);
@@ -1199,7 +1380,7 @@ export function SakuraShrineDiorama({
     }
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.98;
+    renderer.toneMappingExposure = 1.0;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1210,27 +1391,32 @@ export function SakuraShrineDiorama({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const bgColor = new THREE.Color(0xeff1f5);
+    const bgColor = new THREE.Color(0xeef1f5);
     scene.background = bgColor;
-    scene.fog = new THREE.FogExp2(0xeff1f5, 0.006);
+    scene.fog = new THREE.FogExp2(0xeef1f5, 0.0035);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
     scene.environment = envTarget.texture;
-    scene.environmentIntensity = 0.3;
+    scene.environmentIntensity = 0.22;
     pmrem.dispose();
 
+    // Camera calibrated to the reference framing
     const camera = new THREE.PerspectiveCamera(22, (container.clientWidth || 800) / (container.clientHeight || 560), 0.1, 180);
-    const defaultCamPos = new THREE.Vector3(13.8, 15.0, 13.8);
-    const defaultTarget = new THREE.Vector3(0, 0.65, 0);
+    const defaultTarget = new THREE.Vector3(0, 0.32, 0);
+    const camElev = THREE.MathUtils.degToRad(26.71);
+    const camDist = 25.72;
+    const camDir = new THREE.Vector3(Math.SQRT1_2, 0, Math.SQRT1_2).multiplyScalar(Math.cos(camElev) * camDist);
+    camDir.y = Math.sin(camElev) * camDist;
+    const defaultCamPos = defaultTarget.clone().add(camDir);
     camera.position.copy(defaultCamPos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = !isSoftwareGl;
     controls.target.copy(defaultTarget);
-    controls.minDistance = 8;
-    controls.maxDistance = 30;
-    controls.maxPolarAngle = Math.PI * 0.48;
+    controls.minDistance = 9;
+    controls.maxDistance = 42;
+    controls.maxPolarAngle = Math.PI * 0.49;
     controls.update();
 
     let resetActive = false;
@@ -1241,21 +1427,27 @@ export function SakuraShrineDiorama({
       resetActive = true;
     };
 
-    const hemi = new THREE.HemisphereLight(0xf3f6fb, 0x5e6658, 0.55);
+    const hemi = new THREE.HemisphereLight(0xf2f5fb, 0x6f7a5c, 0.78);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xfff3de, 2.15);
-    sun.position.set(-10, 17, 3);
+    const sun = new THREE.DirectionalLight(0xfff1dc, 1.85);
+    sun.position.set(-8, 15, 8);
     sun.castShadow = true;
     sun.shadow.mapSize.set(isSoftwareGl ? 1024 : 2048, isSoftwareGl ? 1024 : 2048);
-    sun.shadow.camera.left = -7;
-    sun.shadow.camera.right = 7;
-    sun.shadow.camera.top = 7;
-    sun.shadow.camera.bottom = -7;
-    sun.shadow.bias = -0.0006;
+    sun.shadow.camera.left = -6.8;
+    sun.shadow.camera.right = 6.8;
+    sun.shadow.camera.top = 6.8;
+    sun.shadow.camera.bottom = -6.8;
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 40;
+    sun.shadow.bias = -0.0005;
+    sun.shadow.normalBias = 0.02;
     scene.add(sun);
-    const fill = new THREE.DirectionalLight(0xd9e6f7, 0.4);
+    const fill = new THREE.DirectionalLight(0xd9e6f7, 0.28);
     fill.position.set(9, 8, -7);
     scene.add(fill);
+    const warmLight = new THREE.PointLight(0xffbe6a, 0.15, 8, 2);
+    warmLight.position.set(0.4, 1.7, -1.5);
+    scene.add(warmLight);
 
     // Soft studio contact shadow
     const sCanvas = document.createElement('canvas');
@@ -1263,31 +1455,31 @@ export function SakuraShrineDiorama({
     const sctx = sCanvas.getContext('2d');
     if (sctx) {
       const grad = sctx.createRadialGradient(128, 128, 20, 128, 128, 126);
-      grad.addColorStop(0, 'rgba(70,76,86,0.32)');
-      grad.addColorStop(0.58, 'rgba(70,76,86,0.14)');
+      grad.addColorStop(0, 'rgba(70,76,86,0.26)');
+      grad.addColorStop(0.55, 'rgba(70,76,86,0.1)');
       grad.addColorStop(1, 'rgba(70,76,86,0)');
       sctx.fillStyle = grad;
       sctx.fillRect(0, 0, 256, 256);
     }
     const shadowTex = new THREE.CanvasTexture(sCanvas);
     const shadowDisc = new THREE.Mesh(
-      new THREE.PlaneGeometry(16, 16),
-      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.9 }),
+      new THREE.PlaneGeometry(13.5, 13.5),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.62 }),
     );
     shadowDisc.rotation.x = -Math.PI / 2;
-    shadowDisc.position.set(0.5, BOTTOM_Y - 0.04, 0.5);
-    scene.add(shadowDisc);
+    shadowDisc.position.set(0.2, BOTTOM_Y - 0.08, 0.2);
+    shadowDisc.visible = false;
 
     // -----------------------------------------------------------------------
     // Island terrain: grass top (polar grid) + cutaway strata side
     // -----------------------------------------------------------------------
-    const SEG = 88;
-    const RINGS = 13;
+    const SEG = 96;
+    const RINGS = 16;
     const buildGrass = () => {
       const verts: number[] = [];
       const cols: number[] = [];
-      const greens = [0x8cc04d, 0x96c955, 0x84b847, 0x9dd05c, 0x8fc551];
-      const bankCols = [0xc79a62, 0xbb8c55, 0xd0a56d];
+      const greens = [0xa1b654, 0xa9bc5b, 0x9bb04d, 0xa4b756, 0x9fb34f, 0xacbf60];
+      const bankCols = [0xa6885f, 0x987c56, 0xb09166, 0x8d7350];
       const pt = (ring: number, seg: number) => {
         const theta = (seg / SEG) * Math.PI * 2;
         const rr = (ring / RINGS) * islandRadius(theta);
@@ -1310,11 +1502,13 @@ export function SakuraShrineDiorama({
         const cy = (a.y + p1.y + p2.y) / 3;
         const f = pondField(cx, cz);
         let col: THREE.Color;
-        if (f > -0.16 && f < 0.3) {
+        if (f > -0.085 && f < 0.03) {
           col = new THREE.Color(bankCols[Math.floor(hash(idx, 3) * bankCols.length)]);
+        } else if (f >= 0.03) {
+          col = new THREE.Color(hash(idx, 4) > 0.5 ? 0x2f555b : 0x294c53);
         } else {
-          col = new THREE.Color(greens[Math.floor(hash(idx, 1, Math.floor(cx * 1.3)) * greens.length)]);
-          const shade = 0.92 + (hash(idx, 2) - 0.5) * 0.12 + Math.min(0.1, cy * 0.12);
+          col = new THREE.Color(greens[Math.floor(hash(idx, 1, Math.floor(cx * 1.7 + cz * 0.9)) * greens.length)]);
+          const shade = 0.96 + (hash(idx, 2) - 0.5) * 0.06 + Math.min(0.06, Math.max(-0.03, cy * 0.12));
           col.multiplyScalar(shade);
         }
         verts.push(a.x, a.y, a.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
@@ -1337,7 +1531,7 @@ export function SakuraShrineDiorama({
       geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
       geo.computeVertexNormals();
-      const mesh = new THREE.Mesh(geo, vcolMat(0.94));
+      const mesh = new THREE.Mesh(geo, vcolMat(0.95));
       mesh.receiveShadow = true;
       mesh.castShadow = true;
       return mesh;
@@ -1345,23 +1539,27 @@ export function SakuraShrineDiorama({
     scene.add(buildGrass());
 
     const buildCutaway = () => {
-      const N = 46;
-      const bands: Array<{ y0: number; y1: number; cols: number[]; inset: number }> = [
-        { y0: 0.0, y1: -0.08, cols: [0x6a9a3c, 0x5f8d36], inset: 0 },
-        { y0: -0.08, y1: -0.28, cols: [0xcb9c60, 0xc29155, 0xd3a66c], inset: 0.02 },
-        { y0: -0.28, y1: -0.5, cols: [0xb07a47, 0xa56f3e, 0xb98350], inset: 0.05 },
-        { y0: -0.5, y1: -0.68, cols: [0x92613b, 0x885934, 0x9b6a41], inset: 0.09 },
-        { y0: -0.68, y1: -1.0, cols: [0x505a64, 0x444d56, 0x5b656f], inset: 0.14 },
-        { y0: -1.0, y1: -1.3, cols: [0x444d56, 0x3a424a, 0x4d565f], inset: 0.24 },
-        { y0: -1.3, y1: BOTTOM_Y, cols: [0x363e46, 0x2f363d, 0x3d454e], inset: 0.42 },
+      const N = 44;
+      const bands: Array<{ y0: number; y1: number; cols: number[]; inset: number; inset1: number }> = [
+        { y0: -0.012, y1: -0.155, cols: [0x8ba255, 0x82994e, 0x94aa5a, 0x7c924a], inset: 0, inset1: 0.008 },
+        { y0: -0.155, y1: -0.27, cols: [0xa67e61, 0x997259, 0xaf886a, 0x8f6b52], inset: 0.008, inset1: 0.03 },
+        { y0: -0.27, y1: -0.38, cols: [0x7e5d46, 0x72533e, 0x88664e, 0x694c39], inset: 0.03, inset1: 0.07 },
+        { y0: -0.38, y1: -0.54, cols: [0x9a958a, 0x8d897f, 0xa49e92, 0x838077], inset: 0.07, inset1: 0.12 },
+        { y0: -0.54, y1: -0.72, cols: [0x7c7b76, 0x71706c, 0x86847e, 0x696864], inset: 0.12, inset1: 0.19 },
+        { y0: -0.72, y1: -0.88, cols: [0x6a6964, 0x605f5b, 0x73716c, 0x595854], inset: 0.19, inset1: 0.28 },
+        { y0: -0.88, y1: BOTTOM_Y, cols: [0x615f5b, 0x575653, 0x6a6863, 0x504f4c], inset: 0.28, inset1: 0.44 },
       ];
       const verts: number[] = [];
       const cols: number[] = [];
       const ringPoint = (i: number, y: number, inset: number) => {
         const theta = ((i % N) / N) * Math.PI * 2;
-        const jitter = 1 + (hash(i, Math.round(y * 100)) - 0.5) * 0.045;
-        const rr = islandRadius(theta) * jitter - inset;
-        const yy = y + (hash(i, Math.round(y * 50), 3) - 0.5) * 0.045;
+        const depth = Math.min(1, -y / 1.0);
+        const jitter = 1 + (hash(i, Math.round(y * 100)) - 0.5) * (0.025 + depth * 0.07);
+        // Pull the front-left / front-right shoulders of the base inward so the
+        // underside reads as a chunky faceted prow rather than a flat disc.
+        const prow = 1 - 0.1 * depth * (1 - Math.cos(4 * (theta - Math.PI / 4))) * 0.5;
+        const rr = islandRadius(theta) * jitter * prow - inset;
+        const yy = y + (hash(i, Math.round(y * 50), 3) - 0.5) * (0.02 + depth * 0.07);
         return new THREE.Vector3(Math.cos(theta) * rr, yy, Math.sin(theta) * rr);
       };
       for (let b = 0; b < bands.length; b++) {
@@ -1369,21 +1567,21 @@ export function SakuraShrineDiorama({
         for (let i = 0; i < N; i++) {
           const a0 = ringPoint(i, band.y0, band.inset);
           const a1 = ringPoint(i + 1, band.y0, band.inset);
-          const b0 = ringPoint(i, band.y1, band.inset + (b === bands.length - 1 ? 0.1 : 0.02));
-          const b1 = ringPoint(i + 1, band.y1, band.inset + (b === bands.length - 1 ? 0.1 : 0.02));
-          const c1 = new THREE.Color(band.cols[Math.floor(hash(i, b, 1) * band.cols.length)]).multiplyScalar(0.92 + hash(i, b, 2) * 0.16);
-          const c2 = new THREE.Color(band.cols[Math.floor(hash(i, b, 4) * band.cols.length)]).multiplyScalar(0.9 + hash(i, b, 5) * 0.18);
+          const b0 = ringPoint(i, band.y1, band.inset1);
+          const b1 = ringPoint(i + 1, band.y1, band.inset1);
+          const c1 = new THREE.Color(band.cols[Math.floor(hash(i, b, 1) * band.cols.length)]).multiplyScalar(0.93 + hash(i, b, 2) * 0.14);
+          const c2 = new THREE.Color(band.cols[Math.floor(hash(i, b, 4) * band.cols.length)]).multiplyScalar(0.92 + hash(i, b, 5) * 0.14);
           verts.push(a0.x, a0.y, a0.z, b0.x, b0.y, b0.z, b1.x, b1.y, b1.z);
           for (let k = 0; k < 3; k++) cols.push(c1.r, c1.g, c1.b);
           verts.push(a0.x, a0.y, a0.z, b1.x, b1.y, b1.z, a1.x, a1.y, a1.z);
           for (let k = 0; k < 3; k++) cols.push(c2.r, c2.g, c2.b);
         }
       }
-      const bottomCenter = new THREE.Vector3(0, BOTTOM_Y - 0.06, 0);
+      const bottomCenter = new THREE.Vector3(0, BOTTOM_Y - 0.04, 0);
       for (let i = 0; i < N; i++) {
-        const p0 = ringPoint(i, BOTTOM_Y, 0.52);
-        const p1 = ringPoint(i + 1, BOTTOM_Y, 0.52);
-        const c1 = new THREE.Color(0x2f363d);
+        const p0 = ringPoint(i, BOTTOM_Y, 0.44);
+        const p1 = ringPoint(i + 1, BOTTOM_Y, 0.44);
+        const c1 = new THREE.Color(hash(i, 3) > 0.5 ? 0x55534f : 0x4b4a46);
         verts.push(bottomCenter.x, bottomCenter.y, bottomCenter.z, p1.x, p1.y, p1.z, p0.x, p0.y, p0.z);
         for (let k = 0; k < 3; k++) cols.push(c1.r, c1.g, c1.b);
       }
@@ -1391,7 +1589,7 @@ export function SakuraShrineDiorama({
       geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
       geo.computeVertexNormals();
-      const mesh = new THREE.Mesh(geo, vcolMat(0.94, { side: THREE.DoubleSide }));
+      const mesh = new THREE.Mesh(geo, vcolMat(0.95, { side: THREE.DoubleSide }));
       mesh.receiveShadow = true;
       mesh.castShadow = true;
       return mesh;
@@ -1399,97 +1597,97 @@ export function SakuraShrineDiorama({
     scene.add(buildCutaway());
 
     // -----------------------------------------------------------------------
-    // Water surface (grid cells clipped by pond field)
+    // Water surface (faceted cells clipped by pond field)
     // -----------------------------------------------------------------------
     const buildWater = () => {
-      const step = 0.1;
+      const step = 0.075;
       const verts: number[] = [];
       const cols: number[] = [];
-      const cDeep = new THREE.Color(0x2f8b9e);
-      const cMid = new THREE.Color(0x45a6b2);
-      const cShallow = new THREE.Color(0x74c9c8);
-      const cEdge = new THREE.Color(0x9edcd7);
+      const cDeep = new THREE.Color(0x26505a);
+      const cMid = new THREE.Color(0x386d77);
+      const cShallow = new THREE.Color(0x5d9391);
+      const cEdge = new THREE.Color(0x7eaaa2);
       const tmp = new THREE.Color();
       const colorFor = (f: number, n: number) => {
-        if (f < 0.16) tmp.copy(cEdge).lerp(cShallow, n);
-        else if (f < 0.42) tmp.copy(cShallow).lerp(cMid, ((f - 0.16) / 0.26) * 0.7 + n * 0.3);
-        else tmp.copy(cMid).lerp(cDeep, Math.min(1, ((f - 0.42) / 0.5) * 0.82 + n * 0.22));
-        return tmp.clone().multiplyScalar(0.93 + n * 0.14);
+        if (f < 0.12) tmp.copy(cEdge).lerp(cShallow, Math.min(1, Math.max(0, f / 0.12)) * 0.8 + n * 0.2);
+        else if (f < 0.4) tmp.copy(cShallow).lerp(cMid, ((f - 0.12) / 0.28) * 0.85 + n * 0.15);
+        else tmp.copy(cMid).lerp(cDeep, Math.min(1, ((f - 0.4) / 0.45) * 0.9 + n * 0.1));
+        return tmp.clone().multiplyScalar(0.975 + n * 0.04);
+      };
+      const pushV = (vx: number, vz: number, n: number) => {
+        const c = colorFor(pondField(vx, vz), n);
+        verts.push(vx, WATER_Y, vz);
+        cols.push(c.r, c.g, c.b);
       };
       let idx = 0;
-      for (let x = -4.5; x < 4.5; x += step) {
-        for (let z = -4.5; z < 4.5; z += step) {
+      for (let x = -4.4; x < 4.4; x += step) {
+        for (let z = -4.4; z < 4.4; z += step) {
           const f00 = pondField(x, z);
           const f10 = pondField(x + step, z);
           const f11 = pondField(x + step, z + step);
           const f01 = pondField(x, z + step);
-          if (f00 < 0.015 || f10 < 0.015 || f11 < 0.015 || f01 < 0.015) continue;
-          const avg = (f00 + f10 + f11 + f01) / 4;
-          const jy = (hash(idx, 3) - 0.5) * 0.012;
-          const y = WATER_Y + jy;
-          const p00: [number, number, number] = [x, y, z];
-          const p10: [number, number, number] = [x + step, y, z];
-          const p11: [number, number, number] = [x + step, y, z + step];
-          const p01: [number, number, number] = [x, y, z + step];
-          const c1 = colorFor(avg, hash(idx++, 7));
-          const c2 = colorFor(avg, hash(idx++, 9));
-          verts.push(...p00, ...p01, ...p10);
-          for (let k = 0; k < 3; k++) cols.push(c1.r, c1.g, c1.b);
-          verts.push(...p10, ...p01, ...p11);
-          for (let k = 0; k < 3; k++) cols.push(c2.r, c2.g, c2.b);
+          if (f00 < 0.02 || f10 < 0.02 || f11 < 0.02 || f01 < 0.02) continue;
+          const n1 = hash(idx++, 7);
+          const n2 = hash(idx++, 9);
+          pushV(x, z, n1);
+          pushV(x, z + step, n1);
+          pushV(x + step, z, n1);
+          pushV(x + step, z, n2);
+          pushV(x, z + step, n2);
+          pushV(x + step, z + step, n2);
         }
       }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
       geo.computeVertexNormals();
-      return new THREE.Mesh(geo, vcolMat(0.32, { side: THREE.DoubleSide }));
+      return new THREE.Mesh(geo, vcolMat(0.24, { side: THREE.DoubleSide, metalness: 0.05 }));
     };
     const waterMesh = buildWater();
     waterMesh.receiveShadow = true;
     scene.add(waterMesh);
 
     // -----------------------------------------------------------------------
-    // Rock mountain with waterfall
+    // Rock mountain with two-tier waterfall
     // -----------------------------------------------------------------------
     const boulders: Array<[number, number, number, number, boolean?]> = [
-      [-2.45, 1.85, 0.35, 0.78, true],
-      [-1.85, 2.12, 0.15, 0.72, true],
-      [-1.15, 1.95, 0.2, 0.78, true],
-      [-2.7, 1.2, 0.85, 0.64, true],
-      [-2.15, 1.15, 0.95, 0.56, false],
-      [-0.92, 1.2, 0.5, 0.58, true],
-      [-0.7, 0.95, 0.15, 0.66, true],
-      [-2.85, 0.42, 1.3, 0.58, true],
-      [-2.42, 0.38, 1.3, 0.56, true],
-      [-0.72, 0.42, 0.85, 0.5, true],
-      [-0.55, 0.25, 0.42, 0.46, false],
-      [-3.0, 0.08, 0.6, 0.44, true],
-      [-1.25, 0.15, 0.2, 0.48, false],
-      [-1.95, 1.5, 0.35, 0.5, true],
-      [-2.0, 0.1, 1.55, 0.3, true],
-      [-1.08, 1.5, 0.3, 0.42, true],
+      [-2.95, 2.0, 0.05, 0.56, true],
+      [-2.5, 1.92, -0.46, 0.5, true],
+      [-3.22, 1.6, 0.36, 0.42, true],
+      [-2.15, 1.68, -0.52, 0.44, true],
+      [-2.55, 1.32, -0.12, 0.46, true],
+      [-2.9, 1.05, 0.72, 0.44, true],
+      [-1.85, 1.3, -0.5, 0.42, true],
+      [-1.45, 0.92, -0.46, 0.38, true],
+      [-1.62, 0.42, -0.12, 0.4, true],
+      [-2.92, 0.42, 0.96, 0.42, true],
+      [-2.52, 0.3, 0.56, 0.42, true],
+      [-2.2, 0.72, 0.02, 0.36, true],
+      [-2.72, 0.66, 0.4, 0.36, true],
+      [-2.38, 0.14, 0.74, 0.3, true],
+      [-2.78, 0.06, 0.42, 0.3, true],
+      [-1.32, 0.34, 0.1, 0.34, true],
+      [-2.0, 1.98, 0.18, 0.4, true],
     ];
     for (let i = 0; i < boulders.length; i++) {
       const [bx, by, bz, br, moss] = boulders[i];
-      const b = createBoulder(br, 11 + i * 3.7, moss !== false, 0.92);
+      const b = createBoulder(br, 11 + i * 3.7, moss !== false, 0.95, 'mountain');
       b.position.set(bx, by, bz);
       b.rotation.y = hash(i, 5) * Math.PI * 2;
       scene.add(b);
     }
 
-    // Waterfall (two tiers) with scrolling streak texture
     const wfTex = createWaterfallTexture();
     const wfMat = new THREE.MeshStandardMaterial({
       map: wfTex,
       color: 0xffffff,
-      roughness: 0.35,
+      roughness: 0.32,
       metalness: 0.05,
       transparent: true,
       opacity: 0.96,
       side: THREE.DoubleSide,
       emissive: 0x2e8fa3,
-      emissiveIntensity: 0.25,
+      emissiveIntensity: 0.22,
     });
     const makeFall = (top: THREE.Vector3, bottom: THREE.Vector3, wTop: number, wBot: number, bulge: number) => {
       const cols = 2;
@@ -1497,7 +1695,6 @@ export function SakuraShrineDiorama({
       const verts: number[] = [];
       const uvs: number[] = [];
       const idx: number[] = [];
-      // Width runs along screen-horizontal (x - z) so the sheet faces the camera
       const hx = Math.SQRT1_2;
       const hz = -Math.SQRT1_2;
       for (let r = 0; r <= rows; r++) {
@@ -1505,10 +1702,10 @@ export function SakuraShrineDiorama({
         for (let c = 0; c <= cols; c++) {
           const u = c / cols;
           const w = wTop + (wBot - wTop) * v;
-          const curve = Math.sin(v * Math.PI) * bulge + (u - 0.5) * (u - 0.5) * 0.12;
+          const curve = Math.sin(v * Math.PI) * bulge + (u - 0.5) * (u - 0.5) * 0.1;
           const x = top.x + (bottom.x - top.x) * v + (u - 0.5) * w * hx + curve * hx;
           const y = top.y + (bottom.y - top.y) * v;
-          const z = top.z + (bottom.z - top.z) * v + (u - 0.5) * w * hz + curve * hx;
+          const z = top.z + (bottom.z - top.z) * v + (u - 0.5) * w * hz + curve * hz;
           verts.push(x, y, z);
           uvs.push(u, 1 - v);
         }
@@ -1529,43 +1726,43 @@ export function SakuraShrineDiorama({
       geo.computeVertexNormals();
       return new THREE.Mesh(geo, wfMat);
     };
-    const upperFall = makeFall(new THREE.Vector3(-1.66, 2.2, 0.5), new THREE.Vector3(-1.64, 1.28, 0.85), 0.42, 0.5, 0.1);
-    const lowerFall = makeFall(new THREE.Vector3(-1.64, 1.24, 0.92), new THREE.Vector3(-1.62, 0.0, 1.2), 0.54, 0.74, 0.14);
+    const upperFall = makeFall(new THREE.Vector3(-2.78, 1.58, -0.3), new THREE.Vector3(-2.62, 1.0, -0.22), 0.34, 0.44, 0.07);
+    const lowerFall = makeFall(new THREE.Vector3(-2.36, 0.92, -0.17), new THREE.Vector3(-2.04, 0.05, -0.16), 0.4, 0.58, 0.11);
     scene.add(upperFall, lowerFall);
 
-    const poolMat = mat(0x8fd3dc, 0.25, { emissive: 0x2c8a9c, emissiveIntensity: 0.2 });
-    const topPool = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.05, 9), poolMat);
-    topPool.scale.set(1.35, 1, 0.85);
-    topPool.position.set(-1.65, 2.22, 0.45);
-    const midPool = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.05, 9), poolMat);
+    const poolMat = mat(0x8fd3dc, 0.25, { emissive: 0x2c8a9c, emissiveIntensity: 0.18 });
+    const topPool = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.05, 9), poolMat);
+    topPool.scale.set(1.4, 1, 0.85);
+    topPool.position.set(-2.8, 1.6, -0.31);
+    const midPool = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.05, 9), poolMat);
     midPool.scale.set(1.3, 1, 0.85);
-    midPool.position.set(-1.64, 1.25, 0.88);
+    midPool.position.set(-2.64, 0.96, -0.24);
     scene.add(topPool, midPool);
 
     const foamMat = mat(0xe9f7f8, 0.5, { transparent: true, opacity: 0.9 });
     const foamBlobs: Array<{ mesh: THREE.Mesh; phase: number }> = [];
     for (let i = 0; i < 7; i++) {
       const a = (i / 7) * Math.PI * 2;
-      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13 + hash(i, 4) * 0.07, 0), foamMat);
-      const bx = -1.54 + Math.cos(a) * 0.32;
-      const bz = 1.36 + Math.sin(a) * 0.24;
+      const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11 + hash(i, 4) * 0.06, 0), foamMat);
+      const bx = -2.02 + Math.cos(a) * 0.28;
+      const bz = -0.17 + Math.sin(a) * 0.22;
       m.position.set(bx, WATER_Y + 0.07, bz);
       m.scale.set(1.35, 0.68, 1.2);
       scene.add(m);
       foamBlobs.push({ mesh: m, phase: i * 1.1 });
     }
-    const midFoam = new THREE.Mesh(new THREE.IcosahedronGeometry(0.14, 0), foamMat);
-    midFoam.position.set(-1.64, 1.29, 0.9);
+    const midFoam = new THREE.Mesh(new THREE.IcosahedronGeometry(0.13, 0), foamMat);
+    midFoam.position.set(-2.63, 0.99, -0.23);
     midFoam.scale.set(1.4, 0.55, 0.9);
     scene.add(midFoam);
 
     const rippleRings: Array<{ mesh: THREE.Mesh; phase: number; maxR: number }> = [];
     const rippleSpecs: Array<[number, number, number]> = [
-      [-1.62, 1.28, 0.52],
-      [-1.2, 0.85, 0.36],
-      [0.1, 0.1, 0.4],
-      [1.0, 0.5, 0.34],
-      [1.75, -0.5, 0.3],
+      [-2.02, -0.16, 0.46],
+      [-1.55, 0.5, 0.34],
+      [1.15, 0.55, 0.38],
+      [1.75, -0.35, 0.34],
+      [1.7, 0.9, 0.3],
     ];
     rippleSpecs.forEach(([rx, rz, maxR], i) => {
       const ring = new THREE.Mesh(
@@ -1582,26 +1779,30 @@ export function SakuraShrineDiorama({
     // Lily pads, lotus flowers, koi
     // -----------------------------------------------------------------------
     const pads: Array<{ mesh: THREE.Mesh; phase: number; baseY: number }> = [];
-    const padSpecs: Array<[number, number, number]> = [
-      [-1.22, 0.74, 0.21],
-      [-0.6, 0.98, 0.16],
-      [0.72, 0.24, 0.19],
-      [1.42, -0.52, 0.22],
-      [1.86, 0.08, 0.16],
-      [0.98, 0.36, 0.15],
-      [1.1, -0.68, 0.13],
+    const padSpecs: Array<[number, number, number, number]> = [
+      [-1.95, 0.55, 0.2, 0x6f9d54],
+      [-1.55, 0.98, 0.17, 0x7aa85c],
+      [-1.28, 0.56, 0.16, 0x6a9852],
+      [-1.9, 1.02, 0.15, 0x7eab60],
+      [1.25, -0.35, 0.2, 0x74a259],
+      [1.92, -0.2, 0.18, 0x6d9a55],
+      [2.15, 0.55, 0.17, 0x7ba95e],
+      [1.05, 0.75, 0.16, 0x6b9953],
+      [1.7, 1.15, 0.15, 0x79a75c],
+      [1.15, 0.05, 0.15, 0x6e9c55],
+      [1.05, 1.22, 0.14, 0x7aa85c],
     ];
-    padSpecs.forEach(([px, pz, pr], i) => {
-      const pad = createLilyPad(pr, hash(i, 3) * Math.PI * 2);
+    padSpecs.forEach(([px, pz, pr, pc], i) => {
+      const pad = createLilyPad(pr, hash(i, 3) * Math.PI * 2, pc);
       pad.position.set(px, WATER_Y + 0.035, pz);
       scene.add(pad);
       pads.push({ mesh: pad, phase: i * 1.3, baseY: WATER_Y + 0.035 });
     });
     const lotuses: Array<{ group: THREE.Group; phase: number }> = [];
     const lotusSpecs: Array<[number, number, number]> = [
-      [-1.22, 0.74, 0.95],
-      [1.42, -0.52, 1.0],
-      [1.0, 0.36, 0.8],
+      [-1.79, 0.71, 0.92],
+      [1.55, -0.6, 1.0],
+      [1.47, 0.95, 0.95],
     ];
     lotusSpecs.forEach(([lx, lz, ls], i) => {
       const l = createLotus(ls);
@@ -1612,11 +1813,11 @@ export function SakuraShrineDiorama({
 
     const kois: Array<{ group: THREE.Group; tail: THREE.Mesh; cx: number; cz: number; rx: number; rz: number; phase: number; dir: number; speed: number }> = [];
     const koiSpecs: Array<[number, number, number, number, number, number, number, number, number, number]> = [
-      [1.32, -0.18, 0.95, 0.52, 0.3, 1, 0.42, 0xf8f3e8, 0xe8682c, 1.3],
-      [1.4, -0.2, 0.72, 0.42, 2.2, 1, 0.5, 0xf8f3e8, 0xd94e26, 1.15],
-      [1.28, -0.12, 1.05, 0.36, 4.1, -1, 0.36, 0xf08a3a, 0xf9f4ea, 1.3],
-      [1.36, -0.22, 0.55, 0.46, 5.4, 1, 0.55, 0xf8f3e8, 0xef7b32, 1.05],
-      [-1.02, 0.94, 0.52, 0.28, 1.2, 1, 0.42, 0xf8f3e8, 0xe8682c, 1.1],
+      [1.42, 0.08, 0.72, 0.62, 0.4, 1, 0.42, 0xf8f3e8, 0xe8682c, 1.25],
+      [1.42, 0.08, 0.52, 0.45, 2.3, -1, 0.5, 0xf8f3e8, 0xd94e26, 1.1],
+      [1.42, 0.08, 0.82, 0.32, 4.1, 1, 0.36, 0xf08a3a, 0xf9f4ea, 1.2],
+      [1.42, 0.08, 0.4, 0.75, 5.4, 1, 0.55, 0xf8f3e8, 0xef7b32, 1.0],
+      [-1.45, 0.62, 0.42, 0.3, 1.2, 1, 0.42, 0xf8f3e8, 0xe8682c, 1.05],
     ];
     for (const [cx, cz, rx, rz, phase, dir, spd, bodyCol, patchCol, size] of koiSpecs) {
       const k = createKoi(bodyCol, patchCol, size);
@@ -1627,21 +1828,21 @@ export function SakuraShrineDiorama({
     // -----------------------------------------------------------------------
     // Bridge, torii, stone lanterns, stepping stones
     // -----------------------------------------------------------------------
-    const bridge = createBridge(2.62, 0.82, 0.86);
-    bridge.position.set(0.02, 0.02, -0.08);
+    const bridge = createBridge(2.34, 0.6, 0.7);
+    bridge.position.set(0.28, 0.02, 0.455);
+    bridge.rotation.y = -0.043;
     scene.add(bridge);
 
     const torii = createTorii();
-    torii.position.set(-0.72, 0.04, 2.52);
-    torii.rotation.y = 0.31;
-    torii.scale.setScalar(0.95);
+    torii.position.set(0.6, terrainHeight(0.6, 3.42) - 0.01, 3.42);
+    torii.rotation.y = 0.2;
     scene.add(torii);
 
     const lanternMats: THREE.MeshStandardMaterial[] = [];
     const lanternPositions: Array<[number, number, number, number]> = [
-      [-0.64, 3.43, 1.05, 0.6],
-      [1.11, 2.84, 0.92, -0.3],
-      [1.71, -2.29, 1.0, 0.2],
+      [-0.3, 3.58, 0.72, 0.4],
+      [1.58, 3.3, 0.78, -0.3],
+      [2.13, -2.02, 0.74, 0.2],
     ];
     for (const [lx, lz, ls, ry] of lanternPositions) {
       const l = createStoneLantern(ls);
@@ -1652,21 +1853,25 @@ export function SakuraShrineDiorama({
     }
 
     const stoneSpecs: Array<[number, number, number, number]> = [
-      [0.05, 3.35, 0.34, 0.26],
-      [0.42, 3.1, 0.3, 0.24],
-      [0.62, 2.78, 0.32, 0.25],
-      [0.5, 2.4, 0.28, 0.22],
-      [0.42, 2.02, 0.3, 0.24],
-      [0.3, 1.66, 0.3, 0.24],
-      [0.18, 1.32, 0.3, 0.24],
-      [0.78, 2.62, 0.26, 0.22],
-      [0.95, 2.3, 0.24, 0.2],
-      [-0.35, 3.6, 0.26, 0.22],
+      [0.17, 1.97, 0.32, 0.24],
+      [0.53, 1.93, 0.28, 0.22],
+      [0.33, 2.34, 0.3, 0.24],
+      [0.66, 2.2, 0.27, 0.22],
+      [0.5, 2.64, 0.31, 0.24],
+      [0.8, 2.5, 0.26, 0.21],
+      [0.64, 2.94, 0.3, 0.24],
+      [0.57, 3.24, 0.32, 0.25],
+      [0.51, 3.54, 0.3, 0.24],
+      [0.33, 3.82, 0.32, 0.25],
+      [0.63, 3.81, 0.28, 0.23],
+      [0.97, 3.76, 0.27, 0.22],
+      [1.01, 3.39, 0.28, 0.23],
+      [0.96, 2.99, 0.3, 0.24],
     ];
-    const stoneCols = [0xa9afb3, 0x9aa1a5, 0xb4babe, 0x8f969a];
+    const stoneCols = [0x9aa3a6, 0x8e979b, 0xa6aeb1, 0x879094];
     stoneSpecs.forEach(([sx, sz, sw, sd], i) => {
-      const slab = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.06, sd), mat(stoneCols[i % stoneCols.length], 0.93));
-      slab.position.set(sx, terrainHeight(sx, sz) + 0.025, sz);
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.055, sd), mat(stoneCols[i % stoneCols.length], 0.93));
+      slab.position.set(sx, terrainHeight(sx, sz) + 0.02, sz);
       slab.rotation.y = hash(i, 2) * 1.2 - 0.6;
       slab.receiveShadow = true;
       slab.castShadow = true;
@@ -1677,8 +1882,8 @@ export function SakuraShrineDiorama({
     // Shrine
     // -----------------------------------------------------------------------
     const shrine = createShrine();
-    shrine.group.position.set(0.4, 0.1, -2.25);
-    shrine.group.scale.setScalar(1.06);
+    shrine.group.position.set(0.076, 0, -2.519);
+    shrine.group.rotation.y = 0.171;
     scene.add(shrine.group);
 
     // -----------------------------------------------------------------------
@@ -1686,75 +1891,79 @@ export function SakuraShrineDiorama({
     // -----------------------------------------------------------------------
     const treeSpecs: SakuraSpec[] = [
       {
-        x: -2.85,
-        z: 2.2,
+        x: -2.66,
+        z: 1.76,
         seed: 3.1,
         trunk: [
           [0, 0, 0],
-          [0.06, 0.72, 0.02],
-          [0.26, 1.28, 0.06],
-          [0.6, 1.68, 0.12],
+          [0.02, 0.48, 0.24],
+          [0.16, 0.93, 0.49],
+          [0.24, 1.18, 0.62],
         ],
         blobs: [
-          [0.52, 2.1, 0.28, 0.82],
-          [-0.5, 2.16, 0.2, 0.78],
-          [1.12, 1.9, 0.24, 0.62],
-          [-0.12, 2.6, -0.05, 0.56],
-          [0.34, 1.78, -0.42, 0.58],
-          [-0.92, 1.76, 0.28, 0.5],
+          [-0.48, 1.68, 0.43, 0.46],
+          [-0.35, 1.83, 0.09, 0.42],
+          [0.3, 1.63, 0.01, 0.4],
+          [-0.32, 1.48, 0.99, 0.34],
+          [0.43, 1.43, 0.25, 0.3],
+          [-0.14, 1.58, 0.52, 0.36],
         ],
       },
       {
-        x: -1.72,
-        z: -2.0,
+        x: -2.75,
+        z: -2.9,
         seed: 8.4,
         trunk: [
           [0, 0, 0],
-          [0.1, 0.9, 0.02],
-          [-0.04, 1.6, 0.06],
-          [-0.16, 2.1, 0.08],
+          [0.39, 0.59, 0.26],
+          [0.85, 1.04, 0.53],
+          [1.15, 1.39, 0.75],
         ],
         blobs: [
-          [-0.62, 2.78, 0.12, 0.86],
-          [0.46, 2.84, 0.16, 0.8],
-          [-0.12, 3.34, -0.04, 0.64],
-          [0.98, 2.52, 0.12, 0.62],
-          [-0.98, 2.36, 0.16, 0.56],
-          [0.2, 2.34, 0.32, 0.52],
+          [0.95, 2.29, 0.92, 0.48],
+          [1.68, 2.04, 0.89, 0.32],
+          [1.0, 1.99, 1.66, 0.3],
+          [1.27, 2.04, 1.38, 0.34],
+          [1.37, 2.14, 0.97, 0.36],
+          [1.76, 1.94, 0.64, 0.28],
         ],
       },
       {
-        x: 2.95,
-        z: -2.05,
+        x: 2.5,
+        z: -2.7,
         seed: 15.2,
         trunk: [
           [0, 0, 0],
-          [-0.1, 0.8, 0.02],
-          [-0.32, 1.5, 0.06],
-          [-0.55, 1.98, 0.1],
+          [0, 0.46, 0.1],
+          [0.05, 0.86, 0.2],
+          [0.12, 1.11, 0.3],
         ],
         blobs: [
-          [-0.95, 2.55, 0.18, 0.84],
-          [-0.05, 2.68, 0.14, 0.8],
-          [-1.42, 2.1, 0.24, 0.62],
-          [0.42, 2.2, 0.08, 0.6],
-          [-0.55, 3.0, -0.04, 0.54],
-          [-0.25, 2.1, 0.38, 0.5],
+          [-0.16, 1.46, 0.63, 0.42],
+          [-0.21, 1.61, 0.17, 0.4],
+          [0.34, 1.41, -0.03, 0.34],
+          [0.81, 1.26, 0.16, 0.28],
+          [0.27, 1.26, 0.55, 0.3],
+          [0.35, 1.36, 0.29, 0.3],
         ],
       },
       {
-        x: 1.35,
-        z: -3.2,
+        x: 1.45,
+        z: -3.1,
         seed: 21.7,
         trunk: [
           [0, 0, 0],
-          [0.05, 0.8, 0],
-          [0.02, 1.5, 0.04],
+          [0.05, 0.7, -0.05],
+          [0.1, 1.4, 0],
+          [0.15, 1.9, -0.05],
         ],
         blobs: [
-          [-0.12, 2.28, 0.02, 0.68],
-          [0.52, 2.16, 0.06, 0.56],
-          [-0.6, 2.1, 0.08, 0.52],
+          [-0.45, 2.5, -0.32, 0.38],
+          [0.08, 2.4, -0.44, 0.3],
+          [0.31, 2.35, 0.19, 0.3],
+          [0.58, 2.3, -0.02, 0.26],
+          [-0.32, 2.4, 0.23, 0.32],
+          [0.38, 2.3, -0.48, 0.24],
         ],
       },
     ];
@@ -1769,45 +1978,55 @@ export function SakuraShrineDiorama({
     // -----------------------------------------------------------------------
     const bambooClusters: Array<{ pos: [number, number]; specs: Array<[number, number, number, number, number, number]>; seed: number }> = [
       {
-        pos: [-2.86, 1.05],
+        pos: [-3.45, 0.85],
         seed: 2,
         specs: [
-          [-0.18, 0.05, 2.55, 0.036, -0.1, 0.05],
-          [0.05, 0.12, 2.95, 0.04, 0.12, 0.1],
-          [0.22, -0.05, 2.35, 0.034, 0.2, -0.06],
-          [-0.02, -0.14, 2.75, 0.038, -0.02, -0.12],
-          [0.34, 0.14, 1.95, 0.03, 0.25, 0.12],
+          [-0.16, 0.06, 2.15, 0.034, -0.08, 0.04],
+          [0.06, 0.12, 2.45, 0.038, 0.12, 0.08],
+          [0.2, -0.04, 1.95, 0.032, 0.18, -0.05],
+          [-0.02, -0.12, 2.3, 0.036, -0.02, -0.1],
+          [0.32, 0.14, 1.7, 0.03, 0.22, 0.1],
         ],
       },
       {
-        pos: [-1.15, -0.55],
+        pos: [-2.3, -1.2],
         seed: 7,
         specs: [
-          [-0.3, 0.0, 3.65, 0.048, -0.3, 0.06],
-          [-0.05, 0.12, 4.05, 0.052, -0.12, 0.14],
-          [0.2, -0.04, 3.3, 0.042, 0.18, -0.04],
-          [0.36, 0.16, 3.55, 0.045, 0.3, 0.1],
-          [-0.42, -0.18, 2.7, 0.036, -0.35, -0.14],
+          [-0.22, 0.0, 2.15, 0.04, -0.22, 0.05],
+          [-0.04, 0.1, 2.45, 0.044, -0.1, 0.1],
+          [0.16, -0.03, 2.0, 0.036, 0.15, -0.03],
+          [0.28, 0.12, 2.25, 0.04, 0.24, 0.08],
+          [-0.32, -0.14, 1.75, 0.032, -0.28, -0.1],
         ],
       },
       {
-        pos: [2.2, -2.68],
-        seed: 12,
+        pos: [-1.78, -1.28],
+        seed: 11,
         specs: [
-          [0.0, 0.0, 2.3, 0.036, 0.08, 0.04],
-          [0.16, 0.1, 2.65, 0.038, 0.2, 0.1],
-          [-0.16, -0.06, 2.05, 0.032, -0.16, -0.04],
-          [0.05, -0.18, 2.5, 0.034, 0.04, -0.16],
+          [0.0, 0.0, 1.3, 0.03, 0.06, 0.03],
+          [0.14, 0.08, 1.5, 0.032, 0.14, 0.08],
+          [-0.12, -0.05, 1.15, 0.028, -0.12, -0.04],
+          [0.04, -0.14, 1.4, 0.03, 0.03, -0.12],
         ],
       },
       {
-        pos: [3.78, -0.66],
-        seed: 18,
+        pos: [-1.83, 3.31],
+        seed: 16,
         specs: [
-          [-0.12, 0.0, 1.5, 0.03, -0.1, 0.04],
-          [0.05, 0.08, 1.82, 0.032, 0.12, 0.08],
-          [0.2, -0.06, 1.32, 0.026, 0.2, -0.06],
-          [-0.02, -0.14, 1.65, 0.028, -0.02, -0.12],
+          [-0.12, 0.04, 1.45, 0.03, -0.08, 0.04],
+          [0.05, 0.1, 1.68, 0.032, 0.1, 0.08],
+          [0.18, -0.04, 1.25, 0.028, 0.16, -0.04],
+          [-0.02, -0.12, 1.55, 0.03, -0.02, -0.1],
+        ],
+      },
+      {
+        pos: [3.5, -1.05],
+        seed: 20,
+        specs: [
+          [-0.08, 0.0, 1.05, 0.028, -0.08, 0.03],
+          [0.06, 0.07, 1.28, 0.03, 0.1, 0.06],
+          [0.16, -0.05, 0.92, 0.026, 0.14, -0.04],
+          [-0.02, -0.1, 1.15, 0.028, -0.02, -0.08],
         ],
       },
     ];
@@ -1821,41 +2040,36 @@ export function SakuraShrineDiorama({
     // Parasol + bench, scattered boulders, reeds, grass tufts
     // -----------------------------------------------------------------------
     const parasol = createParasolBench();
-    parasol.position.set(3.02, terrainHeight(3.02, -0.72) - 0.02, -0.72);
+    parasol.position.set(3.72, terrainHeight(3.72, 0.18) - 0.02, 0.18);
     parasol.rotation.y = 0.15;
+    parasol.scale.setScalar(0.9);
     scene.add(parasol);
 
     const pondRocks: Array<[number, number, number, boolean?]> = [
-      [-1.95, 0.86, 0.34, true],
-      [0.58, 1.22, 0.36, true],
-      [2.52, 0.74, 0.38, true],
-      [1.78, -1.3, 0.32, false],
-      [-1.82, 2.82, 0.4, true],
-      [2.05, 0.45, 0.22, true],
-      [-0.62, 1.35, 0.2, false],
-      [0.78, -1.28, 0.24, true],
-      [-3.35, 0.15, 0.34, true],
-      [3.42, 1.2, 0.24, true],
-      [1.0, 2.05, 0.18, true],
-      [-1.1, -3.15, 0.26, true],
-      [0.95, 3.02, 0.2, true],
-      [1.72, 2.55, 0.22, true],
-      [-2.3, 3.25, 0.24, true],
+      [-1.37, 3.16, 0.34, true],
+      [1.25, 1.69, 0.3, true],
+      [3.07, 1.42, 0.32, true],
+      [1.82, -0.89, 0.26, true],
+      [3.45, -0.72, 0.24, true],
+      [1.55, 1.42, 0.18, true],
+      [-0.85, 1.45, 0.22, true],
+      [2.55, -1.3, 0.24, true],
     ];
     pondRocks.forEach(([rx, rz, rr, moss], i) => {
       const b = createBoulder(rr, 31 + i * 2.9, moss !== false, 0.8);
-      b.position.set(rx, terrainHeight(rx, rz) + rr * 0.34, rz);
+      const ty = terrainHeight(rx, rz);
+      b.position.set(rx, Math.max(ty, WATER_Y - 0.03) + rr * 0.34, rz);
       b.rotation.y = hash(i, 8) * Math.PI * 2;
       scene.add(b);
     });
 
     const reeds: THREE.Group[] = [];
     const reedSpecs: Array<[number, number, number]> = [
-      [-2.05, 0.7, 1.0],
-      [1.1, 1.0, 0.95],
-      [1.62, -1.1, 1.05],
-      [0.32, 0.86, 0.85],
-      [2.7, 0.25, 0.9],
+      [1.7, 1.08, 1.0],
+      [1.45, -0.94, 1.05],
+      [1.33, 1.33, 0.9],
+      [2.37, 0.29, 0.85],
+      [0.86, 1.02, 0.8],
     ];
     for (const [rx, rz, rs] of reedSpecs) {
       const rg = new THREE.Group();
@@ -1880,41 +2094,49 @@ export function SakuraShrineDiorama({
         blade.rotation.z = -0.7;
         rg.add(blade);
       }
-      rg.position.set(rx, terrainHeight(rx, rz) + 0.02, rz);
+      rg.position.set(rx, Math.max(terrainHeight(rx, rz), WATER_Y - 0.04) + 0.02, rz);
       rg.scale.setScalar(rs);
       scene.add(rg);
       reeds.push(rg);
     }
 
-    const tufts: Array<[number, number, number]> = [
-      [-2.1, 2.55, 1], [-1.2, 2.2, 0.85], [2.0, 2.4, 0.9], [2.75, 1.55, 0.8],
-      [3.2, -1.55, 0.9], [0.9, -1.9, 0.85], [-0.6, -2.6, 0.8], [-3.1, -1.2, 0.85],
-      [2.2, -1.6, 0.8], [1.75, 1.9, 0.75], [-0.15, 2.2, 0.8], [-3.3, 1.8, 0.8],
-    ];
-    for (const [tx, tz, ts] of tufts) {
+    // Grass tufts scattered over open land
+    const tuftMats = [mat(0x7fa64a, 0.9), mat(0x8fb257, 0.9), mat(0x6f9942, 0.9)];
+    const bladeGeo = new THREE.ConeGeometry(0.032, 0.22, 3);
+    for (let i = 0; i < 120; i++) {
+      const a = hash(i, 51) * Math.PI * 2;
+      const rr = Math.sqrt(hash(i, 52)) * (ISLAND_R - 0.45);
+      const tx = Math.cos(a) * rr;
+      const tz = Math.sin(a) * rr;
+      if (pondField(tx, tz) > -0.1) continue;
+      // keep the shrine footprint clear
+      const sdx = tx - 0.076;
+      const sdz = tz + 2.519;
+      const lx = sdx * Math.cos(0.171) - sdz * Math.sin(0.171);
+      const lz = sdx * Math.sin(0.171) + sdz * Math.cos(0.171);
+      if (Math.abs(lx) < 1.15 && lz > -1.1 && lz < 1.5) continue;
       const tg = new THREE.Group();
-      const tm = mat(0x6ea23c, 0.9);
-      for (let i = 0; i < 4; i++) {
-        const blade = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.24 + hash(i, tx) * 0.1, 3), tm);
-        blade.position.set((hash(i, tz) - 0.5) * 0.14, 0.11, (hash(i, tx + 5) - 0.5) * 0.14);
-        blade.rotation.set((hash(i, 3) - 0.5) * 0.5, i * 1.3, (hash(i, 4) - 0.5) * 0.5);
+      for (let k = 0; k < 4; k++) {
+        const blade = new THREE.Mesh(bladeGeo, tuftMats[(i + k) % 3]);
+        blade.position.set((hash(k, tx) - 0.5) * 0.14, 0.1, (hash(k, tz + 5) - 0.5) * 0.14);
+        blade.rotation.set((hash(k, 3) - 0.5) * 0.5, k * 1.3, (hash(k, 4) - 0.5) * 0.5);
+        blade.scale.setScalar(0.75 + hash(i, k, 9) * 0.55);
         tg.add(blade);
       }
       tg.position.set(tx, terrainHeight(tx, tz), tz);
-      tg.scale.setScalar(ts);
       scene.add(tg);
     }
 
     // -----------------------------------------------------------------------
     // Petals: scattered on ground/water + animated falling petals
     // -----------------------------------------------------------------------
-    const petalGeo = new THREE.PlaneGeometry(0.09, 0.058);
+    const petalGeo = new THREE.PlaneGeometry(0.085, 0.055);
     const petalMats = [
-      mat(0xf9c3d4, 0.8, { side: THREE.DoubleSide }),
+      mat(0xf9c9d6, 0.8, { side: THREE.DoubleSide }),
       mat(0xfcdde7, 0.8, { side: THREE.DoubleSide }),
-      mat(0xf4a9c0, 0.8, { side: THREE.DoubleSide }),
+      mat(0xf4b3c6, 0.8, { side: THREE.DoubleSide }),
     ];
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 170; i++) {
       const theta = hash(i, 1) * Math.PI * 2;
       const rr = Math.sqrt(hash(i, 2)) * (ISLAND_R - 0.35);
       const px = Math.cos(theta) * rr;
@@ -1922,7 +2144,7 @@ export function SakuraShrineDiorama({
       const f = pondField(px, pz);
       if (f > 0.05 && hash(i, 3) > 0.55) continue;
       const onWater = f > 0.05;
-      const py = onWater ? WATER_Y + 0.02 : terrainHeight(px, pz) + 0.015;
+      const py = onWater ? WATER_Y + 0.022 : terrainHeight(px, pz) + 0.016;
       const petal = new THREE.Mesh(petalGeo, petalMats[i % 3]);
       petal.position.set(px, py, pz);
       petal.rotation.set(-Math.PI / 2 + (hash(i, 4) - 0.5) * 0.3, hash(i, 5) * Math.PI * 2, 0);
@@ -1946,6 +2168,9 @@ export function SakuraShrineDiorama({
       });
     }
 
+    // -----------------------------------------------------------------------
+    // Fireflies & rain
+    // -----------------------------------------------------------------------
     const fireflyCount = 26;
     const fireflyPos = new Float32Array(fireflyCount * 3);
     const fireflySeed: Array<[number, number, number, number]> = [];
@@ -1976,6 +2201,9 @@ export function SakuraShrineDiorama({
     rain.visible = false;
     scene.add(rain);
 
+    // -----------------------------------------------------------------------
+    // Resize + render loop (software-GL-safe fence-sync scheduling)
+    // -----------------------------------------------------------------------
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = Math.max(1, entry.contentRect.width);
@@ -2036,11 +2264,12 @@ export function SakuraShrineDiorama({
       if (scene.fog instanceof THREE.FogExp2) scene.fog.color.copy(bgColor);
       shadowDisc.visible = !isNight && !isRain;
 
-      sun.intensity = THREE.MathUtils.lerp(sun.intensity, isNight ? 0.2 : isRain ? 1.1 : 2.15, Math.min(1, dt * 8));
-      hemi.intensity = THREE.MathUtils.lerp(hemi.intensity, isNight ? 0.13 : isRain ? 0.52 : 0.55, Math.min(1, dt * 8));
-      fill.intensity = THREE.MathUtils.lerp(fill.intensity, isNight ? 0.1 : 0.4, Math.min(1, dt * 8));
-      scene.environmentIntensity = THREE.MathUtils.lerp(scene.environmentIntensity, isNight ? 0.04 : 0.3, Math.min(1, dt * 8));
-      (waterMesh.material as THREE.MeshStandardMaterial).roughness = isRain ? 0.15 : 0.32;
+      sun.intensity = THREE.MathUtils.lerp(sun.intensity, isNight ? 0.16 : isRain ? 0.7 : 1.85, Math.min(1, dt * 8));
+      hemi.intensity = THREE.MathUtils.lerp(hemi.intensity, isNight ? 0.16 : isRain ? 0.5 : 0.78, Math.min(1, dt * 8));
+      fill.intensity = THREE.MathUtils.lerp(fill.intensity, isNight ? 0.08 : isRain ? 0.22 : 0.28, Math.min(1, dt * 8));
+      scene.environmentIntensity = THREE.MathUtils.lerp(scene.environmentIntensity, isNight ? 0.05 : isRain ? 0.14 : 0.22, Math.min(1, dt * 8));
+      warmLight.intensity = THREE.MathUtils.lerp(warmLight.intensity, isNight ? 1.5 : 0.12, Math.min(1, dt * 5));
+      (waterMesh.material as THREE.MeshStandardMaterial).roughness = isRain ? 0.15 : 0.3;
 
       wfTex.offset.y -= dt * (isPlaying ? spd : 0) * 0.85;
       foamBlobs.forEach((f, i) => {
@@ -2189,3 +2418,5 @@ export function SakuraShrineDiorama({
 }
 
 export default SakuraShrineDiorama;
+
+

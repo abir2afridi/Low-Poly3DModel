@@ -279,6 +279,84 @@ import palmLagoonOasisCode from './items/PalmLagoonOasis.tsx?raw';
 import { GrandOakSanctuary } from './items/GrandOakSanctuary';
 import grandOakSanctuaryCode from './items/GrandOakSanctuary.tsx?raw';
 
+import { LighthouseCoastalIsland } from './items/LighthouseCoastalIsland';
+import lighthouseCoastalIslandCode from './items/LighthouseCoastalIsland.tsx?raw';
+
+import { SnowyRailwayHamlet } from './items/SnowyRailwayHamlet';
+import snowyRailwayHamletCode from './items/SnowyRailwayHamlet.tsx?raw';
+
+import { OasisCliffFortress } from './items/OasisCliffFortress';
+import oasisCliffFortressCode from './items/OasisCliffFortress.tsx?raw';
+
+import { SakuraShrineEstate } from './items/SakuraShrineEstate';
+import sakuraShrineEstateCode from './items/SakuraShrineEstate.tsx?raw';
+
+import { SkullWaterfallCove } from './items/SkullWaterfallCove';
+import skullWaterfallCoveCode from './items/SkullWaterfallCove.tsx?raw';
+
+import { MountainObservatoryDomes } from './items/MountainObservatoryDomes';
+import mountainObservatoryDomesCode from './items/MountainObservatoryDomes.tsx?raw';
+
+import { TreehouseWaterwheelVillage } from './items/TreehouseWaterwheelVillage';
+import treehouseWaterwheelVillageCode from './items/TreehouseWaterwheelVillage.tsx?raw';
+
+import { VolcanicForgeIsland } from './items/VolcanicForgeIsland';
+import volcanicForgeIslandCode from './items/VolcanicForgeIsland.tsx?raw';
+
+import { AirshipClocktowerPort } from './items/AirshipClocktowerPort';
+import airshipClocktowerPortCode from './items/AirshipClocktowerPort.tsx?raw';
+
+import { TropicalLagoonHamlet } from './items/TropicalLagoonHamlet';
+import tropicalLagoonHamletCode from './items/TropicalLagoonHamlet.tsx?raw';
+
+import { IslandAirfieldHangar } from './items/IslandAirfieldHangar';
+import islandAirfieldHangarCode from './items/IslandAirfieldHangar.tsx?raw';
+
+import { VillageMarketSquare } from './items/VillageMarketSquare';
+import villageMarketSquareCode from './items/VillageMarketSquare.tsx?raw';
+
+import { TimberRailDepot } from './items/TimberRailDepot';
+import timberRailDepotCode from './items/TimberRailDepot.tsx?raw';
+
+import { HarborCanalCottages } from './items/HarborCanalCottages';
+import harborCanalCottagesCode from './items/HarborCanalCottages.tsx?raw';
+
+import { PalmFishingCove } from './items/PalmFishingCove';
+import palmFishingCoveCode from './items/PalmFishingCove.tsx?raw';
+
+import { CoastalFarmTerrace } from './items/CoastalFarmTerrace';
+import coastalFarmTerraceCode from './items/CoastalFarmTerrace.tsx?raw';
+
+import { ReedbedFishingVillage } from './items/ReedbedFishingVillage';
+import reedbedFishingVillageCode from './items/ReedbedFishingVillage.tsx?raw';
+
+import { PalmJettyHarbor } from './items/PalmJettyHarbor';
+import palmJettyHarborCode from './items/PalmJettyHarbor.tsx?raw';
+
+import { FishingCottagePier } from './items/FishingCottagePier';
+import fishingCottagePierCode from './items/FishingCottagePier.tsx?raw';
+
+import { RiversideMarketVillage } from './items/RiversideMarketVillage';
+import riversideMarketVillageCode from './items/RiversideMarketVillage.tsx?raw';
+
+import { CoastalBusMarket } from './items/CoastalBusMarket';
+import coastalBusMarketCode from './items/CoastalBusMarket.tsx?raw';
+
+import { SeasideFairVillage } from './items/SeasideFairVillage';
+import seasideFairVillageCode from './items/SeasideFairVillage.tsx?raw';
+
+import { TimberPierHarbor } from './items/TimberPierHarbor';
+import timberPierHarborCode from './items/TimberPierHarbor.tsx?raw';
+
+import { FishingPortDocks } from './items/FishingPortDocks';
+import fishingPortDocksCode from './items/FishingPortDocks.tsx?raw';
+
+import { MoonlitFishingVillage } from './items/MoonlitFishingVillage';
+import moonlitFishingVillageCode from './items/MoonlitFishingVillage.tsx?raw';
+
+import { StarlitFishingCove } from './items/StarlitFishingCove';
+import starlitFishingCoveCode from './items/StarlitFishingCove.tsx?raw';
+
 export const MODEL_REGISTRY: ModelEntry[] = [
   {
     id: 'floating-island',
@@ -3151,6 +3229,812 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <GrandOakSanctuary
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'lighthouse-coastal-island',
+    name: 'Lighthouse Coastal Island',
+    componentName: 'LighthouseCoastalIsland',
+    fileName: 'LighthouseCoastalIsland.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Coastal floating block with a red-white striped lighthouse, timber cottage, rope bridge, fishing boat, turquoise lagoon and pines.',
+    tags: ['lighthouse', 'coast', 'bridge', 'lagoon'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_lighthouse_coastal_island_1798661335228.jpg',
+    component: LighthouseCoastalIsland,
+    sourceCode: lighthouseCoastalIslandCode,
+    usageSnippet: `import { LighthouseCoastalIsland } from './components/LighthouseCoastalIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <LighthouseCoastalIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'snowy-railway-hamlet',
+    name: 'Snowy Railway Hamlet',
+    componentName: 'SnowyRailwayHamlet',
+    fileName: 'SnowyRailwayHamlet.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Snowy mountain hamlet with a looping railway and animated train, timber chalet, frozen pond, snowy pines and snow-covered peak.',
+    tags: ['snow', 'railway', 'train', 'chalet'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_snowy_railway_hamlet_1798661337790.jpg',
+    component: SnowyRailwayHamlet,
+    sourceCode: snowyRailwayHamletCode,
+    usageSnippet: `import { SnowyRailwayHamlet } from './components/SnowyRailwayHamlet';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowyRailwayHamlet
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'oasis-cliff-fortress',
+    name: 'Oasis Cliff Fortress',
+    componentName: 'OasisCliffFortress',
+    fileName: 'OasisCliffFortress.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Layered desert mesa with an adobe cliff fortress, stone stairway, oasis pool, palm groves, market stall and campfire.',
+    tags: ['desert', 'fortress', 'oasis', 'palms'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_oasis_cliff_fortress_1798661339483.jpg',
+    component: OasisCliffFortress,
+    sourceCode: oasisCliffFortressCode,
+    usageSnippet: `import { OasisCliffFortress } from './components/OasisCliffFortress';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <OasisCliffFortress
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'sakura-shrine-estate',
+    name: 'Sakura Shrine Estate',
+    componentName: 'SakuraShrineEstate',
+    fileName: 'SakuraShrineEstate.tsx',
+    category: 'Props & Trees',
+    description:
+      'Sakura shrine estate with a raised timber shrine, torii gates, arched red bridge over a koi pond and pink cherry trees.',
+    tags: ['sakura', 'shrine', 'torii', 'koi'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sakura_shrine_estate_1798661341466.jpg',
+    component: SakuraShrineEstate,
+    sourceCode: sakuraShrineEstateCode,
+    usageSnippet: `import { SakuraShrineEstate } from './components/SakuraShrineEstate';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SakuraShrineEstate
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'skull-waterfall-cove',
+    name: 'Skull Waterfall Cove',
+    componentName: 'SkullWaterfallCove',
+    fileName: 'SkullWaterfallCove.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Pirate cove with a giant faceted skull rock, cascading waterfall, cliff huts, rope bridge, rowboat and palms.',
+    tags: ['pirate', 'skull', 'waterfall', 'lagoon'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_skull_waterfall_cove_1798661344860.jpg',
+    component: SkullWaterfallCove,
+    sourceCode: skullWaterfallCoveCode,
+    usageSnippet: `import { SkullWaterfallCove } from './components/SkullWaterfallCove';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SkullWaterfallCove
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'mountain-observatory-domes',
+    name: 'Mountain Observatory Domes',
+    componentName: 'MountainObservatoryDomes',
+    fileName: 'MountainObservatoryDomes.tsx',
+    category: 'Weather & Sky',
+    description:
+      'Rocky mountain research outpost with twin white observatory domes, telescope, radio dishes, cottage and pines.',
+    tags: ['observatory', 'domes', 'dishes', 'radio'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mountain_observatory_domes_1798661347103.jpg',
+    component: MountainObservatoryDomes,
+    sourceCode: mountainObservatoryDomesCode,
+    usageSnippet: `import { MountainObservatoryDomes } from './components/MountainObservatoryDomes';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MountainObservatoryDomes
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'treehouse-waterwheel-village',
+    name: 'Treehouse Waterwheel Village',
+    componentName: 'TreehouseWaterwheelVillage',
+    fileName: 'TreehouseWaterwheelVillage.tsx',
+    category: 'Props & Trees',
+    description:
+      'Giant oak island with two elevated cabins, sprawling roots, rotating waterwheel, pond, canopy puffs and campfire.',
+    tags: ['treehouse', 'waterwheel', 'ponds', 'cabins'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_treehouse_waterwheel_village_1798661348629.jpg',
+    component: TreehouseWaterwheelVillage,
+    sourceCode: treehouseWaterwheelVillageCode,
+    usageSnippet: `import { TreehouseWaterwheelVillage } from './components/TreehouseWaterwheelVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TreehouseWaterwheelVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'volcanic-forge-island',
+    name: 'Volcanic Forge Island',
+    componentName: 'VolcanicForgeIsland',
+    fileName: 'VolcanicForgeIsland.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Dark volcanic forge island with glowing lava streams and pool, smoking smithy, factory shed and crates.',
+    tags: ['volcano', 'forge', 'lava', 'smokestack'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_volcanic_forge_island_1798661350766.jpg',
+    component: VolcanicForgeIsland,
+    sourceCode: volcanicForgeIslandCode,
+    usageSnippet: `import { VolcanicForgeIsland } from './components/VolcanicForgeIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <VolcanicForgeIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'airship-clocktower-port',
+    name: 'Airship Clocktower Port',
+    componentName: 'AirshipClocktowerPort',
+    fileName: 'AirshipClocktowerPort.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Steampunk sky port with a bobbing airship, tall brass clock tower, workshop, rope bridge, clouds and harbor pool.',
+    tags: ['airship', 'clocktower', 'steampunk', 'clouds'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_airship_clocktower_port_1798661352760.jpg',
+    component: AirshipClocktowerPort,
+    sourceCode: airshipClocktowerPortCode,
+    usageSnippet: `import { AirshipClocktowerPort } from './components/AirshipClocktowerPort';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <AirshipClocktowerPort
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'tropical-lagoon-hamlet',
+    name: 'Tropical Lagoon Hamlet',
+    componentName: 'TropicalLagoonHamlet',
+    fileName: 'TropicalLagoonHamlet.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Tropical lagoon hamlet with thatched cottages, palm groves, wooden piers, two boats and clear turquoise water.',
+    tags: ['tropical', 'lagoon', 'palms', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_tropical_lagoon_hamlet_1798661354810.jpg',
+    component: TropicalLagoonHamlet,
+    sourceCode: tropicalLagoonHamletCode,
+    usageSnippet: `import { TropicalLagoonHamlet } from './components/TropicalLagoonHamlet';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TropicalLagoonHamlet
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'island-airfield-hangar',
+    name: 'Island Airfield Hangar',
+    componentName: 'IslandAirfieldHangar',
+    fileName: 'IslandAirfieldHangar.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Island airfield with a paved runway, arched hangar, control tower, parked plane and perimeter pines.',
+    tags: ['airfield', 'hangar', 'runway', 'control-tower'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_island_airfield_hangar_1798661357140.jpg',
+    component: IslandAirfieldHangar,
+    sourceCode: islandAirfieldHangarCode,
+    usageSnippet: `import { IslandAirfieldHangar } from './components/IslandAirfieldHangar';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <IslandAirfieldHangar
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'village-market-square',
+    name: 'Village Market Square',
+    componentName: 'VillageMarketSquare',
+    fileName: 'VillageMarketSquare.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Village square with a central bandstand, three striped market stalls, cottage, pond and broadleaf trees.',
+    tags: ['market', 'bandstand', 'stalls', 'pond'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_village_market_square_1798661359275.jpg',
+    component: VillageMarketSquare,
+    sourceCode: villageMarketSquareCode,
+    usageSnippet: `import { VillageMarketSquare } from './components/VillageMarketSquare';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <VillageMarketSquare
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'timber-rail-depot',
+    name: 'Timber Rail Depot',
+    componentName: 'TimberRailDepot',
+    fileName: 'TimberRailDepot.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Timber railway depot with covered platform, stone arch bridge over a stream, pines and campfire.',
+    tags: ['railway', 'depot', 'bridge', 'stream'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_timber_rail_depot_1798661361031.jpg',
+    component: TimberRailDepot,
+    sourceCode: timberRailDepotCode,
+    usageSnippet: `import { TimberRailDepot } from './components/TimberRailDepot';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TimberRailDepot
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'harbor-canal-cottages',
+    name: 'Harbor Canal Cottages',
+    componentName: 'HarborCanalCottages',
+    fileName: 'HarborCanalCottages.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Coastal fishing village with a canal, blue-roof cottage, wooden piers, fishing boats, palms and turquoise harbor.',
+    tags: ['harbor', 'canal', 'cottages', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_harbor_canal_cottages_1798661362818.jpg',
+    component: HarborCanalCottages,
+    sourceCode: harborCanalCottagesCode,
+    usageSnippet: `import { HarborCanalCottages } from './components/HarborCanalCottages';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <HarborCanalCottages
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'palm-fishing-cove',
+    name: 'Palm Fishing Cove',
+    componentName: 'PalmFishingCove',
+    fileName: 'PalmFishingCove.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Sunny palm-fringed fishing cove with thatched cottages, crop terraces, wooden piers and bobbing boats.',
+    tags: ['palm', 'cove', 'crops', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_palm_fishing_cove_1798661367803.jpg',
+    component: PalmFishingCove,
+    sourceCode: palmFishingCoveCode,
+    usageSnippet: `import { PalmFishingCove } from './components/PalmFishingCove';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <PalmFishingCove
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'coastal-farm-terrace',
+    name: 'Coastal Farm Terrace',
+    componentName: 'CoastalFarmTerrace',
+    fileName: 'CoastalFarmTerrace.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Seaside farm terrace above a turquoise bay with cottages, green crops, palms, piers and boats.',
+    tags: ['farm', 'terrace', 'coast', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_coastal_farm_terrace_1798661369075.jpg',
+    component: CoastalFarmTerrace,
+    sourceCode: coastalFarmTerraceCode,
+    usageSnippet: `import { CoastalFarmTerrace } from './components/CoastalFarmTerrace';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <CoastalFarmTerrace
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'reedbed-fishing-village',
+    name: 'Reedbed Fishing Village',
+    componentName: 'ReedbedFishingVillage',
+    fileName: 'ReedbedFishingVillage.tsx',
+    category: 'Nature & Islands',
+    description:
+      'Fishing village bordered by tall reed beds, thatched huts, crop rows, piers and four moored boats.',
+    tags: ['reeds', 'fishing', 'huts', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_reedbed_fishing_village_1798661371840.jpg',
+    component: ReedbedFishingVillage,
+    sourceCode: reedbedFishingVillageCode,
+    usageSnippet: `import { ReedbedFishingVillage } from './components/ReedbedFishingVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ReedbedFishingVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'palm-jetty-harbor',
+    name: 'Palm Jetty Harbor',
+    componentName: 'PalmJettyHarbor',
+    fileName: 'PalmJettyHarbor.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Harbor with long palm-shaded jetties, fishing cottages, crop terraces and several boats.',
+    tags: ['palm', 'jetty', 'harbor', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_palm_jetty_harbor_1798661373949.jpg',
+    component: PalmJettyHarbor,
+    sourceCode: palmJettyHarborCode,
+    usageSnippet: `import { PalmJettyHarbor } from './components/PalmJettyHarbor';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <PalmJettyHarbor
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'fishing-cottage-pier',
+    name: 'Fishing Cottage Pier',
+    componentName: 'FishingCottagePier',
+    fileName: 'FishingCottagePier.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Quiet fishing cottage beside a wooden pier, turquoise bay, palms, crates and moored rowboats.',
+    tags: ['cottage', 'pier', 'fishing', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_fishing_cottage_pier_1798661375692.jpg',
+    component: FishingCottagePier,
+    sourceCode: fishingCottagePierCode,
+    usageSnippet: `import { FishingCottagePier } from './components/FishingCottagePier';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <FishingCottagePier
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'riverside-market-village',
+    name: 'Riverside Market Village',
+    componentName: 'RiversideMarketVillage',
+    fileName: 'RiversideMarketVillage.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Riverside fishing village with colorful market stalls, broadleaf trees, banana plants and boats.',
+    tags: ['market', 'riverside', 'stalls', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_riverside_market_village_1798661377683.jpg',
+    component: RiversideMarketVillage,
+    sourceCode: riversideMarketVillageCode,
+    usageSnippet: `import { RiversideMarketVillage } from './components/RiversideMarketVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RiversideMarketVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'coastal-bus-market',
+    name: 'Coastal Bus Market',
+    componentName: 'CoastalBusMarket',
+    fileName: 'CoastalBusMarket.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Coastal market village with a blue-and-white minibus, striped stalls, cottages and fishing boats.',
+    tags: ['bus', 'market', 'coast', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_coastal_bus_market_1798661379180.jpg',
+    component: CoastalBusMarket,
+    sourceCode: coastalBusMarketCode,
+    usageSnippet: `import { CoastalBusMarket } from './components/CoastalBusMarket';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <CoastalBusMarket
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'seaside-fair-village',
+    name: 'Seaside Fair Village',
+    componentName: 'SeasideFairVillage',
+    fileName: 'SeasideFairVillage.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Seaside village fair with a big shade tree, market awnings, cottages, piers and fishing boats.',
+    tags: ['fair', 'seaside', 'stalls', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_seaside_fair_village_1798661382146.jpg',
+    component: SeasideFairVillage,
+    sourceCode: seasideFairVillageCode,
+    usageSnippet: `import { SeasideFairVillage } from './components/SeasideFairVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SeasideFairVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'timber-pier-harbor',
+    name: 'Timber Pier Harbor',
+    componentName: 'TimberPierHarbor',
+    fileName: 'TimberPierHarbor.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Timber-pier fishing harbor with a thatched hut, palms, reeds, crates and three boats.',
+    tags: ['timber', 'pier', 'harbor', 'palms'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_timber_pier_harbor_1798661384054.jpg',
+    component: TimberPierHarbor,
+    sourceCode: timberPierHarborCode,
+    usageSnippet: `import { TimberPierHarbor } from './components/TimberPierHarbor';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TimberPierHarbor
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'fishing-port-docks',
+    name: 'Fishing Port Docks',
+    componentName: 'FishingPortDocks',
+    fileName: 'FishingPortDocks.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Busy fishing port with three wooden docks, two huts, stacked crates and four boats.',
+    tags: ['docks', 'port', 'crates', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_fishing_port_docks_1798661387118.jpg',
+    component: FishingPortDocks,
+    sourceCode: fishingPortDocksCode,
+    usageSnippet: `import { FishingPortDocks } from './components/FishingPortDocks';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <FishingPortDocks
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'moonlit-fishing-village',
+    name: 'Moonlit Fishing Village',
+    componentName: 'MoonlitFishingVillage',
+    fileName: 'MoonlitFishingVillage.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Moonlit fishing village with glowing lanterns, reed beds, huts, piers and dark water.',
+    tags: ['night', 'moonlit', 'lanterns', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_moonlit_fishing_village_1798661388908.jpg',
+    component: MoonlitFishingVillage,
+    sourceCode: moonlitFishingVillageCode,
+    usageSnippet: `import { MoonlitFishingVillage } from './components/MoonlitFishingVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MoonlitFishingVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+  {
+    id: 'starlit-fishing-cove',
+    name: 'Starlit Fishing Cove',
+    componentName: 'StarlitFishingCove',
+    fileName: 'StarlitFishingCove.tsx',
+    category: 'Vehicles & City',
+    description:
+      'Starlit night fishing cove with warm lanterns, reeds, timber huts, piers and moored boats.',
+    tags: ['night', 'starlit', 'lanterns', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_starlit_fishing_cove_1798661390992.jpg',
+    component: StarlitFishingCove,
+    sourceCode: starlitFishingCoveCode,
+    usageSnippet: `import { StarlitFishingCove } from './components/StarlitFishingCove';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <StarlitFishingCove
         playing={true}
         speed={1}
         skyMode="day"

@@ -371,3 +371,45 @@ export function addLamp(k: Kit, x: number, y: number, z: number, h = 0.8) {
   k.addCyl(k.root, 0.02, 0.025, h, 5, x, y + h / 2, z, '#4b4b4a', { cast: false });
   k.addBox(k.root, 0.14, 0.09, 0.14, x, y + h + 0.02, z, k.glassMat, { cast: false });
 }
+
+export function addWaterwheel(k: Kit, x: number, y: number, z: number, r = 0.42, ry = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  g.rotation.y = ry;
+  k.root.add(g);
+  const wheel = k.addCyl(g, r, r, 0.09, 10, 0, 0, 0, '#9a6c40', { rx: Math.PI / 2 });
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    k.addBox(g, 0.06, r * 1.9, 0.13, Math.cos(a) * r * 0.85, Math.sin(a) * r * 0.85, 0, '#b58452', { rz: -a + Math.PI / 2 });
+  }
+  k.ticks.push(({ t }) => { wheel.rotation.z = -t * 0.65; });
+  return g;
+}
+
+export function addGiantTree(k: Kit, x: number, y: number, z: number, s = 1, treehouse = true) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  g.scale.setScalar(s);
+  k.root.add(g);
+  // flared gnarled trunk + roots
+  k.addCyl(g, 0.5, 0.95, 2.6, 8, 0, 1.3, 0, '#7c5436');
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    k.addRod(g, Math.cos(a) * 0.45, 0.75, Math.sin(a) * 0.45, Math.cos(a) * 1.15, 0.08, Math.sin(a) * 1.15, 0.14, '#6c492f');
+  }
+  for (const [bx, by, bz, tx, ty, tz] of [[-0.3, 2.0, 0, -1.2, 2.9, 0.3], [0.3, 2.2, 0, 1.25, 3.0, -0.2], [0, 2.4, -0.3, 0.2, 3.2, -1.2]] as Array<[number, number, number, number, number, number]>) {
+    k.addRod(g, bx, by, bz, tx, ty, tz, 0.16, '#7c5436');
+  }
+  // canopy puffs
+  for (const [px, py, pz, r, c] of [[0, 3.6, 0, 1.25, '#4f9148'], [-1.1, 3.25, 0.3, 0.85, '#5ba052'], [1.1, 3.35, -0.2, 0.9, '#4b8b46'], [0.1, 4.15, 0.1, 0.8, '#63aa58'], [-0.3, 3.3, -1.0, 0.8, '#4e9349']] as Array<[number, number, number, number, string]>) {
+    k.addRock(g, r, px, py, pz, c, 1.2, 0.85, 1.1, px * 3);
+  }
+  if (treehouse) {
+    k.addBox(g, 1.5, 0.1, 1.35, 0, 1.85, 0.35, '#8c623e');
+    k.addBox(g, 1.2, 0.85, 1.05, 0, 2.32, 0.35, '#b98d5c');
+    k.addCyl(g, 0.03, 0.95, 0.48, 4, 0, 2.98, 0.35, '#6b4b34', { ry: Math.PI / 4 });
+    k.addBox(g, 0.3, 0.3, 0.06, 0, 2.35, 0.9, k.glassMat, { cast: false });
+    for (const sx of [-0.6, 0.6]) k.addRod(g, sx, 1.85, 0.95, sx, 2.85, 0.95, 0.02, '#6b4729', false);
+  }
+  return g;
+}

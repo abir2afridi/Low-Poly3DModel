@@ -1,5 +1,221 @@
 import { DEFAULT_MODEL_CONTROLS, type ModelEntry } from './types';
 
+import { FloatingLighthouseCoveIsland } from './items/FloatingLighthouseCoveIsland';
+import floatingLighthouseCoveIslandCode from './items/FloatingLighthouseCoveIsland.tsx?raw';
+
+import { RedMesaObservatoryIsland } from './items/RedMesaObservatoryIsland';
+import redMesaObservatoryIslandCode from './items/RedMesaObservatoryIsland.tsx?raw';
+
+import { SakuraShrineWaterfallIsland } from './items/SakuraShrineWaterfallIsland';
+import sakuraShrineWaterfallIslandCode from './items/SakuraShrineWaterfallIsland.tsx?raw';
+
+import { SnowyPeakVillageIsland } from './items/SnowyPeakVillageIsland';
+import snowyPeakVillageIslandCode from './items/SnowyPeakVillageIsland.tsx?raw';
+
+import { SkullFortPirateIsland } from './items/SkullFortPirateIsland';
+import skullFortPirateIslandCode from './items/SkullFortPirateIsland.tsx?raw';
+
+import { WindmillCastleAirshipIsland } from './items/WindmillCastleAirshipIsland';
+import windmillCastleAirshipIslandCode from './items/WindmillCastleAirshipIsland.tsx?raw';
+
+import { JungleWaterfallRuinsIsland } from './items/JungleWaterfallRuinsIsland';
+import jungleWaterfallRuinsIslandCode from './items/JungleWaterfallRuinsIsland.tsx?raw';
+
+import { UnderwaterGlassBiodome } from './items/UnderwaterGlassBiodome';
+import underwaterGlassBiodomeCode from './items/UnderwaterGlassBiodome.tsx?raw';
+
+import { DesertOasisBazaarIsland } from './items/DesertOasisBazaarIsland';
+import desertOasisBazaarIslandCode from './items/DesertOasisBazaarIsland.tsx?raw';
+
+import { GiantTreeVillageIsland } from './items/GiantTreeVillageIsland';
+import giantTreeVillageIslandCode from './items/GiantTreeVillageIsland.tsx?raw';
+
+import { WoodlandFarmIsland } from './items/WoodlandFarmIsland';
+import woodlandFarmIslandCode from './items/WoodlandFarmIsland.tsx?raw';
+
+import { TreehouseForestIsland } from './items/TreehouseForestIsland';
+import treehouseForestIslandCode from './items/TreehouseForestIsland.tsx?raw';
+
+import { WoodlandPondDiorama } from './items/WoodlandPondDiorama';
+import woodlandPondDioramaCode from './items/WoodlandPondDiorama.tsx?raw';
+
+import { WoodlandCreekDiorama } from './items/WoodlandCreekDiorama';
+import woodlandCreekDioramaCode from './items/WoodlandCreekDiorama.tsx?raw';
+
+import { TimberCabinPondDiorama } from './items/TimberCabinPondDiorama';
+import timberCabinPondDioramaCode from './items/TimberCabinPondDiorama.tsx?raw';
+
+import { WindmillCanalTown } from './items/WindmillCanalTown';
+import windmillCanalTownCode from './items/WindmillCanalTown.tsx?raw';
+
+import { AlpineRailwayVillage } from './items/AlpineRailwayVillage';
+import alpineRailwayVillageCode from './items/AlpineRailwayVillage.tsx?raw';
+
+import { SakuraRiceTerraceVillage } from './items/SakuraRiceTerraceVillage';
+import sakuraRiceTerraceVillageCode from './items/SakuraRiceTerraceVillage.tsx?raw';
+
+import { MediterraneanCliffHarbor } from './items/MediterraneanCliffHarbor';
+import mediterraneanCliffHarborCode from './items/MediterraneanCliffHarbor.tsx?raw';
+
+import { MediterraneanCliffHarborAlt } from './items/MediterraneanCliffHarborAlt';
+import mediterraneanCliffHarborAltCode from './items/MediterraneanCliffHarborAlt.tsx?raw';
+
+import { TropicalPalmPaddyHamlet } from './items/TropicalPalmPaddyHamlet';
+import tropicalPalmPaddyHamletCode from './items/TropicalPalmPaddyHamlet.tsx?raw';
+
+import { SnowyFishingHarbor } from './items/SnowyFishingHarbor';
+import snowyFishingHarborCode from './items/SnowyFishingHarbor.tsx?raw';
+
+import { MughalCharBaghGarden } from './items/MughalCharBaghGarden';
+import mughalCharBaghGardenCode from './items/MughalCharBaghGarden.tsx?raw';
+
+import { TerracedTeaPlantation } from './items/TerracedTeaPlantation';
+import terracedTeaPlantationCode from './items/TerracedTeaPlantation.tsx?raw';
+
+import { SteppedSandstoneTemple } from './items/SteppedSandstoneTemple';
+import steppedSandstoneTempleCode from './items/SteppedSandstoneTemple.tsx?raw';
+
+import { HilltopFortShrine } from './items/HilltopFortShrine';
+import hilltopFortShrineCode from './items/HilltopFortShrine.tsx?raw';
+
+import { TerracottaDomedTemple } from './items/TerracottaDomedTemple';
+import terracottaDomedTempleCode from './items/TerracottaDomedTemple.tsx?raw';
+
+import { StoneStepwellBaori } from './items/StoneStepwellBaori';
+import stoneStepwellBaoriCode from './items/StoneStepwellBaori.tsx?raw';
+
+import { RedFinMemorialPlaza } from './items/RedFinMemorialPlaza';
+import redFinMemorialPlazaCode from './items/RedFinMemorialPlaza.tsx?raw';
+
+import { RedDomeRiversidePalace } from './items/RedDomeRiversidePalace';
+import redDomeRiversidePalaceCode from './items/RedDomeRiversidePalace.tsx?raw';
+
+import { SakuraCliffWaterfallShrine } from './items/SakuraCliffWaterfallShrine';
+import sakuraCliffWaterfallShrineCode from './items/SakuraCliffWaterfallShrine.tsx?raw';
+
+import { MughalGardenPalace } from './items/MughalGardenPalace';
+import mughalGardenPalaceCode from './items/MughalGardenPalace.tsx?raw';
+
+import { MarblePalaceGardens } from './items/MarblePalaceGardens';
+import marblePalaceGardensCode from './items/MarblePalaceGardens.tsx?raw';
+
+import { MosqueCourtyardBazaar } from './items/MosqueCourtyardBazaar';
+import mosqueCourtyardBazaarCode from './items/MosqueCourtyardBazaar.tsx?raw';
+
+import { SteppedTerracottaGhat } from './items/SteppedTerracottaGhat';
+import steppedTerracottaGhatCode from './items/SteppedTerracottaGhat.tsx?raw';
+
+import { BrickHaveliCourtyard } from './items/BrickHaveliCourtyard';
+import brickHaveliCourtyardCode from './items/BrickHaveliCourtyard.tsx?raw';
+
+import { TerracottaShrineGhat } from './items/TerracottaShrineGhat';
+import terracottaShrineGhatCode from './items/TerracottaShrineGhat.tsx?raw';
+
+import { RiverBoatDock } from './items/RiverBoatDock';
+import riverBoatDockCode from './items/RiverBoatDock.tsx?raw';
+
+import { SnowySkiLodgeLift } from './items/SnowySkiLodgeLift';
+import snowySkiLodgeLiftCode from './items/SnowySkiLodgeLift.tsx?raw';
+
+import { MarbleGardenHaveli } from './items/MarbleGardenHaveli';
+import marbleGardenHaveliCode from './items/MarbleGardenHaveli.tsx?raw';
+
+import { ColonialHaveliPond } from './items/ColonialHaveliPond';
+import colonialHaveliPondCode from './items/ColonialHaveliPond.tsx?raw';
+
+import { TerracottaStepwellLabyrinth } from './items/TerracottaStepwellLabyrinth';
+import terracottaStepwellLabyrinthCode from './items/TerracottaStepwellLabyrinth.tsx?raw';
+
+import { StoneSpireMemorial } from './items/StoneSpireMemorial';
+import stoneSpireMemorialCode from './items/StoneSpireMemorial.tsx?raw';
+
+import { OrnateRedPalace } from './items/OrnateRedPalace';
+import ornateRedPalaceCode from './items/OrnateRedPalace.tsx?raw';
+
+import { MarbleDomeMausoleum } from './items/MarbleDomeMausoleum';
+import marbleDomeMausoleumCode from './items/MarbleDomeMausoleum.tsx?raw';
+
+import { TropicalPagodaBay } from './items/TropicalPagodaBay';
+import tropicalPagodaBayCode from './items/TropicalPagodaBay.tsx?raw';
+
+import { MountainRailwayViaduct } from './items/MountainRailwayViaduct';
+import mountainRailwayViaductCode from './items/MountainRailwayViaduct.tsx?raw';
+
+import { RedDomeGardenPalace } from './items/RedDomeGardenPalace';
+import redDomeGardenPalaceCode from './items/RedDomeGardenPalace.tsx?raw';
+
+import { MarbleMosqueGarden } from './items/MarbleMosqueGarden';
+import marbleMosqueGardenCode from './items/MarbleMosqueGarden.tsx?raw';
+
+import { IndoSaracenicMansion } from './items/IndoSaracenicMansion';
+import indoSaracenicMansionCode from './items/IndoSaracenicMansion.tsx?raw';
+
+import { TerracottaDomeRiverTemple } from './items/TerracottaDomeRiverTemple';
+import terracottaDomeRiverTempleCode from './items/TerracottaDomeRiverTemple.tsx?raw';
+
+import { TempleVillageFair } from './items/TempleVillageFair';
+import templeVillageFairCode from './items/TempleVillageFair.tsx?raw';
+
+import { TropicalFishingBeach } from './items/TropicalFishingBeach';
+import tropicalFishingBeachCode from './items/TropicalFishingBeach.tsx?raw';
+
+import { SunkenStepwellTemple } from './items/SunkenStepwellTemple';
+import sunkenStepwellTempleCode from './items/SunkenStepwellTemple.tsx?raw';
+
+import { MangroveFishingHamlet } from './items/MangroveFishingHamlet';
+import mangroveFishingHamletCode from './items/MangroveFishingHamlet.tsx?raw';
+
+import { TerracedStepwellCourtyard } from './items/TerracedStepwellCourtyard';
+import terracedStepwellCourtyardCode from './items/TerracedStepwellCourtyard.tsx?raw';
+
+import { SkullRockPirateCove } from './items/SkullRockPirateCove';
+import skullRockPirateCoveCode from './items/SkullRockPirateCove.tsx?raw';
+
+import { RoseDomePalaceGarden } from './items/RoseDomePalaceGarden';
+import roseDomePalaceGardenCode from './items/RoseDomePalaceGarden.tsx?raw';
+
+import { SandyFishingBeach } from './items/SandyFishingBeach';
+import sandyFishingBeachCode from './items/SandyFishingBeach.tsx?raw';
+
+import { CharbaghMarblePavilion } from './items/CharbaghMarblePavilion';
+import charbaghMarblePavilionCode from './items/CharbaghMarblePavilion.tsx?raw';
+
+import { SquareStepwellSanctuary } from './items/SquareStepwellSanctuary';
+import squareStepwellSanctuaryCode from './items/SquareStepwellSanctuary.tsx?raw';
+
+import { DesertOasisFort } from './items/DesertOasisFort';
+import desertOasisFortCode from './items/DesertOasisFort.tsx?raw';
+
+import { FloodedPaddyVillage } from './items/FloodedPaddyVillage';
+import floodedPaddyVillageCode from './items/FloodedPaddyVillage.tsx?raw';
+
+import { TerracottaDomeShrine } from './items/TerracottaDomeShrine';
+import terracottaDomeShrineCode from './items/TerracottaDomeShrine.tsx?raw';
+
+import { DomedTerracottaHall } from './items/DomedTerracottaHall';
+import domedTerracottaHallCode from './items/DomedTerracottaHall.tsx?raw';
+
+import { RuinedColonialMansion } from './items/RuinedColonialMansion';
+import ruinedColonialMansionCode from './items/RuinedColonialMansion.tsx?raw';
+
+import { ShikharaRiversideTemple } from './items/ShikharaRiversideTemple';
+import shikharaRiversideTempleCode from './items/ShikharaRiversideTemple.tsx?raw';
+
+import { LighthouseWindmillIsland } from './items/LighthouseWindmillIsland';
+import lighthouseWindmillIslandCode from './items/LighthouseWindmillIsland.tsx?raw';
+
+import { TerracottaPalaceGhat } from './items/TerracottaPalaceGhat';
+import terracottaPalaceGhatCode from './items/TerracottaPalaceGhat.tsx?raw';
+
+import { CoastalLighthouseRuins } from './items/CoastalLighthouseRuins';
+import coastalLighthouseRuinsCode from './items/CoastalLighthouseRuins.tsx?raw';
+
+import { RedShikharaGhat } from './items/RedShikharaGhat';
+import redShikharaGhatCode from './items/RedShikharaGhat.tsx?raw';
+
+import { ColonialStreetMansion } from './items/ColonialStreetMansion';
+import colonialStreetMansionCode from './items/ColonialStreetMansion.tsx?raw';
+
 import { Route66CanyonHighway } from './items/Route66CanyonHighway';
 import route66CanyonHighwayCode from './items/Route66CanyonHighway.tsx?raw';
 
@@ -4749,6 +4965,2238 @@ export function ScenePage() {
   return (
     <div className="h-[520px] w-full">
       <JapaneseCanalMarket
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mughal-charbagh-garden',
+    name: 'Mughal Char Bagh Garden',
+    componentName: 'MughalCharBaghGarden',
+    fileName: 'MughalCharBaghGarden.tsx',
+    category: 'Vehicles & City',
+    description: 'Symmetric Mughal charbagh garden with marble mausoleum, red sandstone haveli, water channels and lotus pools.',
+    tags: ['mughal', 'garden', 'marble', 'charbagh'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mughal_charbagh_garden_1798713838951.jpg',
+    component: MughalCharBaghGarden,
+    sourceCode: mughalCharBaghGardenCode,
+    usageSnippet: `import { MughalCharBaghGarden } from './components/MughalCharBaghGarden';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MughalCharBaghGarden
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terraced-tea-plantation',
+    name: 'Terraced Tea Plantation',
+    componentName: 'TerracedTeaPlantation',
+    fileName: 'TerracedTeaPlantation.tsx',
+    category: 'Nature & Islands',
+    description: 'Concentric green tea terraces with a hillside bungalow, cascading stream, palms and workers.',
+    tags: ['tea', 'plantation', 'terraces', 'hills'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terraced_tea_plantation_1798713839951.jpg',
+    component: TerracedTeaPlantation,
+    sourceCode: terracedTeaPlantationCode,
+    usageSnippet: `import { TerracedTeaPlantation } from './components/TerracedTeaPlantation';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracedTeaPlantation
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'stepped-sandstone-temple',
+    name: 'Stepped Sandstone Temple',
+    componentName: 'SteppedSandstoneTemple',
+    fileName: 'SteppedSandstoneTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Sandstone stepped pyramid temple inside a colonnaded courtyard with ghat steps and river boats.',
+    tags: ['stepwell', 'temple', 'sandstone', 'ghat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_stepped_sandstone_temple_1798713840951.jpg',
+    component: SteppedSandstoneTemple,
+    sourceCode: steppedSandstoneTempleCode,
+    usageSnippet: `import { SteppedSandstoneTemple } from './components/SteppedSandstoneTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SteppedSandstoneTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'hilltop-fort-shrine',
+    name: 'Hilltop Fort Shrine',
+    componentName: 'HilltopFortShrine',
+    fileName: 'HilltopFortShrine.tsx',
+    category: 'Vehicles & City',
+    description: 'Rocky hill fort with orange spire shrine, corner chhatris, long stairway and waterfall stream.',
+    tags: ['fort', 'hilltop', 'shrine', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_hilltop_fort_shrine_1798713841951.jpg',
+    component: HilltopFortShrine,
+    sourceCode: hilltopFortShrineCode,
+    usageSnippet: `import { HilltopFortShrine } from './components/HilltopFortShrine';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <HilltopFortShrine
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terracotta-domed-temple',
+    name: 'Terracotta Domed Temple',
+    componentName: 'TerracottaDomedTemple',
+    fileName: 'TerracottaDomedTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Terracotta temple hall crowned with bulbous domes, corner turret, ghat and moored boats.',
+    tags: ['terracotta', 'temple', 'domes', 'ghat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terracotta_domed_temple_1798713842951.jpg',
+    component: TerracottaDomedTemple,
+    sourceCode: terracottaDomedTempleCode,
+    usageSnippet: `import { TerracottaDomedTemple } from './components/TerracottaDomedTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracottaDomedTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'stone-stepwell-baori',
+    name: 'Stone Stepwell Baori',
+    componentName: 'StoneStepwellBaori',
+    fileName: 'StoneStepwellBaori.tsx',
+    category: 'Vehicles & City',
+    description: 'Deep grey-stone stepped baori with arched galleries, marble pavilion and riverside ghat.',
+    tags: ['stepwell', 'baori', 'stone', 'water'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_stone_stepwell_baori_1798713843951.jpg',
+    component: StoneStepwellBaori,
+    sourceCode: stoneStepwellBaoriCode,
+    usageSnippet: `import { StoneStepwellBaori } from './components/StoneStepwellBaori';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <StoneStepwellBaori
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'red-fin-memorial-plaza',
+    name: 'Red Fin Memorial Plaza',
+    componentName: 'RedFinMemorialPlaza',
+    fileName: 'RedFinMemorialPlaza.tsx',
+    category: 'Vehicles & City',
+    description: 'Modern memorial plaza with tall red vertical fins, stepped approach, fountain and palms.',
+    tags: ['memorial', 'plaza', 'red', 'modern'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_red_fin_memorial_plaza_1798713844951.jpg',
+    component: RedFinMemorialPlaza,
+    sourceCode: redFinMemorialPlazaCode,
+    usageSnippet: `import { RedFinMemorialPlaza } from './components/RedFinMemorialPlaza';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RedFinMemorialPlaza
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'red-dome-riverside-palace',
+    name: 'Red Dome Riverside Palace',
+    componentName: 'RedDomeRiversidePalace',
+    fileName: 'RedDomeRiversidePalace.tsx',
+    category: 'Vehicles & City',
+    description: 'Red sandstone riverside palace with a rose dome, formal charbagh and stepped waterfront.',
+    tags: ['palace', 'dome', 'riverside', 'ghat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_red_dome_riverside_palace_1798713845951.jpg',
+    component: RedDomeRiversidePalace,
+    sourceCode: redDomeRiversidePalaceCode,
+    usageSnippet: `import { RedDomeRiversidePalace } from './components/RedDomeRiversidePalace';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RedDomeRiversidePalace
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'sakura-cliff-waterfall-shrine',
+    name: 'Sakura Cliff Waterfall Shrine',
+    componentName: 'SakuraCliffWaterfallShrine',
+    fileName: 'SakuraCliffWaterfallShrine.tsx',
+    category: 'Nature & Islands',
+    description: 'Cliffside shrine with cascading waterfall, red torii and bridge, pagoda and cherry blossoms.',
+    tags: ['sakura', 'shrine', 'waterfall', 'torii'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sakura_cliff_waterfall_shrine_1798713846951.jpg',
+    component: SakuraCliffWaterfallShrine,
+    sourceCode: sakuraCliffWaterfallShrineCode,
+    usageSnippet: `import { SakuraCliffWaterfallShrine } from './components/SakuraCliffWaterfallShrine';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SakuraCliffWaterfallShrine
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mughal-garden-palace',
+    name: 'Mughal Garden Palace',
+    componentName: 'MughalGardenPalace',
+    fileName: 'MughalGardenPalace.tsx',
+    category: 'Vehicles & City',
+    description: 'Red Mughal palace with triple domes, charbagh water channels and flanking pavilions.',
+    tags: ['mughal', 'palace', 'charbagh', 'domes'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mughal_garden_palace_1798713847951.jpg',
+    component: MughalGardenPalace,
+    sourceCode: mughalGardenPalaceCode,
+    usageSnippet: `import { MughalGardenPalace } from './components/MughalGardenPalace';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MughalGardenPalace
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'marble-palace-gardens',
+    name: 'Marble Palace Gardens',
+    componentName: 'MarblePalaceGardens',
+    fileName: 'MarblePalaceGardens.tsx',
+    category: 'Vehicles & City',
+    description: 'White marble palace with central dome, chhatris, arched facade and formal garden.',
+    tags: ['marble', 'palace', 'garden', 'dome'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_marble_palace_gardens_1798713848951.jpg',
+    component: MarblePalaceGardens,
+    sourceCode: marblePalaceGardensCode,
+    usageSnippet: `import { MarblePalaceGardens } from './components/MarblePalaceGardens';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MarblePalaceGardens
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mosque-courtyard-bazaar',
+    name: 'Mosque Courtyard Bazaar',
+    componentName: 'MosqueCourtyardBazaar',
+    fileName: 'MosqueCourtyardBazaar.tsx',
+    category: 'Vehicles & City',
+    description: 'White marble mosque with twin minarets, charbagh courtyard and colorful market stalls.',
+    tags: ['mosque', 'bazaar', 'minaret', 'courtyard'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mosque_courtyard_bazaar_1798713849951.jpg',
+    component: MosqueCourtyardBazaar,
+    sourceCode: mosqueCourtyardBazaarCode,
+    usageSnippet: `import { MosqueCourtyardBazaar } from './components/MosqueCourtyardBazaar';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MosqueCourtyardBazaar
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'stepped-terracotta-ghat',
+    name: 'Stepped Terracotta Ghat',
+    componentName: 'SteppedTerracottaGhat',
+    fileName: 'SteppedTerracottaGhat.tsx',
+    category: 'Vehicles & City',
+    description: 'Terracotta stepped sanctuary with circular water basin, arched bridge and riverside boats.',
+    tags: ['stepwell', 'ghat', 'terracotta', 'basin'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_stepped_terracotta_ghat_1798713850951.jpg',
+    component: SteppedTerracottaGhat,
+    sourceCode: steppedTerracottaGhatCode,
+    usageSnippet: `import { SteppedTerracottaGhat } from './components/SteppedTerracottaGhat';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SteppedTerracottaGhat
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'brick-haveli-courtyard',
+    name: 'Brick Haveli Courtyard',
+    componentName: 'BrickHaveliCourtyard',
+    fileName: 'BrickHaveliCourtyard.tsx',
+    category: 'Vehicles & City',
+    description: 'Three-story red brick haveli with arched galleries, courtyard garden and waterfront.',
+    tags: ['haveli', 'brick', 'courtyard', 'arch'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_brick_haveli_courtyard_1798713851951.jpg',
+    component: BrickHaveliCourtyard,
+    sourceCode: brickHaveliCourtyardCode,
+    usageSnippet: `import { BrickHaveliCourtyard } from './components/BrickHaveliCourtyard';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <BrickHaveliCourtyard
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terracotta-shrine-ghat',
+    name: 'Terracotta Shrine Ghat',
+    componentName: 'TerracottaShrineGhat',
+    fileName: 'TerracottaShrineGhat.tsx',
+    category: 'Vehicles & City',
+    description: 'Bulbous-domed terracotta shrine paired with a shikhara turret above a stepped ghat.',
+    tags: ['terracotta', 'shrine', 'ghat', 'shikhara'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terracotta_shrine_ghat_1798713852951.jpg',
+    component: TerracottaShrineGhat,
+    sourceCode: terracottaShrineGhatCode,
+    usageSnippet: `import { TerracottaShrineGhat } from './components/TerracottaShrineGhat';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracottaShrineGhat
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'river-boat-dock',
+    name: 'River Boat Dock',
+    componentName: 'RiverBoatDock',
+    fileName: 'RiverBoatDock.tsx',
+    category: 'Nature & Islands',
+    description: 'Wooden river dock with roofed boathouses, arched footbridge, thatched barges and palms.',
+    tags: ['river', 'dock', 'boats', 'bridge'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_river_boat_dock_1798713853951.jpg',
+    component: RiverBoatDock,
+    sourceCode: riverBoatDockCode,
+    usageSnippet: `import { RiverBoatDock } from './components/RiverBoatDock';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RiverBoatDock
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'snowy-ski-lodge-lift',
+    name: 'Snowy Ski Lodge & Lift',
+    componentName: 'SnowySkiLodgeLift',
+    fileName: 'SnowySkiLodgeLift.tsx',
+    category: 'Nature & Islands',
+    description: 'Snowy alpine lodge with ski lift chairs, pine forest, ski slope and winter wildlife.',
+    tags: ['snow', 'ski', 'lodge', 'lift'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_snowy_ski_lodge_lift_1798713854951.jpg',
+    component: SnowySkiLodgeLift,
+    sourceCode: snowySkiLodgeLiftCode,
+    usageSnippet: `import { SnowySkiLodgeLift } from './components/SnowySkiLodgeLift';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowySkiLodgeLift
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'marble-garden-haveli',
+    name: 'Marble Garden Haveli',
+    componentName: 'MarbleGardenHaveli',
+    fileName: 'MarbleGardenHaveli.tsx',
+    category: 'Vehicles & City',
+    description: 'White marble domed haveli with symmetrical parterres, side wings and ghat steps.',
+    tags: ['marble', 'haveli', 'garden', 'dome'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_marble_garden_haveli_1798713855951.jpg',
+    component: MarbleGardenHaveli,
+    sourceCode: marbleGardenHaveliCode,
+    usageSnippet: `import { MarbleGardenHaveli } from './components/MarbleGardenHaveli';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MarbleGardenHaveli
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'colonial-haveli-pond',
+    name: 'Colonial Haveli Pond',
+    componentName: 'ColonialHaveliPond',
+    fileName: 'ColonialHaveliPond.tsx',
+    category: 'Vehicles & City',
+    description: 'White and red colonial haveli overlooking a lotus pond and riverside waterfront.',
+    tags: ['haveli', 'colonial', 'pond', 'lotus'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_colonial_haveli_pond_1798713856951.jpg',
+    component: ColonialHaveliPond,
+    sourceCode: colonialHaveliPondCode,
+    usageSnippet: `import { ColonialHaveliPond } from './components/ColonialHaveliPond';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ColonialHaveliPond
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terracotta-stepwell-labyrinth',
+    name: 'Terracotta Stepwell Labyrinth',
+    componentName: 'TerracottaStepwellLabyrinth',
+    fileName: 'TerracottaStepwellLabyrinth.tsx',
+    category: 'Vehicles & City',
+    description: 'Seven-tier terracotta stepwell labyrinth inside a pillared square courtyard.',
+    tags: ['stepwell', 'labyrinth', 'terracotta', 'tiers'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terracotta_stepwell_labyrinth_1798713857951.jpg',
+    component: TerracottaStepwellLabyrinth,
+    sourceCode: terracottaStepwellLabyrinthCode,
+    usageSnippet: `import { TerracottaStepwellLabyrinth } from './components/TerracottaStepwellLabyrinth';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracottaStepwellLabyrinth
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'stone-spire-memorial',
+    name: 'Stone Spire Memorial',
+    componentName: 'StoneSpireMemorial',
+    fileName: 'StoneSpireMemorial.tsx',
+    category: 'Vehicles & City',
+    description: 'Tall ribbed stone spire monument with stepped plinth and long reflecting pool.',
+    tags: ['spire', 'memorial', 'stone', 'pool'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_stone_spire_memorial_1798713858951.jpg',
+    component: StoneSpireMemorial,
+    sourceCode: stoneSpireMemorialCode,
+    usageSnippet: `import { StoneSpireMemorial } from './components/StoneSpireMemorial';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <StoneSpireMemorial
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'ornate-red-palace',
+    name: 'Ornate Red Palace',
+    componentName: 'OrnateRedPalace',
+    fileName: 'OrnateRedPalace.tsx',
+    category: 'Vehicles & City',
+    description: 'Three-story ornate red palace with chhatris, central dome and formal garden.',
+    tags: ['palace', 'ornate', 'red', 'chhatri'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_ornate_red_palace_1798713859951.jpg',
+    component: OrnateRedPalace,
+    sourceCode: ornateRedPalaceCode,
+    usageSnippet: `import { OrnateRedPalace } from './components/OrnateRedPalace';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <OrnateRedPalace
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'marble-dome-mausoleum',
+    name: 'Marble Dome Mausoleum',
+    componentName: 'MarbleDomeMausoleum',
+    fileName: 'MarbleDomeMausoleum.tsx',
+    category: 'Vehicles & City',
+    description: 'Five-dome white marble mausoleum with arched arcades, chhatris and charbagh court.',
+    tags: ['mausoleum', 'marble', 'domes', 'arch'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_marble_dome_mausoleum_1798713860951.jpg',
+    component: MarbleDomeMausoleum,
+    sourceCode: marbleDomeMausoleumCode,
+    usageSnippet: `import { MarbleDomeMausoleum } from './components/MarbleDomeMausoleum';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MarbleDomeMausoleum
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'tropical-pagoda-bay',
+    name: 'Tropical Pagoda Bay',
+    componentName: 'TropicalPagodaBay',
+    fileName: 'TropicalPagodaBay.tsx',
+    category: 'Nature & Islands',
+    description: 'Golden hilltop pagoda above a turquoise bay with arched bridge, palm trees and wooden boats.',
+    tags: ['pagoda', 'tropical', 'bay', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_tropical_pagoda_bay_1798713861951.jpg',
+    component: TropicalPagodaBay,
+    sourceCode: tropicalPagodaBayCode,
+    usageSnippet: `import { TropicalPagodaBay } from './components/TropicalPagodaBay';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TropicalPagodaBay
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mountain-railway-viaduct',
+    name: 'Mountain Railway Viaduct',
+    componentName: 'MountainRailwayViaduct',
+    fileName: 'MountainRailwayViaduct.tsx',
+    category: 'Vehicles & City',
+    description: 'Red steam train crossing a multi-arch stone viaduct in a pine mountain valley with waterfall.',
+    tags: ['railway', 'train', 'viaduct', 'mountain'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mountain_railway_viaduct_1798713862951.jpg',
+    component: MountainRailwayViaduct,
+    sourceCode: mountainRailwayViaductCode,
+    usageSnippet: `import { MountainRailwayViaduct } from './components/MountainRailwayViaduct';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MountainRailwayViaduct
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'red-dome-garden-palace',
+    name: 'Red Dome Garden Palace',
+    componentName: 'RedDomeGardenPalace',
+    fileName: 'RedDomeGardenPalace.tsx',
+    category: 'Vehicles & City',
+    description: 'Red sandstone palace with single central dome, formal parterres and ghat waterfront.',
+    tags: ['palace', 'dome', 'garden', 'ghat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_red_dome_garden_palace_1798713863951.jpg',
+    component: RedDomeGardenPalace,
+    sourceCode: redDomeGardenPalaceCode,
+    usageSnippet: `import { RedDomeGardenPalace } from './components/RedDomeGardenPalace';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RedDomeGardenPalace
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'marble-mosque-garden',
+    name: 'Marble Mosque Garden',
+    componentName: 'MarbleMosqueGarden',
+    fileName: 'MarbleMosqueGarden.tsx',
+    category: 'Vehicles & City',
+    description: 'Triple-dome marble mosque flanked by minarets, charbagh garden and river ghat.',
+    tags: ['mosque', 'marble', 'minaret', 'garden'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_marble_mosque_garden_1798713864951.jpg',
+    component: MarbleMosqueGarden,
+    sourceCode: marbleMosqueGardenCode,
+    usageSnippet: `import { MarbleMosqueGarden } from './components/MarbleMosqueGarden';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MarbleMosqueGarden
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'indo-saracenic-mansion',
+    name: 'Indo-Saracenic Mansion',
+    componentName: 'IndoSaracenicMansion',
+    fileName: 'IndoSaracenicMansion.tsx',
+    category: 'Vehicles & City',
+    description: 'Ornate Indo-Saracenic mansion with triple domes, chhatris, arcaded veranda and gardens.',
+    tags: ['mansion', 'indo-saracenic', 'domes', 'arch'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_indo_saracenic_mansion_1798713865951.jpg',
+    component: IndoSaracenicMansion,
+    sourceCode: indoSaracenicMansionCode,
+    usageSnippet: `import { IndoSaracenicMansion } from './components/IndoSaracenicMansion';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <IndoSaracenicMansion
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terracotta-dome-river-temple',
+    name: 'Terracotta Dome River Temple',
+    componentName: 'TerracottaDomeRiverTemple',
+    fileName: 'TerracottaDomeRiverTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Terracotta domed hall with side tower, garden court and stepped river frontage.',
+    tags: ['terracotta', 'temple', 'river', 'domes'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terracotta_dome_river_temple_1798713866951.jpg',
+    component: TerracottaDomeRiverTemple,
+    sourceCode: terracottaDomeRiverTempleCode,
+    usageSnippet: `import { TerracottaDomeRiverTemple } from './components/TerracottaDomeRiverTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracottaDomeRiverTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'temple-village-fair',
+    name: 'Temple Village Fair',
+    componentName: 'TempleVillageFair',
+    fileName: 'TempleVillageFair.tsx',
+    category: 'Vehicles & City',
+    description: 'Shikhara temple beside a village fair with market stalls, spinning Ferris wheel and ghat.',
+    tags: ['temple', 'fair', 'village', 'shikhara'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_temple_village_fair_1798713867951.jpg',
+    component: TempleVillageFair,
+    sourceCode: templeVillageFairCode,
+    usageSnippet: `import { TempleVillageFair } from './components/TempleVillageFair';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TempleVillageFair
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'tropical-fishing-beach',
+    name: 'Tropical Fishing Beach',
+    componentName: 'TropicalFishingBeach',
+    fileName: 'TropicalFishingBeach.tsx',
+    category: 'Nature & Islands',
+    description: 'Sandy tropical fishing beach with huts, wooden jetty, boats, waterfall and golden pagoda.',
+    tags: ['beach', 'fishing', 'tropical', 'jetty'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_tropical_fishing_beach_1798713868951.jpg',
+    component: TropicalFishingBeach,
+    sourceCode: tropicalFishingBeachCode,
+    usageSnippet: `import { TropicalFishingBeach } from './components/TropicalFishingBeach';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TropicalFishingBeach
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'sunken-stepwell-temple',
+    name: 'Sunken Stepwell Temple',
+    componentName: 'SunkenStepwellTemple',
+    fileName: 'SunkenStepwellTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Square pillared courtyard enclosing a stepped terracotta pyramid shrine and water front.',
+    tags: ['stepwell', 'sunken', 'temple', 'courtyard'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sunken_stepwell_temple_1798713869951.jpg',
+    component: SunkenStepwellTemple,
+    sourceCode: sunkenStepwellTempleCode,
+    usageSnippet: `import { SunkenStepwellTemple } from './components/SunkenStepwellTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SunkenStepwellTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mangrove-fishing-hamlet',
+    name: 'Mangrove Fishing Hamlet',
+    componentName: 'MangroveFishingHamlet',
+    fileName: 'MangroveFishingHamlet.tsx',
+    category: 'Nature & Islands',
+    description: 'Lush mangrove fishing hamlet with stilt huts, timber walkways, arched bridge and boats.',
+    tags: ['mangrove', 'fishing', 'hamlet', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mangrove_fishing_hamlet_1798713870951.jpg',
+    component: MangroveFishingHamlet,
+    sourceCode: mangroveFishingHamletCode,
+    usageSnippet: `import { MangroveFishingHamlet } from './components/MangroveFishingHamlet';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MangroveFishingHamlet
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terraced-stepwell-courtyard',
+    name: 'Terraced Stepwell Courtyard',
+    componentName: 'TerracedStepwellCourtyard',
+    fileName: 'TerracedStepwellCourtyard.tsx',
+    category: 'Vehicles & City',
+    description: 'Six-tier terracotta stepwell with perimeter colonnade, corner haveli and river ghat.',
+    tags: ['stepwell', 'terraces', 'terracotta', 'haveli'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terraced_stepwell_courtyard_1798713871951.jpg',
+    component: TerracedStepwellCourtyard,
+    sourceCode: terracedStepwellCourtyardCode,
+    usageSnippet: `import { TerracedStepwellCourtyard } from './components/TerracedStepwellCourtyard';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracedStepwellCourtyard
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'skull-rock-pirate-cove',
+    name: 'Skull Rock Pirate Cove',
+    componentName: 'SkullRockPirateCove',
+    fileName: 'SkullRockPirateCove.tsx',
+    category: 'Nature & Islands',
+    description: 'Skull-shaped rock cove with waterfall, rope bridge, pirate shack, watchtower and ships.',
+    tags: ['pirate', 'skull', 'cove', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_skull_rock_pirate_cove_1798713872951.jpg',
+    component: SkullRockPirateCove,
+    sourceCode: skullRockPirateCoveCode,
+    usageSnippet: `import { SkullRockPirateCove } from './components/SkullRockPirateCove';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SkullRockPirateCove
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'rose-dome-palace-garden',
+    name: 'Rose Dome Palace Garden',
+    componentName: 'RoseDomePalaceGarden',
+    fileName: 'RoseDomePalaceGarden.tsx',
+    category: 'Vehicles & City',
+    description: 'Rose-domed red sandstone palace with chhatris, charbagh court and riverside ghat.',
+    tags: ['palace', 'rose-dome', 'garden', 'ghat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_rose_dome_palace_garden_1798713873951.jpg',
+    component: RoseDomePalaceGarden,
+    sourceCode: roseDomePalaceGardenCode,
+    usageSnippet: `import { RoseDomePalaceGarden } from './components/RoseDomePalaceGarden';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RoseDomePalaceGarden
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'sandy-fishing-beach',
+    name: 'Sandy Fishing Beach',
+    componentName: 'SandyFishingBeach',
+    fileName: 'SandyFishingBeach.tsx',
+    category: 'Nature & Islands',
+    description: 'Wide sandy beach with five moored fishing boats, timber jetty, surf lines and palms.',
+    tags: ['beach', 'fishing', 'boats', 'sand'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sandy_fishing_beach_1798713874951.jpg',
+    component: SandyFishingBeach,
+    sourceCode: sandyFishingBeachCode,
+    usageSnippet: `import { SandyFishingBeach } from './components/SandyFishingBeach';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SandyFishingBeach
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'charbagh-marble-pavilion',
+    name: 'Charbagh Marble Pavilion',
+    componentName: 'CharbaghMarblePavilion',
+    fileName: 'CharbaghMarblePavilion.tsx',
+    category: 'Vehicles & City',
+    description: 'Wall-enclosed Mughal charbagh with central marble pavilion, water axes and corner havelis.',
+    tags: ['charbagh', 'marble', 'pavilion', 'garden'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_charbagh_marble_pavilion_1798713875951.jpg',
+    component: CharbaghMarblePavilion,
+    sourceCode: charbaghMarblePavilionCode,
+    usageSnippet: `import { CharbaghMarblePavilion } from './components/CharbaghMarblePavilion';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <CharbaghMarblePavilion
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'square-stepwell-sanctuary',
+    name: 'Square Stepwell Sanctuary',
+    componentName: 'SquareStepwellSanctuary',
+    fileName: 'SquareStepwellSanctuary.tsx',
+    category: 'Vehicles & City',
+    description: 'Symmetrical square stepwell pyramid with colonnaded perimeter and corner chhatri.',
+    tags: ['stepwell', 'square', 'sanctuary', 'chhatri'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_square_stepwell_sanctuary_1798713876951.jpg',
+    component: SquareStepwellSanctuary,
+    sourceCode: squareStepwellSanctuaryCode,
+    usageSnippet: `import { SquareStepwellSanctuary } from './components/SquareStepwellSanctuary';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SquareStepwellSanctuary
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'desert-oasis-fort',
+    name: 'Desert Oasis Fort',
+    componentName: 'DesertOasisFort',
+    fileName: 'DesertOasisFort.tsx',
+    category: 'Nature & Islands',
+    description: 'Sandstone desert fort with corner domed towers, oasis pool, windmill, palms and camels.',
+    tags: ['desert', 'oasis', 'fort', 'camel'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_desert_oasis_fort_1798713877951.jpg',
+    component: DesertOasisFort,
+    sourceCode: desertOasisFortCode,
+    usageSnippet: `import { DesertOasisFort } from './components/DesertOasisFort';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <DesertOasisFort
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'flooded-paddy-village',
+    name: 'Flooded Paddy Village',
+    componentName: 'FloodedPaddyVillage',
+    fileName: 'FloodedPaddyVillage.tsx',
+    category: 'Nature & Islands',
+    description: 'Flooded rice paddy hamlet with stilt huts, raised walkways, arched bridge and boats.',
+    tags: ['paddy', 'village', 'flooded', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_flooded_paddy_village_1798713878951.jpg',
+    component: FloodedPaddyVillage,
+    sourceCode: floodedPaddyVillageCode,
+    usageSnippet: `import { FloodedPaddyVillage } from './components/FloodedPaddyVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <FloodedPaddyVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terracotta-dome-shrine',
+    name: 'Terracotta Dome Shrine',
+    componentName: 'TerracottaDomeShrine',
+    fileName: 'TerracottaDomeShrine.tsx',
+    category: 'Vehicles & City',
+    description: 'Terracotta domed shrine with corner tower, arched facade and stepped waterfront.',
+    tags: ['terracotta', 'shrine', 'domes', 'ghat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terracotta_dome_shrine_1798713879951.jpg',
+    component: TerracottaDomeShrine,
+    sourceCode: terracottaDomeShrineCode,
+    usageSnippet: `import { TerracottaDomeShrine } from './components/TerracottaDomeShrine';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracottaDomeShrine
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'domed-terracotta-hall',
+    name: 'Domed Terracotta Hall',
+    componentName: 'DomedTerracottaHall',
+    fileName: 'DomedTerracottaHall.tsx',
+    category: 'Vehicles & City',
+    description: 'Wide terracotta hall topped with ten bulbous domes, side chhatri and lotus water front.',
+    tags: ['terracotta', 'hall', 'domes', 'chhatri'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_domed_terracotta_hall_1798713880951.jpg',
+    component: DomedTerracottaHall,
+    sourceCode: domedTerracottaHallCode,
+    usageSnippet: `import { DomedTerracottaHall } from './components/DomedTerracottaHall';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <DomedTerracottaHall
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'ruined-colonial-mansion',
+    name: 'Ruined Colonial Mansion',
+    componentName: 'RuinedColonialMansion',
+    fileName: 'RuinedColonialMansion.tsx',
+    category: 'Vehicles & City',
+    description: 'Weathered colonial mansion with arched veranda, broken wing, stone bridge and ghat.',
+    tags: ['colonial', 'ruins', 'mansion', 'bridge'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_ruined_colonial_mansion_1798713881951.jpg',
+    component: RuinedColonialMansion,
+    sourceCode: ruinedColonialMansionCode,
+    usageSnippet: `import { RuinedColonialMansion } from './components/RuinedColonialMansion';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RuinedColonialMansion
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'shikhara-riverside-temple',
+    name: 'Shikhara Riverside Temple',
+    componentName: 'ShikharaRiversideTemple',
+    fileName: 'ShikharaRiversideTemple.tsx',
+    category: 'Vehicles & City',
+    description: 'Tall central shikhara temple with flanking spires, market haveli and stepped river ghat.',
+    tags: ['shikhara', 'temple', 'riverside', 'ghat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_shikhara_riverside_temple_1798713882951.jpg',
+    component: ShikharaRiversideTemple,
+    sourceCode: shikharaRiversideTempleCode,
+    usageSnippet: `import { ShikharaRiversideTemple } from './components/ShikharaRiversideTemple';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ShikharaRiversideTemple
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'lighthouse-windmill-island',
+    name: 'Lighthouse Windmill Island',
+    componentName: 'LighthouseWindmillIsland',
+    fileName: 'LighthouseWindmillIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Round island with striped red lighthouse, windmill, waterfalls, pines and cottage.',
+    tags: ['lighthouse', 'windmill', 'island', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_lighthouse_windmill_island_1798713883951.jpg',
+    component: LighthouseWindmillIsland,
+    sourceCode: lighthouseWindmillIslandCode,
+    usageSnippet: `import { LighthouseWindmillIsland } from './components/LighthouseWindmillIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <LighthouseWindmillIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'terracotta-palace-ghat',
+    name: 'Terracotta Palace Ghat',
+    componentName: 'TerracottaPalaceGhat',
+    fileName: 'TerracottaPalaceGhat.tsx',
+    category: 'Vehicles & City',
+    description: 'Terracotta domed palace with watchtower, corner chhatri, ghat stairs and river boats.',
+    tags: ['terracotta', 'palace', 'ghat', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_terracotta_palace_ghat_1798713884951.jpg',
+    component: TerracottaPalaceGhat,
+    sourceCode: terracottaPalaceGhatCode,
+    usageSnippet: `import { TerracottaPalaceGhat } from './components/TerracottaPalaceGhat';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TerracottaPalaceGhat
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'coastal-lighthouse-ruins',
+    name: 'Coastal Lighthouse Ruins',
+    componentName: 'CoastalLighthouseRuins',
+    fileName: 'CoastalLighthouseRuins.tsx',
+    category: 'Nature & Islands',
+    description: 'Striped coastal lighthouse on a sandy headland beside a ruined stone tower and boats.',
+    tags: ['lighthouse', 'coast', 'ruins', 'beach'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_coastal_lighthouse_ruins_1798713885951.jpg',
+    component: CoastalLighthouseRuins,
+    sourceCode: coastalLighthouseRuinsCode,
+    usageSnippet: `import { CoastalLighthouseRuins } from './components/CoastalLighthouseRuins';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <CoastalLighthouseRuins
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'red-shikhara-ghat',
+    name: 'Red Shikhara Ghat',
+    componentName: 'RedShikharaGhat',
+    fileName: 'RedShikharaGhat.tsx',
+    category: 'Vehicles & City',
+    description: 'Red shikhara temple with twin side spires, corner haveli and crowded stepped ghat.',
+    tags: ['shikhara', 'temple', 'ghat', 'red'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_red_shikhara_ghat_1798713886951.jpg',
+    component: RedShikharaGhat,
+    sourceCode: redShikharaGhatCode,
+    usageSnippet: `import { RedShikharaGhat } from './components/RedShikharaGhat';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RedShikharaGhat
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'colonial-street-mansion',
+    name: 'Colonial Street Mansion',
+    componentName: 'ColonialStreetMansion',
+    fileName: 'ColonialStreetMansion.tsx',
+    category: 'Vehicles & City',
+    description: 'Kolkata-style red and white colonial townhouse with arcaded balconies, market stall and rickshaws.',
+    tags: ['colonial', 'mansion', 'street', 'rickshaw'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_colonial_street_mansion_1798713887951.jpg',
+    component: ColonialStreetMansion,
+    sourceCode: colonialStreetMansionCode,
+    usageSnippet: `import { ColonialStreetMansion } from './components/ColonialStreetMansion';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <ColonialStreetMansion
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'floating-lighthouse-cove-island',
+    name: 'Floating Lighthouse Cove',
+    componentName: 'FloatingLighthouseCoveIsland',
+    fileName: 'FloatingLighthouseCoveIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating island with striped lighthouse, timber dock, sailboat, pines and twin waterfalls.',
+    tags: ['lighthouse', 'floating', 'island', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_floating_lighthouse_cove_island_1798715940967.jpg',
+    component: FloatingLighthouseCoveIsland,
+    sourceCode: floatingLighthouseCoveIslandCode,
+    usageSnippet: `import { FloatingLighthouseCoveIsland } from './components/FloatingLighthouseCoveIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <FloatingLighthouseCoveIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'red-mesa-observatory-island',
+    name: 'Red Mesa Observatory Island',
+    componentName: 'RedMesaObservatoryIsland',
+    fileName: 'RedMesaObservatoryIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Red-rock mesa island with domed observatory, windmill, camper van and desert cacti.',
+    tags: ['mesa', 'observatory', 'desert', 'windmill'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_red_mesa_observatory_island_1798715941967.jpg',
+    component: RedMesaObservatoryIsland,
+    sourceCode: redMesaObservatoryIslandCode,
+    usageSnippet: `import { RedMesaObservatoryIsland } from './components/RedMesaObservatoryIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <RedMesaObservatoryIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'sakura-shrine-waterfall-island',
+    name: 'Sakura Shrine Waterfall Island',
+    componentName: 'SakuraShrineWaterfallIsland',
+    fileName: 'SakuraShrineWaterfallIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating sakura island with red pavilion, torii gate, arched bridge and cascading waterfall.',
+    tags: ['sakura', 'shrine', 'waterfall', 'torii'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sakura_shrine_waterfall_island_1798715942967.jpg',
+    component: SakuraShrineWaterfallIsland,
+    sourceCode: sakuraShrineWaterfallIslandCode,
+    usageSnippet: `import { SakuraShrineWaterfallIsland } from './components/SakuraShrineWaterfallIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SakuraShrineWaterfallIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'snowy-peak-village-island',
+    name: 'Snowy Peak Village Island',
+    componentName: 'SnowyPeakVillageIsland',
+    fileName: 'SnowyPeakVillageIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Snow-capped mountain island with chalet, ski lift, frozen pond and snowy pines.',
+    tags: ['snow', 'mountain', 'ski-lift', 'chalet'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_snowy_peak_village_island_1798715943967.jpg',
+    component: SnowyPeakVillageIsland,
+    sourceCode: snowyPeakVillageIslandCode,
+    usageSnippet: `import { SnowyPeakVillageIsland } from './components/SnowyPeakVillageIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowyPeakVillageIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'skull-fort-pirate-island',
+    name: 'Skull Fort Pirate Island',
+    componentName: 'SkullFortPirateIsland',
+    fileName: 'SkullFortPirateIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating pirate island with skull rock, timber fort, palm trees and moored pirate boat.',
+    tags: ['pirate', 'skull', 'fort', 'boat'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_skull_fort_pirate_island_1798715944967.jpg',
+    component: SkullFortPirateIsland,
+    sourceCode: skullFortPirateIslandCode,
+    usageSnippet: `import { SkullFortPirateIsland } from './components/SkullFortPirateIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SkullFortPirateIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'windmill-castle-airship-island',
+    name: 'Windmill Castle Airship Island',
+    componentName: 'WindmillCastleAirshipIsland',
+    fileName: 'WindmillCastleAirshipIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating castle island with blue-roof turrets, windmill, airship and twin waterfalls.',
+    tags: ['castle', 'windmill', 'airship', 'floating'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_windmill_castle_airship_island_1798715945967.jpg',
+    component: WindmillCastleAirshipIsland,
+    sourceCode: windmillCastleAirshipIslandCode,
+    usageSnippet: `import { WindmillCastleAirshipIsland } from './components/WindmillCastleAirshipIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <WindmillCastleAirshipIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'jungle-waterfall-ruins-island',
+    name: 'Jungle Waterfall Ruins Island',
+    componentName: 'JungleWaterfallRuinsIsland',
+    fileName: 'JungleWaterfallRuinsIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Tropical floating island with tall waterfall, overgrown stone ruins, palms and boat.',
+    tags: ['jungle', 'ruins', 'waterfall', 'palm'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_jungle_waterfall_ruins_island_1798715946967.jpg',
+    component: JungleWaterfallRuinsIsland,
+    sourceCode: jungleWaterfallRuinsIslandCode,
+    usageSnippet: `import { JungleWaterfallRuinsIsland } from './components/JungleWaterfallRuinsIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <JungleWaterfallRuinsIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'underwater-glass-biodome',
+    name: 'Underwater Glass Biodome',
+    componentName: 'UnderwaterGlassBiodome',
+    fileName: 'UnderwaterGlassBiodome.tsx',
+    category: 'Nature & Islands',
+    description: 'Translucent underwater cube with glass seabed domes, coral, tropical fish and a cruising submarine.',
+    tags: ['underwater', 'biodome', 'submarine', 'coral'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_underwater_glass_biodome_1798715947967.jpg',
+    component: UnderwaterGlassBiodome,
+    sourceCode: underwaterGlassBiodomeCode,
+    usageSnippet: `import { UnderwaterGlassBiodome } from './components/UnderwaterGlassBiodome';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <UnderwaterGlassBiodome
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'desert-oasis-bazaar-island',
+    name: 'Desert Oasis Bazaar Island',
+    componentName: 'DesertOasisBazaarIsland',
+    fileName: 'DesertOasisBazaarIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Sandstone floating oasis with domed tower, market stalls, palms and camels.',
+    tags: ['desert', 'oasis', 'bazaar', 'camel'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_desert_oasis_bazaar_island_1798715948967.jpg',
+    component: DesertOasisBazaarIsland,
+    sourceCode: desertOasisBazaarIslandCode,
+    usageSnippet: `import { DesertOasisBazaarIsland } from './components/DesertOasisBazaarIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <DesertOasisBazaarIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'giant-tree-village-island',
+    name: 'Giant Tree Village Island',
+    componentName: 'GiantTreeVillageIsland',
+    fileName: 'GiantTreeVillageIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating woodland island dominated by a giant oak treehouse with rope bridges and deer.',
+    tags: ['giant-tree', 'treehouse', 'rope-bridge', 'deer'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_giant_tree_village_island_1798715949967.jpg',
+    component: GiantTreeVillageIsland,
+    sourceCode: giantTreeVillageIslandCode,
+    usageSnippet: `import { GiantTreeVillageIsland } from './components/GiantTreeVillageIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <GiantTreeVillageIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'woodland-farm-island',
+    name: 'Woodland Farm Island',
+    componentName: 'WoodlandFarmIsland',
+    fileName: 'WoodlandFarmIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating farm island with giant tree, timber cabin, fenced crop patch, stream and animals.',
+    tags: ['farm', 'woodland', 'cabin', 'stream'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_woodland_farm_island_1798715950967.jpg',
+    component: WoodlandFarmIsland,
+    sourceCode: woodlandFarmIslandCode,
+    usageSnippet: `import { WoodlandFarmIsland } from './components/WoodlandFarmIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <WoodlandFarmIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'treehouse-forest-island',
+    name: 'Treehouse Forest Island',
+    componentName: 'TreehouseForestIsland',
+    fileName: 'TreehouseForestIsland.tsx',
+    category: 'Nature & Islands',
+    description: 'Floating forest island with giant treehouse, rope bridge, pond, campfire and deer.',
+    tags: ['treehouse', 'forest', 'campfire', 'waterfall'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_treehouse_forest_island_1798715951967.jpg',
+    component: TreehouseForestIsland,
+    sourceCode: treehouseForestIslandCode,
+    usageSnippet: `import { TreehouseForestIsland } from './components/TreehouseForestIsland';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TreehouseForestIsland
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'woodland-pond-diorama',
+    name: 'Woodland Pond Diorama',
+    componentName: 'WoodlandPondDiorama',
+    fileName: 'WoodlandPondDiorama.tsx',
+    category: 'Nature & Islands',
+    description: 'Square woodland diorama with timber cabin, waterwheel, pond, treehouse and wildlife.',
+    tags: ['woodland', 'pond', 'waterwheel', 'cabin'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_woodland_pond_diorama_1798715952967.jpg',
+    component: WoodlandPondDiorama,
+    sourceCode: woodlandPondDioramaCode,
+    usageSnippet: `import { WoodlandPondDiorama } from './components/WoodlandPondDiorama';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <WoodlandPondDiorama
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'woodland-creek-diorama',
+    name: 'Woodland Creek Diorama',
+    componentName: 'WoodlandCreekDiorama',
+    fileName: 'WoodlandCreekDiorama.tsx',
+    category: 'Nature & Islands',
+    description: 'Square forest diorama with A-frame cabin, winding creek, arched bridge and treehouse.',
+    tags: ['woodland', 'creek', 'bridge', 'treehouse'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_woodland_creek_diorama_1798715953967.jpg',
+    component: WoodlandCreekDiorama,
+    sourceCode: woodlandCreekDioramaCode,
+    usageSnippet: `import { WoodlandCreekDiorama } from './components/WoodlandCreekDiorama';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <WoodlandCreekDiorama
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'timber-cabin-pond-diorama',
+    name: 'Timber Cabin Pond Diorama',
+    componentName: 'TimberCabinPondDiorama',
+    fileName: 'TimberCabinPondDiorama.tsx',
+    category: 'Nature & Islands',
+    description: 'Square diorama with large timber cabin, waterwheel, duck pond and giant treehouse.',
+    tags: ['cabin', 'pond', 'ducks', 'treehouse'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_timber_cabin_pond_diorama_1798715954967.jpg',
+    component: TimberCabinPondDiorama,
+    sourceCode: timberCabinPondDioramaCode,
+    usageSnippet: `import { TimberCabinPondDiorama } from './components/TimberCabinPondDiorama';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TimberCabinPondDiorama
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'windmill-canal-town',
+    name: 'Windmill Canal Town',
+    componentName: 'WindmillCanalTown',
+    fileName: 'WindmillCanalTown.tsx',
+    category: 'Vehicles & City',
+    description: 'Dutch-style canal town diorama with tall windmill, stepped-gable houses, flowerbeds and boats.',
+    tags: ['windmill', 'canal', 'town', 'flowers'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_windmill_canal_town_1798715955967.jpg',
+    component: WindmillCanalTown,
+    sourceCode: windmillCanalTownCode,
+    usageSnippet: `import { WindmillCanalTown } from './components/WindmillCanalTown';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <WindmillCanalTown
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'alpine-railway-village',
+    name: 'Alpine Railway Village',
+    componentName: 'AlpineRailwayVillage',
+    fileName: 'AlpineRailwayVillage.tsx',
+    category: 'Vehicles & City',
+    description: 'Snowy alpine diorama with red train crossing a stone viaduct, chalets and waterfall.',
+    tags: ['alpine', 'railway', 'train', 'viaduct'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_alpine_railway_village_1798715956967.jpg',
+    component: AlpineRailwayVillage,
+    sourceCode: alpineRailwayVillageCode,
+    usageSnippet: `import { AlpineRailwayVillage } from './components/AlpineRailwayVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <AlpineRailwayVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'sakura-rice-terrace-village',
+    name: 'Sakura Rice Terrace Village',
+    componentName: 'SakuraRiceTerraceVillage',
+    fileName: 'SakuraRiceTerraceVillage.tsx',
+    category: 'Nature & Islands',
+    description: 'Japanese village diorama with red pagoda, rice terraces, waterwheel and cherry trees.',
+    tags: ['sakura', 'rice-terraces', 'pagoda', 'waterwheel'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_sakura_rice_terrace_village_1798715957967.jpg',
+    component: SakuraRiceTerraceVillage,
+    sourceCode: sakuraRiceTerraceVillageCode,
+    usageSnippet: `import { SakuraRiceTerraceVillage } from './components/SakuraRiceTerraceVillage';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SakuraRiceTerraceVillage
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mediterranean-cliff-harbor',
+    name: 'Mediterranean Cliff Harbor',
+    componentName: 'MediterraneanCliffHarbor',
+    fileName: 'MediterraneanCliffHarbor.tsx',
+    category: 'Vehicles & City',
+    description: 'Sunlit cliff harbor with stacked terracotta houses, beach cove and moored fishing boats.',
+    tags: ['mediterranean', 'cliff', 'harbor', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mediterranean_cliff_harbor_1798715958967.jpg',
+    component: MediterraneanCliffHarbor,
+    sourceCode: mediterraneanCliffHarborCode,
+    usageSnippet: `import { MediterraneanCliffHarbor } from './components/MediterraneanCliffHarbor';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MediterraneanCliffHarbor
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'mediterranean-cliff-harbor-alt',
+    name: 'Mediterranean Cliff Harbor (Alt)',
+    componentName: 'MediterraneanCliffHarborAlt',
+    fileName: 'MediterraneanCliffHarborAlt.tsx',
+    category: 'Vehicles & City',
+    description: 'Alternate palette cliff harbor with terracotta townhouses, bell tower and five boats.',
+    tags: ['mediterranean', 'harbor', 'village', 'boats'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_mediterranean_cliff_harbor_alt_1798715959967.jpg',
+    component: MediterraneanCliffHarborAlt,
+    sourceCode: mediterraneanCliffHarborAltCode,
+    usageSnippet: `import { MediterraneanCliffHarborAlt } from './components/MediterraneanCliffHarborAlt';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <MediterraneanCliffHarborAlt
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'tropical-palm-paddy-hamlet',
+    name: 'Tropical Palm Paddy Hamlet',
+    componentName: 'TropicalPalmPaddyHamlet',
+    fileName: 'TropicalPalmPaddyHamlet.tsx',
+    category: 'Nature & Islands',
+    description: 'Tropical hamlet with thatched stilt huts, flooded rice beds, palm grove and boats.',
+    tags: ['tropical', 'palm', 'paddy', 'huts'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_tropical_palm_paddy_hamlet_1798715960967.jpg',
+    component: TropicalPalmPaddyHamlet,
+    sourceCode: tropicalPalmPaddyHamletCode,
+    usageSnippet: `import { TropicalPalmPaddyHamlet } from './components/TropicalPalmPaddyHamlet';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <TropicalPalmPaddyHamlet
+        playing={true}
+        speed={1}
+        skyMode="day"
+        weather="clear"
+        stageTheme="light"
+      />
+    </div>
+  );
+}`,
+    controls: DEFAULT_MODEL_CONTROLS,
+    dependencies: ['three', '@types/three'],
+  },
+
+  {
+    id: 'snowy-fishing-harbor',
+    name: 'Snowy Fishing Harbor',
+    componentName: 'SnowyFishingHarbor',
+    fileName: 'SnowyFishingHarbor.tsx',
+    category: 'Nature & Islands',
+    description: 'Frozen northern harbor with snowy cabins, fishing boats, jetty, peaks and deer.',
+    tags: ['snow', 'harbor', 'fishing', 'winter'],
+    difficulty: 'Advanced',
+    previewImage: '/src/assets/images/preview_snowy_fishing_harbor_1798715961967.jpg',
+    component: SnowyFishingHarbor,
+    sourceCode: snowyFishingHarborCode,
+    usageSnippet: `import { SnowyFishingHarbor } from './components/SnowyFishingHarbor';
+
+export function ScenePage() {
+  return (
+    <div className="h-[520px] w-full">
+      <SnowyFishingHarbor
         playing={true}
         speed={1}
         skyMode="day"
